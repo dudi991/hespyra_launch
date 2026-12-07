@@ -421,8 +421,10 @@
   .formel table{border-collapse:collapse;width:100%;margin-top:40px;font-size:15px}
   .formel td{padding:15px 0;border-bottom:1px solid var(--hair);vertical-align:baseline}
   .formel tr:first-child td{border-top:1px solid var(--hair)}
+  /* T113: Mengenspalte 15px statt 13.5px, alle Breiten. Farbe und Grundlinie unverändert
+     (vertical-align:baseline steht in .formel td). */
   .formel td:last-child{text-align:right;white-space:nowrap;
-    font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;font-size:13.5px;color:var(--ink-soft)}
+    font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;font-size:15px;color:var(--ink-soft)}
   .formel td[colspan]{text-align:left;font-family:inherit;font-size:15px;white-space:normal}
   .formel td[colspan] a{color:var(--ink-soft)}
   .formel td a{color:inherit;transition:color .35s var(--ease)}
@@ -637,7 +639,6 @@
     .welt .grid{margin-top:40px}
     .schluss-zeit{letter-spacing:-.02em}
     .btn.solid{width:100%;justify-content:space-between}
-    .formel td:last-child{white-space:normal}
   }
   /* A3 (v0.46): Der Rubrik-Kicker ist ein Link. Weil verschachtelte a ungültig sind, ist die
      Teaser-Kachel ein div mit zwei Links — Bild und Titel zeigen auf den Artikel, der Kicker auf die Rubrik. */
@@ -876,6 +877,13 @@
   /* T112: Newsletter-Überschrift ab 768px ein Satz je Zeile, fester Umbruch nach jedem Satz.
      Unter 768px fließt sie weiter frei. */
   @media(min-width:768px){.nl .kopf h2 .s{display:block}}
+  /* T113: Die Mengenangabe bricht nie um; das nowrap steht in der Spaltenregel. Wird es unter 768px
+     zu eng, gibt der Zutatenname nach — overflow-wrap:anywhere senkt seine Mindestbreite, sodass die
+     Tabelle den Namen bricht statt die Menge. Greift nur, wenn es ohne Bruch nicht mehr passt. Die
+     Zeile „und acht weitere Zutaten" (td[colspan]) bleibt davon unberührt. */
+  @media(max-width:767px){
+    .formel tr:not(:has(td[colspan])) td:first-child{overflow-wrap:anywhere}
+  }
 </style>
 <!-- JSON-LD: Preis/Verfügbarkeit (offers) ergänzen, wenn der Shop steht -->
 <!-- D5: prüfen (JSON-LD description) -->

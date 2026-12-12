@@ -563,8 +563,9 @@
   .produkt .nb + .nb{margin-top:8px}
   .produkt .preis{font-family:"IBM Plex Mono",monospace;font-size:clamp(28px,3vw,40px);line-height:1;
     font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:var(--ink);margin:clamp(28px,3vw,36px) 0 0}
-  /* T43: Grundpreis unter dem Preis — Mono, klein, Farbe wie der Kicker. Platzhalter wie [Preis]; fällt mit der
-     .vorlaunch-Zeile. T115: je Kilogramm, wie auf der Produktseite. */
+  /* T43: Grundpreis unter dem Preis — Mono, klein, Farbe wie der Kicker. T115: je Kilogramm, wie auf der
+     Produktseite. T122: Abendpreis und Kilopreis stehen fest, die Zeile ist kein Platzhalter mehr und
+     trägt kein .vorlaunch; darunter steht der Kaufsatz in Plex Sans. */
   .produkt .grundpreis{font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.4;font-variant-numeric:tabular-nums;letter-spacing:.02em;color:var(--ink-soft);margin:8px 0 0}
   .produkt .preis + .btn,.produkt .grundpreis + .btn{margin-top:24px}
 
@@ -961,7 +962,7 @@
     <div class="photo"></div>
     <div class="text">
       <div class="g12">
-        <h1 class="c1-12">A cocoa with real vanilla.<br><span class="nw">Just stir.</span></h1>
+        <h1 class="c1-12">Cocoa for the evening.<br><span class="nw">With real vanilla.</span></h1>
         <!-- Hero-Glas: RENDER, PLATZHALTER. Wird durch das echte Glasfoto ersetzt.
              Bis dahin keine Bildunterschrift: Ein Render hat keinen Ort und keine Uhrzeit. data-zeit="19:50" am Hero ist
              ohne Foto-Beleg — okay für den Testbau, nicht für den Launch. Mit dem Foto kommen seine Uhrzeit in data-ort/data-zeit
@@ -997,9 +998,9 @@
   <div class="kacheln">
     <div class="text">
       <p class="label">Preparation</p>
-      <h2>One spoon<br>is enough.</h2>
+      <h2>One scoop. That’s it.</h2>
       <!-- Zeit mit Muster nachmessen -->
-      <p class="lead minute"><span class="s">One minute.</span> <span class="s">We haven’t tried faster.</span></p>
+      <p class="lead minute"><span class="s">Takes a minute.</span> <span class="s">We haven’t timed ourselves.</span></p>
       <p class="lead varianten"><span><span class="s">With water.</span><span class="s">Slightly earthy, barely sweet.</span></span><span><span class="s">With milk or oat drink.</span><span class="s">Rounder, softer.</span></span><span><span class="s">With honey or sugar.</span><span class="s">If you like it sweeter.</span></span></p>
       <!-- Wortlaut rechtlich offen (Glycin) -->
       <p class="lead zusatz"><span class="s">No added sugar, no sweeteners.</span> <span class="s">On purpose.</span></p>
@@ -1054,7 +1055,7 @@
 <section class="formel proof narrow" id="proof">
   <div class="kopf">
   <p class="label">Formula</p>
-  <h2>What’s in it.</h2>
+  <h2>Six grams. Rather a lot of work.</h2>
   <p class="credit">Formulated with <a class="link" href="was-drin-ist-en.html#formuliert">Christian Baker</a>, Profound Formulas, Barcelona.</p>
   </div>
   <div class="daten">
@@ -1077,20 +1078,22 @@
   <p class="label">Order</p>
   <div class="row g12">
     <div class="objekte c1-5">
-      <figure class="beutel reveal"><div class="photo"><img src="img/beutel-frei.webp" width="792" height="1059" alt="The pouch. Black, with the wordmark." decoding="async" loading="lazy"></div><p class="cap"><span class="t">Tin <span class="dot">·</span> 180&#8239;g</span></p></figure>
+      <figure class="beutel reveal"><div class="photo"><img src="img/beutel-frei.webp" width="792" height="1059" alt="The tin. Black, with the wordmark." decoding="async" loading="lazy"></div><p class="cap"><span class="t">Tin <span class="dot">·</span> 180&#8239;g</span></p></figure>
     </div>
     <div class="text c7-12">
       <h2>HESPYRA.<br>30&nbsp;evenings.</h2>
       <p class="lead">Tin <span class="dot">·</span> <span class="mono">180&#8239;g</span> <span class="dot">·</span> <span class="mono">30</span> evenings</p>
       <p class="preis">€<span class="ph">[price]</span></p>
-      <p class="grundpreis vorlaunch"><span class="ph">[Grundpreis]</span>&#8239;€&nbsp;/&nbsp;kg</p>
+      <!-- Preisangaben rechtlich offen -->
+      <p class="grundpreis">€2.63 per evening <span class="dot">·</span> €438.89&#8239;/&#8239;kg</p>
       <!-- Launch: zurück zu „In den Warenkorb“ (EN „Add to cart“).
            T94: Bis dahin steht hier der Hinweis-Knopf; er führt zum Newsletter statt in einen Warenkorb (Klasse .vorlaunch).
            Zum Launch zurück auf:  <button type="button" class="btn solid" id="cartbtn" data-soon="Soon.">Add to cart <span class="arw">→</span></button>
            und das Skript „Warenkorb bis Shop-Start“ wieder einsetzen. -->
-      <a class="btn solid vorlaunch" id="cartbtn" href="#newsletter">Not available yet. One email when it is. <span class="arw">→</span></a>
+      <a class="btn solid vorlaunch" id="cartbtn" href="#newsletter">Let me know when it’s ready. <span class="arw">→</span></a>
+      <p class="small soft nb">Buy once. Decide for yourself when to buy again.</p>
       <p class="small soft nb">Enough for 30 evenings. Tuesdays count.</p>
-      <figure class="loeffel reveal"><div class="photo"><img src="img/scoop-frei.webp" width="1196" height="516" alt="The spoon. Brass, side on." decoding="async" loading="lazy"></div><p class="cap"><span class="t">Spoon <span class="dot">·</span> <span class="ph">[brass, finish tbd]</span></span></p></figure>
+      <figure class="loeffel reveal"><div class="photo"><img src="img/scoop-frei.webp" width="1196" height="516" alt="The spoon. Stainless steel, side on." decoding="async" loading="lazy"></div><p class="cap"><span class="t">Spoon <span class="dot">·</span> <span class="ph">[stainless steel, finish tbd]</span></span></p></figure>
     </div>
   </div>
 </section>
@@ -1158,7 +1161,7 @@
   </div>
   <div class="links"><a class="link" href="journal-en.html">To the journal</a></div>
   <div class="schluss">
-    <p class="schluss-zeit"><span class="sc-zeitteil">It’s <span id="sc-zeit">21<span class="dp">:</span>40</span>.</span> <span id="sc-satz">The evening is still open.</span></p>
+    <p class="schluss-zeit"><span class="sc-zeitteil">It’s <span id="sc-zeit">21<span class="dp">:</span>40</span>.</span> <span id="sc-satz">You’ve still got an evening.</span></p>
   </div>
 </section>
 </div>
@@ -1190,7 +1193,7 @@
 <a href="#produkt">Order</a>
     </div>
     <div>
-      <span class="soft">Evening office hours, 18:00–21:00. Whoever answers works here.</span><br>
+      <span class="soft">Call us in the evening, 18:00–21:00. Whoever answers works here.</span><br>
       <a href="mailto:hallo@hespyra.com">hallo@hespyra.com</a> · <a href="tel:+491727599218">+49 172 7599218</a><br>
       <a href="impressum-en.html">Legal notice</a> · <a href="datenschutz-en.html">Privacy</a><br>
       <a href="https://www.instagram.com/hespyra/" target="_blank" rel="noopener" aria-label="HESPYRA on Instagram">Instagram</a>
@@ -1344,7 +1347,7 @@
       var sc=document.getElementById('sc-zeit'); if(sc) sc.innerHTML=pad(now.getHours())+'<span class="dp">:</span>'+pad(now.getMinutes());
       // Zwei Zeitfenster: 05–16:59 und 17–04:59.
       var st=document.getElementById('sc-satz'), h=now.getHours();
-      if(st){ st.textContent = (h>=5 && h<17) ? 'The evening is still coming.' : 'The evening is still open.'; }
+      if(st){ st.textContent = (h>=5 && h<17) ? 'The evening is still coming.' : 'You’ve still got an evening.'; }
     }
     // Journal-Stempel aus den Artikeldaten
     (function(){var s=document.querySelector('.journal .stamp');if(!s)return;var ds=Array.prototype.map.call(document.querySelectorAll('.journal [data-published]'),function(a){return a.getAttribute('data-published')}).sort().pop();if(!ds)return;var d=new Date(ds),M=['January','February','March','April','May','June','July','August','September','October','November','December'];s.textContent='Latest · '+d.getDate()+' '+M[d.getMonth()]+', '+pad(d.getHours())+':'+pad(d.getMinutes());})();

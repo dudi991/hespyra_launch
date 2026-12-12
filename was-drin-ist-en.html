@@ -988,7 +988,7 @@
 <a href="index-en.html#produkt">Order</a>
     </div>
     <div>
-      <span class="soft">Evening office hours, 18:00–21:00. Whoever answers works here.</span><br>
+      <span class="soft">Call us in the evening, 18:00–21:00. Whoever answers works here.</span><br>
       <a href="mailto:hallo@hespyra.com">hallo@hespyra.com</a> · <a href="tel:+491727599218">+49 172 7599218</a><br>
       <a href="impressum-en.html">Legal notice</a> · <a href="datenschutz-en.html">Privacy</a><br>
       <a href="https://www.instagram.com/hespyra/" target="_blank" rel="noopener" aria-label="HESPYRA on Instagram">Instagram</a>
@@ -1144,7 +1144,7 @@
       var sc=document.getElementById('sc-zeit'); if(sc) sc.innerHTML=pad(now.getHours())+'<span class="dp">:</span>'+pad(now.getMinutes());
       // Zwei Zeitfenster: 05–16:59 und 17–04:59.
       var st=document.getElementById('sc-satz'), h=now.getHours();
-      if(st){ st.textContent = (h>=5 && h<17) ? 'The evening is still coming.' : 'The evening is still open.'; }
+      if(st){ st.textContent = (h>=5 && h<17) ? 'The evening is still coming.' : 'You’ve still got an evening.'; }
     }
     // Journal-Stempel aus den Artikeldaten
     (function(){var s=document.querySelector('.journal .stamp');if(!s)return;var ds=Array.prototype.map.call(document.querySelectorAll('.journal [data-published]'),function(a){return a.getAttribute('data-published')}).sort().pop();if(!ds)return;var d=new Date(ds),M=['January','February','March','April','May','June','July','August','September','October','November','December'];s.textContent='Latest · '+d.getDate()+' '+M[d.getMonth()]+', '+pad(d.getHours())+':'+pad(d.getMinutes());})();

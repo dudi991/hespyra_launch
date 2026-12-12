@@ -34,6 +34,21 @@ Produktseite loeffel-en.html (Arbeitsfassung T119, bitte prüfen): h1 „The sco
 Mono-Zeile „[material] · 6 g · [length] cm", Preiszeile „incl. VAT, plus shipping". Material, Länge
 und Preis sind offen.
 
+Neue EN-Sätze T122 (Arbeitsfassung, bitte prüfen):
+– Hero: „Cocoa for the evening." / „With real vanilla." (fester Umbruch nach dem ersten Satz).
+– Zubereitung h2: „One scoop. That’s it." · Minuten-Zeile: „Takes a minute. We haven’t timed ourselves."
+  (löst „One minute. We haven’t tried faster." aus T97 ab).
+– Formel h2: „Six grams. Rather a lot of work."
+– Bestell-Button: „Let me know when it’s ready." (löst „Not available yet. One email when it is." aus T94 ab,
+  auf index-en, kakao-en und loeffel-en).
+– Footer, alle EN-Seiten: „Call us in the evening, 18:00–21:00." statt „Evening office hours"; Uhrzeit und
+  zweiter Satz unverändert.
+– Schlusszeile, alle EN-Seiten: „You’ve still got an evening." statt „The evening is still open." Die
+  Tagesfassung „The evening is still coming." (05–16:59) steht unverändert.
+– Preiszeile: „€2.63 per evening · €438.89 / kg", darunter „Buy once. Decide for yourself when to buy again."
+– Alt-Texte: „The tin. Black, with the wordmark." und „Tin" statt pouch; Löffel „The spoon. Stainless steel,
+  side on." und „[stainless steel, finish tbd]" statt brass.
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

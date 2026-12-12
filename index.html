@@ -559,8 +559,9 @@
   .produkt .nb + .nb{margin-top:8px}
   .produkt .preis{font-family:"IBM Plex Mono",monospace;font-size:clamp(28px,3vw,40px);line-height:1;
     font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:var(--ink);margin:clamp(28px,3vw,36px) 0 0}
-  /* T43: Grundpreis unter dem Preis — Mono, klein, Farbe wie der Kicker. Platzhalter wie [Preis]; fällt mit der
-     .vorlaunch-Zeile. T115: je Kilogramm, wie auf der Produktseite. */
+  /* T43: Grundpreis unter dem Preis — Mono, klein, Farbe wie der Kicker. T115: je Kilogramm, wie auf der
+     Produktseite. T122: Abendpreis und Kilopreis stehen fest, die Zeile ist kein Platzhalter mehr und
+     trägt kein .vorlaunch; darunter steht der Kaufsatz in Plex Sans. */
   .produkt .grundpreis{font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.4;font-variant-numeric:tabular-nums;letter-spacing:.02em;color:var(--ink-soft);margin:8px 0 0}
   .produkt .preis + .btn,.produkt .grundpreis + .btn{margin-top:24px}
 
@@ -957,7 +958,7 @@
     <div class="photo"></div>
     <div class="text">
       <div class="g12">
-        <h1 class="c1-12">Ein Kakao mit echter Vanille.<br><span class="nw">Zum Anrühren.</span></h1>
+        <h1 class="c1-12">Ein Kakao für den Abend.<br><span class="nw">Mit echter Vanille.</span></h1>
         <!-- Hero-Glas: RENDER, PLATZHALTER. Wird durch das echte Glasfoto ersetzt.
              Bis dahin keine Bildunterschrift: Ein Render hat keinen Ort und keine Uhrzeit. data-zeit="19:50" am Hero ist
              ohne Foto-Beleg — okay für den Testbau, nicht für den Launch. Mit dem Foto kommen seine Uhrzeit in data-ort/data-zeit
@@ -1050,7 +1051,7 @@
 <section class="formel proof narrow" id="proof">
   <div class="kopf">
   <p class="label">Formel</p>
-  <h2>Was drin ist.</h2>
+  <h2>Sechs Gramm. Ziemlich viel Arbeit.</h2>
   <p class="credit">Formuliert mit <a class="link" href="was-drin-ist.html#formuliert">Christian Baker</a>, Profound Formulas, Barcelona.</p>
   </div>
   <div class="daten">
@@ -1073,20 +1074,22 @@
   <p class="label">Bestellen</p>
   <div class="row g12">
     <div class="objekte c1-5">
-      <figure class="beutel reveal"><div class="photo"><img src="img/beutel-frei.webp" width="792" height="1059" alt="Der Beutel. Schwarz, mit Wortmarke." decoding="async" loading="lazy"></div><p class="cap"><span class="t">Dose <span class="dot">·</span> 180&#8239;g</span></p></figure>
+      <figure class="beutel reveal"><div class="photo"><img src="img/beutel-frei.webp" width="792" height="1059" alt="Die Dose. Schwarz, mit Wortmarke." decoding="async" loading="lazy"></div><p class="cap"><span class="t">Dose <span class="dot">·</span> 180&#8239;g</span></p></figure>
     </div>
     <div class="text c7-12">
       <h2>HESPYRA.<br>30&nbsp;Abende.</h2>
       <p class="lead">Dose <span class="dot">·</span> <span class="mono">180&#8239;g</span> <span class="dot">·</span> <span class="mono">30</span> Abende</p>
       <p class="preis"><span class="ph">[Preis]</span>&#8239;€</p>
-      <p class="grundpreis vorlaunch"><span class="ph">[Grundpreis]</span>&#8239;€&nbsp;/&nbsp;kg</p>
+      <!-- Preisangaben rechtlich offen -->
+      <p class="grundpreis">2,63&#8239;€ pro Abend <span class="dot">·</span> 438,89&#8239;€&#8239;/&#8239;kg</p>
       <!-- Launch: zurück zu „In den Warenkorb“.
            T94: Bis dahin steht hier der Hinweis-Knopf; er führt zum Newsletter statt in einen Warenkorb (Klasse .vorlaunch).
            Zum Launch zurück auf:  <button type="button" class="btn solid" id="cartbtn" data-soon="Bald.">In den Warenkorb <span class="arw">→</span></button>
            und das Skript „Warenkorb bis Shop-Start“ wieder einsetzen. -->
       <a class="btn solid vorlaunch" id="cartbtn" href="#newsletter">Noch nicht zu haben. Eine Mail, wenn doch. <span class="arw">→</span></a>
+      <p class="small soft nb">Einmal kaufen. Selbst entscheiden, wann wieder.</p>
       <p class="small soft nb">Reicht für 30 Abende. Dienstage zählen mit.</p>
-      <figure class="loeffel reveal"><div class="photo"><img src="img/scoop-frei.webp" width="1196" height="516" alt="Der Löffel. Messing, quer." decoding="async" loading="lazy"></div><p class="cap"><span class="t">Löffel <span class="dot">·</span> <span class="ph">[Messing, Ausführung offen]</span></span></p></figure>
+      <figure class="loeffel reveal"><div class="photo"><img src="img/scoop-frei.webp" width="1196" height="516" alt="Der Löffel. Edelstahl, quer." decoding="async" loading="lazy"></div><p class="cap"><span class="t">Löffel <span class="dot">·</span> <span class="ph">[Edelstahl, Ausführung offen]</span></span></p></figure>
     </div>
   </div>
 </section>

@@ -6,11 +6,12 @@ Beim Einbau von Preis, Warenkorb und Checkout bleibt unverändert:
 – Mono nur für Zeit, Menge, Preis, Charge
 – Bestellen-Knopf: „In den Warenkorb", sonst nichts
 – Dose statt Standbeutel: Die Verpackung heißt in sichtbarem Text und Meta „Dose" (EN „tin"), die Produktzeile
-  überall „Dose · 180 g · 30 Abende" (EN „Tin · 180 g · 30 evenings"). Alt-Texte und die Klasse .beutel bleiben,
-  bis die Bilder eine Dose zeigen. Die Portionsangabe „pro Portion (6 g)" in der Formel bleibt.
+  überall „Dose · 180 g · 30 Abende" (EN „Tin · 180 g · 30 evenings"). Die Klasse .beutel bleibt,
+  bis die Bilder eine Dose zeigen. Seit T122 nennen auch die Alt-Texte die Dose, obwohl die Bilder noch
+  den Beutel zeigen. Die Portionsangabe „pro Portion (6 g)" in der Formel bleibt.
 
 Bis Launch ersetzt (T94): Im Bestellen-Abschnitt steht statt „In den Warenkorb" ein Knopf im gleichen Stil mit
-„Noch nicht zu haben. Eine Mail, wenn doch." (EN „Not available yet. One email when it is.") und Link auf den
+„Noch nicht zu haben. Eine Mail, wenn doch." (EN seit T122 „Let me know when it’s ready.") und Link auf den
 Newsletter-Abschnitt. Zum Launch zurück auf „In den Warenkorb"; der Rückweg steht als Kommentar im HTML.
 
 Geschmacksgarantie: Bedingungen vor Launch festlegen und rechtlich prüfen.

@@ -49,6 +49,13 @@ Neue EN-Sätze T122 (Arbeitsfassung, bitte prüfen):
 – Alt-Texte: „The tin. Black, with the wordmark." und „Tin" statt pouch; Löffel „The spoon. Stainless steel,
   side on." und „[stainless steel, finish tbd]" statt brass.
 
+Neue EN-Sätze T123 (Startmail, Arbeitsfassung, bitte prüfen):
+– Knopf im Feld: „Let me know" · Platzhalter „Email".
+– Feine Zeile: „One email at launch. Nothing else. Unsubscribe anytime, details in the privacy policy."
+– Fehler: „Please enter a valid email address." (Wortlaut wie beim Newsletter).
+– Erfolg: „An email is on its way. Confirm it, and you’ll hear from us at launch." (Arbeitsfassung).
+– Solange die Liste fehlt: „Not set up yet. Please use the newsletter below."
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

@@ -515,10 +515,18 @@
      ist aufgehoben. */
   .journal .links{margin-top:clamp(40px,5vw,60px)}
   .schluss{margin-top:clamp(90px,10vw,150px)}
-  .schluss-zeit{font-size:clamp(28px,3.4vw,42px);line-height:1.1;letter-spacing:-.03em;font-weight:500;
-    max-width:34ch;margin:0;text-wrap:balance}
-  .schluss-zeit #sc-zeit{font-family:"IBM Plex Mono",monospace;font-weight:400;font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:#93a0ba}
-  .schluss-zeit .dp{font-family:"IBM Plex Sans",sans-serif;font-weight:500;color:inherit}
+  /* T123: Über dem Satz steht klein die Uhrzeit des Besuchers — dieselbe Quelle wie in der Kopfzeile.
+     Ohne JavaScript bleibt die Zeile weg (.js-uhr) und der Satz steht allein. Der Satz hat die Größe der
+     Wahrheit-h2 und steht in Newsreader kursiv: Navy und Newsreader gehören zusammen (T25). Ein eigener
+     Kursivschnitt ist nicht gehostet, der Browser neigt den aufrechten. */
+  .schluss-uhr{display:none;font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.4;
+    letter-spacing:.04em;font-variant-numeric:tabular-nums;color:#93a0ba;margin:0 0 clamp(18px,2.2vw,28px)}
+  .js-uhr .schluss-uhr{display:block}
+  /* Größe, Zeilenhöhe und Laufweite sind die der Wahrheit-h2 (section.wahrheit h2), in beiden Stufen. */
+  .schluss-zeit{font-family:"Newsreader",serif;font-style:italic;font-weight:400;
+    font-size:clamp(30px,8.5vw,36px);line-height:1.06;letter-spacing:0;
+    max-width:none;margin:0;text-wrap:balance}
+  @media(min-width:768px){.schluss-zeit{font-size:clamp(40px,5.6vw,80px)}}
 
   /* ---------- 9 PRODUKT: ein Commerce-Moment ---------- */
   .produkt h2{font-size:clamp(34px,5.6vw,64px);letter-spacing:-.035em}
@@ -619,7 +627,7 @@
   @media print{
     .bar{display:none}
     .journal-wrap{background:none;color:var(--ink)}
-    .journal .kicker,.journal .excerpt,.journal .stamp,.schluss-zeit #sc-zeit{color:var(--ink-soft)}
+    .journal .kicker,.journal .excerpt,.journal .stamp,.schluss-uhr{color:var(--ink-soft)}
     .journal .photo{background:var(--photo)}
     .reveal,html.js-reveal .reveal:not(.in){opacity:1;transform:none}
     .photo img{opacity:1}
@@ -635,7 +643,6 @@
     .hero .hero-what,.hero .lead{font-size:20px}   /* Sublines gleich groß */
     .hero .hero-what-sub{font-size:16px}
     .welt .grid{margin-top:40px}
-    .schluss-zeit{letter-spacing:-.02em}
     .btn.solid{width:100%;justify-content:space-between}
   }
   /* A3 (v0.46): Der Rubrik-Kicker ist ein Link. Weil verschachtelte a ungültig sind, ist die
@@ -798,10 +805,9 @@
     section.ritual .text > :not(.lead),section.geschmack .text > :not(.t1):not(.t3){max-width:var(--fuenf)}
     section.ritual .text h2,section.geschmack .text h2{font-size:clamp(40px, 3vw, 58px)}
   }
-  /* T28 Mobil: Schlusszeile bricht nur nach dem Punkt — Zeitteil und Satz je eine Zeile, innen kein Umbruch.
-     Journal-Titel und -Anriss (Newsreader): keine automatische Silbentrennung. */
+  /* T123: Der Zeitteil der Schlusszeile steht jetzt als eigene Zeile darüber; die Umbruchregel von T28
+     entfällt damit. Journal-Titel und -Anriss (Newsreader): keine automatische Silbentrennung. */
   @media(max-width:767px){
-    .schluss-zeit .sc-zeitteil,.schluss-zeit #sc-satz{display:block;white-space:nowrap}
     .journal .ttl,.journal .excerpt{hyphens:manual}
   }
   /* LAUNCH: Bestellen als Rahmen-Knopf in Textfarbe, ohne Unterstreichung; Hover invertiert.
@@ -882,6 +888,38 @@
   @media(max-width:767px){
     .formel tr:not(:has(td[colspan])) td:first-child{overflow-wrap:anywhere}
   }
+
+  /* ---------- T123 Besucheruhr ---------- */
+  /* Ganz rechts hinter dem Sprachumschalter: die lokale Zeit des Besuchers, nicht unsere. Der
+     ORTSZEIT-Moment links am Logo bleibt davon unberührt — der ist ein Moment von uns, kein Zeitanzeiger.
+     Der Abstand zum Sprachumschalter ist der Navigationsabstand (nav ul gap), ohne Zusatzregel.
+     Ohne JavaScript bleibt die Uhr weg: .js-uhr setzt erst das Script am Seitenende. */
+  .uhr-li{display:none}
+  .js-uhr .uhr-li{display:block}
+  .uhr{display:inline-flex;align-items:center;gap:7px;font-family:"IBM Plex Mono",monospace;font-size:12px;
+    letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--ink-soft);white-space:nowrap}
+  .uhr .mond{flex:none;color:var(--ink)}
+  @media(max-width:859px){
+    /* Nicht in der Kopfzeile, sondern als erste Zeile im aufgeklappten Menü. Die Linie darunter trennt
+       sie von „Journal"; der erste Menüpunkt trägt selbst keine (nav li:first-child a). */
+    .uhr-li{order:-1}
+    .uhr{display:flex;padding:14px 0;font-size:14px;letter-spacing:.02em;border-bottom:1px solid var(--hair)}
+  }
+
+  /* ---------- T123 Startmail ---------- */
+  /* Klappt unter dem Knopf auf. Feld, Linie und Zeilen wie beim Newsletter, nur enger gesetzt, weil es
+     kein eigener Abschnitt ist, sondern zum Knopf gehört. */
+  .startmail{margin-top:20px;max-width:460px}
+  .startmail form{display:flex;gap:0;border-bottom:1px solid var(--hair);transition:border-color .3s var(--ease)}
+  .startmail form:focus-within{border-color:var(--ink)}
+  .startmail input{flex:1;border:0;background:transparent;padding:12px 0;font:inherit;font-size:16px;letter-spacing:-.005em}
+  .startmail input:focus{outline:0}
+  .startmail input::placeholder{color:#a8a69d}
+  .startmail button{border:0;background:transparent;font:inherit;font-size:16px;font-weight:500;letter-spacing:-.005em;
+    cursor:pointer;padding:12px 0 12px 18px;color:var(--ink);white-space:nowrap}
+  .startmail .sm-err{font-size:14px;line-height:1.45;color:var(--ink);margin:8px 0 0}
+  .startmail .sm-ok{font-size:15px;line-height:1.45;color:var(--ink);margin:14px 0 0}
+  .startmail .fine{font-size:13px;line-height:1.45;color:var(--ink-soft);margin:14px 0 0}
 </style>
 <!-- JSON-LD: Preis/Verfügbarkeit (offers) ergänzen, wenn der Shop steht -->
 <!-- D5: prüfen (JSON-LD description) -->
@@ -927,6 +965,9 @@
       <li><a href="#faq">Fragen</a></li>
       <li><a class="shop" href="#produkt">Bestellen</a></li>
       <li><a class="lang" href="index-en.html" hreflang="en" lang="en" data-lang="en" title="English">EN</a></li>
+      <!-- T123: Uhrzeit des Besuchers, ganz rechts. Ab 860px in der Kopfzeile, darunter als erste
+           Zeile im aufgeklappten Menü (CSS: order:-1). Ohne JavaScript steht hier nichts. -->
+      <li class="uhr-li"><span class="uhr"><svg class="mond" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><span class="uhr-zeit">--<span class="dp">:</span>--</span></span></li>
     </ul>
     <div class="menu"><a href="#produkt">Bestellen</a> <span class="dot">·</span> <a class="lang" href="index-en.html" hreflang="en" lang="en" data-lang="en" title="English">EN</a> <span class="dot dot-menu">·</span> <button type="button" id="menubtn" aria-expanded="false" aria-controls="mainnav">Menü</button></div>
   </nav>
@@ -1086,7 +1127,21 @@
            T94: Bis dahin steht hier der Hinweis-Knopf; er führt zum Newsletter statt in einen Warenkorb (Klasse .vorlaunch).
            Zum Launch zurück auf:  <button type="button" class="btn solid" id="cartbtn" data-soon="Bald.">In den Warenkorb <span class="arw">→</span></button>
            und das Skript „Warenkorb bis Shop-Start“ wieder einsetzen. -->
-      <a class="btn solid vorlaunch" id="cartbtn" href="#newsletter">Noch nicht zu haben. Eine Mail, wenn doch. <span class="arw">→</span></a>
+      <button type="button" class="btn solid vorlaunch" id="cartbtn" aria-expanded="false" aria-controls="startmail">Noch nicht zu haben. Eine Mail, wenn doch. <span class="arw">→</span></button>
+      <!-- T123 Startmail: eigene Liste („startmail"), nicht der Monatsbrief. Der Knopf springt nicht
+           mehr zum Newsletter, sondern klappt dieses Feld auf. Die Formular-URL steht noch aus:
+           solange hier der Platzhalter steht, hält das Skript das Absenden an. -->
+      <div class="startmail" id="startmail" hidden>
+        <form action="[STARTMAIL-FORMULAR-URL]" method="post" target="rm_iframe" novalidate>
+          <input type="hidden" name="liste" value="startmail">
+          <input type="email" name="email" autocomplete="email" required placeholder="E-Mail" aria-label="E-Mail" aria-describedby="sm-err">
+          <button type="submit">Bescheid geben</button>
+        </form>
+        <p class="sm-err" id="sm-err" role="alert" hidden>Bitte eine gültige E-Mail-Adresse.</p>
+        <p class="sm-err" id="sm-tbd" role="alert" hidden>Noch nicht eingerichtet. Bitte den Newsletter unten nutzen.</p>
+        <p class="sm-ok" id="sm-done" role="status" hidden>Eine Mail ist unterwegs. Bestätige sie, dann kommt die zum Start.</p>
+        <p class="fine">Eine Mail zum Start. Sonst nichts. Abmelden jederzeit, Näheres im <a class="link" href="datenschutz.html">Datenschutz</a>.</p>
+      </div>
       <p class="small soft nb">Einmal kaufen. Selbst entscheiden, wann wieder.</p>
       <p class="small soft nb">Reicht für 30 Abende. Dienstage zählen mit.</p>
       <figure class="loeffel reveal"><div class="photo"><img src="img/scoop-frei.webp" width="1196" height="516" alt="Der Löffel. Edelstahl, quer." decoding="async" loading="lazy"></div><p class="cap"><span class="t">Löffel <span class="dot">·</span> <span class="ph">[Edelstahl, Ausführung offen]</span></span></p></figure>
@@ -1157,7 +1212,8 @@
   </div>
   <div class="links"><a class="link" href="journal.html">Ins Journal</a></div>
   <div class="schluss">
-    <p class="schluss-zeit"><span class="sc-zeitteil">Es ist <span id="sc-zeit">21<span class="dp">:</span>40</span>.</span> <span id="sc-satz">Der Abend ist noch offen.</span></p>
+    <p class="schluss-uhr"><span class="uhr-zeit" id="sc-zeit">--<span class="dp">:</span>--</span></p>
+    <p class="schluss-zeit"><span id="sc-satz">Der Abend ist noch offen.</span></p>
   </div>
 </section>
 </div>
@@ -1354,5 +1410,50 @@
 </script>
 
 <iframe name="rm_iframe" id="rm_iframe" title="rapidmail" style="position:absolute;width:0;height:0;border:0;left:-9999px" aria-hidden="true"></iframe>
+
+<!-- T123: Besucheruhr. Lokale Zeit des Besuchers, zur vollen Minute nachgestellt. Setzt .js-uhr —
+     ohne JavaScript bleiben Kopfzeilen-Uhr und Schlusszeilen-Uhr verborgen. -->
+<script>
+  (function(){
+    document.documentElement.classList.add('js-uhr');
+    var felder=document.querySelectorAll('.uhr-zeit');
+    if(!felder.length)return;
+    function p(n){return String(n).padStart(2,'0')}
+    function stellen(){
+      var d=new Date(), s=p(d.getHours())+'<span class="dp">:</span>'+p(d.getMinutes());
+      for(var k=0;k<felder.length;k++)felder[k].innerHTML=s;
+    }
+    stellen();
+    setTimeout(function(){stellen();setInterval(stellen,60000)}, 1000*(61-new Date().getSeconds()));
+  })();
+</script>
+
+<!-- T123 Startmail: Technik wie beim Newsletter — Prüfung im Browser, POST ins unsichtbare iframe.
+     Eigene Liste, eigenes Kennzeichen. Kein eigenes Umami-Ereignis: der Klick auf den Knopf zählt
+     bereits als bestellen_click, und T59 lässt genau sechs Ereignisse zu. -->
+<script>
+  (function(){
+    var knopf=document.getElementById('cartbtn'), box=document.getElementById('startmail');
+    if(!knopf||!box)return;
+    var f=box.querySelector('form'), i=f.querySelector('input[name="email"]'),
+        err=document.getElementById('sm-err'), tbd=document.getElementById('sm-tbd'), ok=document.getElementById('sm-done');
+    var RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    knopf.addEventListener('click',function(){
+      var auf=box.hidden;
+      box.hidden=!auf;
+      knopf.setAttribute('aria-expanded',auf?'true':'false');
+      if(auf)i.focus();
+    });
+    f.addEventListener('submit',function(e){
+      var v=(i.value||'').trim();
+      if(!RE.test(v)){e.preventDefault();err.hidden=false;i.setAttribute('aria-invalid','true');i.focus();return;}
+      i.value=v;err.hidden=true;i.removeAttribute('aria-invalid');
+      // Platzhalter statt Formular-URL: lieber nichts senden als eine Adresse, die niemand bekommt.
+      if((f.getAttribute('action')||'').charAt(0)==='['){e.preventDefault();tbd.hidden=false;return;}
+      tbd.hidden=true;
+      setTimeout(function(){f.hidden=true;ok.hidden=false;},0);
+    });
+  })();
+</script>
 </body>
 </html>

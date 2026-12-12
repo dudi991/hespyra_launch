@@ -46,13 +46,18 @@
 /* T117 Vorschaubilder: direkt unter der Kachel, mittig, je 64 × 64 px mit 8px Abstand, gleicher
    Kachelton, 6px Innenabstand. Keine Linien, keine Rahmen: das aktive Bild steht in voller
    Deckkraft, die anderen gedämpft, bei Hover und Tastaturfokus ebenfalls voll. Der Fokusrahmen der
-   Seite (:focus-visible) bleibt unangetastet. */
+   Seite (:focus-visible) bleibt unangetastet. T129: Das aktive Bild trägt zusätzlich eine Safranlinie
+   unter sich (siehe unten). */
 .pdp .mini{display:flex;justify-content:center;gap:8px;margin-top:12px}
 /* T118: Der Kachelton sitzt am Knopf, die Deckkraft am Bild darin. Vorher lag beides am Knopf —
    die Deckkraft blasste den Ton mit auf, und die drei Vorschaubilder hatten verschieden helle
    Hintergründe. Jetzt misst der Hintergrund überall #f2f1ec, gedämpft ist nur das Motiv. */
-.pdp .mini button{flex:0 0 auto;width:64px;height:64px;padding:0;border:0;background:#f2f1ec;
-  cursor:pointer;line-height:0}
+.pdp .mini button{position:relative;flex:0 0 auto;width:64px;height:64px;padding:0;border:0;
+  background:#f2f1ec;cursor:pointer;line-height:0}
+/* T129: Linie unter dem aktiven Vorschaubild — 1px in Safran, so breit wie das Bild, 4px darunter.
+   Sie liegt außerhalb des Knopfes und ändert darum weder seine Größe noch die Reihe. */
+.pdp .mini button[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;
+  top:calc(100% + 4px);height:1px;background:var(--akzent)}
 .pdp .mini .photo{display:block;width:64px;height:64px;background:transparent;opacity:.5;
   transition:opacity .3s var(--ease)}
 .pdp .mini button[aria-pressed="true"] .photo,
@@ -63,6 +68,8 @@
    die h1-Stufe ist für die volle Seitenbreite gemacht. */
 .pdp .kauf h1{font-size:clamp(30px,4.2vw,52px);line-height:1.06;letter-spacing:-.03em}
 .pdp .kauf h1 + .lead{margin-top:18px}
+/* T129: Unter der h1 stehen zwei Absätze — erst, wofür der Kakao da ist, dann die Zubereitung. */
+.pdp .kauf h1 + .lead + .lead{margin-top:10px}
 .pdp .kauf .spez{font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.5;
   letter-spacing:.01em;font-variant-numeric:tabular-nums;color:var(--ink-soft);margin:16px 0 0}
 .pdp .kauf .hair{border:0;border-top:1px solid var(--hair);margin:clamp(28px,3vw,36px) 0 0}
@@ -89,6 +96,8 @@
 .pdp .grundpreis{font-size:13px;line-height:1.4;color:var(--ink-soft);margin:8px 0 0}
 .pdp .grundpreis .mono{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;
   letter-spacing:.02em}
+/* T129: Der Steuer- und Versandhinweis steht als eigene Zeile darunter, eng wie ein Zeilenpaar. */
+.pdp .grundpreis + .grundpreis{margin-top:2px}
 /* Der Knopf nimmt die ganze Spaltenbreite — wie der Bestellen-Knopf der Startseite unter 600px. */
 .pdp .grundpreis + .btn{margin-top:24px}
 .pdp .btn.solid{width:100%;justify-content:space-between}
@@ -113,6 +122,15 @@
 /* T120: Stehen in einer Spalte zwei Blöcke, trennt sie der gestapelte Blockabstand — derselbe Wert,
    mit dem unter 860px die Spalten untereinander stehen. */
 .unten .spalte .textblock + .textblock{margin-top:var(--raum-eng)}
+/* T129: Die drei Hauptzutaten im Formel-Block. Gleiche Gestalt wie die Formeltabelle der Startseite:
+   Name links, Menge rechts in Mono 15px, Haarlinie über der ersten und unter jeder Zeile. */
+.unten .zutaten{border-collapse:collapse;width:100%;margin-top:26px;font-size:15px}
+.unten .zutaten td{padding:15px 0;border-bottom:1px solid var(--hair);vertical-align:baseline}
+.unten .zutaten tr:first-child td{border-top:1px solid var(--hair)}
+.unten .zutaten td:last-child{text-align:right;white-space:nowrap;font-family:"IBM Plex Mono",monospace;
+  font-variant-numeric:tabular-nums;font-size:15px;color:var(--ink-soft)}
+/* T129: Gedämpfter Nachsatz unter dem Satz eines Blocks, in Textgröße. */
+.unten .textblock .nach{margin:10px 0 0;font-size:15px;line-height:1.5;color:var(--ink-soft)}
 /* T116 Pflichthinweis: volle Inhaltsbreite, Haarlinie darüber. */
 .pflicht p{border-top:1px solid var(--hair);padding-top:26px;margin:0}
 /* Zubereitung: die drei Variantenpaare der Startseite (T103, Farben nach T106). Ohne deren Textfeld

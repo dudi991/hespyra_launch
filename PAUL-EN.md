@@ -69,6 +69,18 @@ Neue EN-Sätze T127 (Arbeitsfassung, bitte prüfen):
 – Mono-Zeile auf loeffel-en.html: „Stainless steel, brushed · 6 g · [length] cm".
 – Alt-Text des Löffelbildes: „Brushed stainless steel scoop, engraved 6 g at the end of the handle".
 
+Neue EN-Sätze T129 (Arbeitsfassung, bitte prüfen):
+– Bestellbereich index-en: „Tin · 180 g · 6 g per evening“ (löst „Tin · 180 g · 30 evenings“ ab) und
+  „Tuesdays count.“ allein (löst „Enough for 30 evenings. Tuesdays count.“ ab).
+– kakao-en, Zeile unter der h1: „For the evening. With magnesium, L-theanine and saffron.“
+– kakao-en, Mono-Zeile: „Tin · 180 g · 30 evenings, 6 g each“.
+– kakao-en, Preiszeile zweizeilig: „€2.63 per evening · €438.89 / kg“, darunter „incl. VAT, plus
+  shipping“.
+– kakao-en, Link des Formel-Blocks: „Six grams. Rather a lot of work. →“ (löst „What’s in it“ ab).
+– kakao-en, unter „The scoop.“: „Six grams. Exactly one evening.“
+– loeffel-en, Satz unter „The scoop.“: „Six grams. Exactly one evening.“ (löst „Measures six grams.
+  Exactly one evening.“ ab).
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

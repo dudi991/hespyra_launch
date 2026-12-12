@@ -540,7 +540,10 @@
   .produkt figure .photo{background:transparent}
   .produkt figure .photo img{object-fit:contain}
   .produkt .beutel .photo{aspect-ratio:792/1059}
-  .produkt .loeffel .photo{aspect-ratio:1448/1086}   /* T127: Maß des neuen Löffelbildes */
+  /* T127: Maß des neuen Löffelbildes. T129: Das Bild ist freigestellt — der Grund der Aufnahme ist
+     durchsichtig, nicht auf Papierton gerechnet. Deshalb hier kein --photo als Füllung: es trägt der
+     Papierton der Seite, und es gibt keine Fläche, die heller oder dunkler stehen könnte. */
+  .produkt .loeffel .photo{aspect-ratio:1448/1086;background:transparent}
   .produkt .loeffel{width:60%;padding-top:48px}
   @media(min-width:860px){
     /* Beide Unterkanten auf einer Linie: beide Spalten füllen die Reihenhöhe, Beutel und Löffel sitzen
@@ -709,7 +712,7 @@
   }
   /* T20: Mobil — Bestellen/FAQ-Abstände. */
   @media(max-width:767px){
-    .produkt .loeffel{margin-top:calc(var(--raum-eng) + 24px)}          /* „Reicht für 30 Abende …“ → Löffel */
+    .produkt .loeffel{margin-top:calc(var(--raum-eng) + 24px)}          /* „Dienstage zählen mit.“ → Löffel */
     .produkt{padding-bottom:0}
     .produkt .loeffel .cap{min-height:0}                               /* keine Reservezeile vor der FAQ */
     .produkt + .faq{margin-top:var(--raum-mit)}                         /* Löffel-Bildunterschrift → FAQ = Standard-Section-Abstand */
@@ -1119,7 +1122,7 @@
     </div>
     <div class="text c7-12">
       <h2>HESPYRA.<br>30&nbsp;Abende.</h2>
-      <p class="lead">Dose <span class="dot">·</span> <span class="mono">180&#8239;g</span> <span class="dot">·</span> <span class="mono">30</span> Abende</p>
+      <p class="lead">Dose <span class="dot">·</span> <span class="mono">180&#8239;g</span> <span class="dot">·</span> <span class="mono">6&#8239;g</span> pro Abend</p>
       <p class="preis">79&#8239;€</p>
       <!-- Preisangaben rechtlich offen -->
       <p class="grundpreis">2,63&#8239;€ pro Abend <span class="dot">·</span> 438,89&#8239;€&#8239;/&#8239;kg</p>
@@ -1141,7 +1144,7 @@
         <p class="fine">Wir schreiben, wenn es so weit ist. Danach ungefähr einmal im Monat. Abmelden jederzeit, Näheres im <a class="link" href="datenschutz.html">Datenschutz</a>.</p>
       </div>
       <p class="small soft nb">Kein Abo. Du bestellst nach, wenn du magst.</p>
-      <p class="small soft nb">Reicht für 30 Abende. Dienstage zählen mit.</p>
+      <p class="small soft nb">Dienstage zählen mit.</p>
       <figure class="loeffel reveal"><div class="photo"><img src="img/scoop-6g-papier.webp" width="1448" height="1086" alt="Messlöffel aus gebürstetem Edelstahl, am Griffende die Gravur 6 g" decoding="async" loading="lazy"></div><p class="cap"><span class="t">Löffel <span class="dot">·</span> Edelstahl, gebürstet <span class="ph">[Ausführung offen]</span></span></p></figure>
     </div>
   </div>

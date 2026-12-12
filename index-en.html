@@ -544,7 +544,10 @@
   .produkt figure .photo{background:transparent}
   .produkt figure .photo img{object-fit:contain}
   .produkt .beutel .photo{aspect-ratio:792/1059}
-  .produkt .loeffel .photo{aspect-ratio:1448/1086}   /* T127: Maß des neuen Löffelbildes */
+  /* T127: Maß des neuen Löffelbildes. T129: Das Bild ist freigestellt — der Grund der Aufnahme ist
+     durchsichtig, nicht auf Papierton gerechnet. Deshalb hier kein --photo als Füllung: es trägt der
+     Papierton der Seite, und es gibt keine Fläche, die heller oder dunkler stehen könnte. */
+  .produkt .loeffel .photo{aspect-ratio:1448/1086;background:transparent}
   .produkt .loeffel{width:60%;padding-top:48px}
   @media(min-width:860px){
     /* Beide Unterkanten auf einer Linie: beide Spalten füllen die Reihenhöhe, Beutel und Löffel sitzen
@@ -713,7 +716,7 @@
   }
   /* T20: Mobil — Bestellen/FAQ-Abstände. */
   @media(max-width:767px){
-    .produkt .loeffel{margin-top:calc(var(--raum-eng) + 24px)}          /* „Reicht für 30 Abende …“ → Löffel */
+    .produkt .loeffel{margin-top:calc(var(--raum-eng) + 24px)}          /* „Dienstage zählen mit.“ → Löffel */
     .produkt{padding-bottom:0}
     .produkt .loeffel .cap{min-height:0}                               /* keine Reservezeile vor der FAQ */
     .produkt + .faq{margin-top:var(--raum-mit)}                         /* Löffel-Bildunterschrift → FAQ = Standard-Section-Abstand */
@@ -1123,7 +1126,7 @@
     </div>
     <div class="text c7-12">
       <h2>HESPYRA.<br>30&nbsp;evenings.</h2>
-      <p class="lead">Tin <span class="dot">·</span> <span class="mono">180&#8239;g</span> <span class="dot">·</span> <span class="mono">30</span> evenings</p>
+      <p class="lead">Tin <span class="dot">·</span> <span class="mono">180&#8239;g</span> <span class="dot">·</span> <span class="mono">6&#8239;g</span> per evening</p>
       <p class="preis">€79</p>
       <!-- Preisangaben rechtlich offen -->
       <p class="grundpreis">€2.63 per evening <span class="dot">·</span> €438.89&#8239;/&#8239;kg</p>
@@ -1145,7 +1148,7 @@
         <p class="fine">We’ll write when it’s ready. After that, about once a month. Unsubscribe anytime, details in the <a class="link" href="datenschutz-en.html">privacy policy</a>.</p>
       </div>
       <p class="small soft nb">No subscription. Reorder whenever you like.</p>
-      <p class="small soft nb">Enough for 30 evenings. Tuesdays count.</p>
+      <p class="small soft nb">Tuesdays count.</p>
       <figure class="loeffel reveal"><div class="photo"><img src="img/scoop-6g-papier.webp" width="1448" height="1086" alt="Brushed stainless steel scoop, engraved 6 g at the end of the handle" decoding="async" loading="lazy"></div><p class="cap"><span class="t">Scoop <span class="dot">·</span> Stainless steel, brushed <span class="ph">[finish to be confirmed]</span></span></p></figure>
     </div>
   </div>

@@ -786,9 +786,10 @@
     </div>
   </div>
   <div class="kauf">
-    <h1>Kakao mit echter Vanille.</h1>
+    <h1>Kakao mit echter Vanille.</h1>
+    <p class="lead">Für den Abend. Mit Magnesium, L-Theanin und Safran.</p>
     <p class="lead">Ein Löffel, eine Minute. Mit Wasser, Milch oder Haferdrink.</p>
-    <p class="spez">Dose <span class="dot">·</span> 180&#8239;g <span class="dot">·</span> 30 Abende</p>
+    <p class="spez">Dose <span class="dot">·</span> 180&#8239;g <span class="dot">·</span> 30 Abende à 6&#8239;g</p>
     <hr class="hair">
     <div class="menge">
       <label class="mlabel" for="menge">Menge</label>
@@ -800,7 +801,8 @@
     </div>
     <!-- Preisangaben rechtlich offen -->
     <p class="preis" id="preis" data-einzel="79">79&#8239;€</p>
-    <p class="grundpreis"><span class="mono">2,63&#8239;€ pro Abend <span class="dot">·</span> 438,89&#8239;€&#8239;/&#8239;kg</span> <span class="dot">·</span> inkl. MwSt., zzgl. Versand</p>
+    <p class="grundpreis"><span class="mono">2,63&#8239;€ pro Abend <span class="dot">·</span> 438,89&#8239;€&#8239;/&#8239;kg</span></p>
+    <p class="grundpreis">inkl. MwSt., zzgl. Versand</p>
     <!-- T94: derselbe vorläufige Knopf wie im Bestellen-Abschnitt der Startseite — er führt zum Newsletter,
          nicht in einen Warenkorb. Zum Launch wird daraus „In den Warenkorb“ mit der Menge aus #menge. -->
     <button type="button" class="btn solid vorlaunch" id="cartbtn" aria-expanded="false" aria-controls="startmail">Noch nicht zu haben. Eine Mail, wenn doch. <span class="arw">→</span></button>
@@ -819,8 +821,8 @@
     <!-- Versand und Lieferzeit – offen -->
     <!-- Bedingungen offen (Frist, angebrochene Dose) – vor Launch in FAQ ergänzen -->
     <p class="small garantie">Schmeckt nicht? Geld zurück.</p>
-    <p class="small soft nb">Ohne Zuckerzusatz, ohne Süßstoffe.</p>
     <p class="small soft nb">Kein Abo. Du bestellst nach, wenn du magst.</p>
+    <p class="small soft nb">Ohne Zuckerzusatz, ohne Süßstoffe.</p>
   </div>
 </section>
 
@@ -841,11 +843,19 @@
     <div class="textblock">
       <p class="label">Formel</p>
       <p class="lead">Elf Zutaten, sechs Gramm pro Portion.</p>
-      <p class="mehr"><a class="link" href="was-drin-ist.html">Was drin ist</a></p>
+      <!-- T129: Namen und Mengen stehen genauso in der Formeltabelle der Startseite. Ändert sich dort
+           etwas, ändert es sich hier mit. -->
+      <table class="zutaten">
+        <tr><td>Magnesium (Bisglycinat und Taurat)</td><td>150&nbsp;mg</td></tr>
+        <tr><td>L-Theanin (aus Grüntee-Extrakt)</td><td>100&nbsp;mg</td></tr>
+        <tr><td>Safran (Affron®, Extrakt)</td><td>28&nbsp;mg</td></tr>
+      </table>
+      <p class="mehr"><a class="link" href="was-drin-ist.html">Sechs Gramm. Ziemlich viel Arbeit. →</a></p>
     </div>
     <div class="textblock">
       <p class="label">Dazu</p>
       <p class="lead">Der Löffel.</p>
+      <p class="nach">Sechs Gramm. Genau ein Abend.</p>
       <p class="mehr"><a class="link" href="loeffel.html">Zum Löffel</a></p>
     </div>
   </div>
@@ -1100,8 +1110,8 @@
     feld.addEventListener('change',function(){zeige(true)});
     zeige(true);
   })();
-</script>
-
+</script>
+
 <iframe name="rm_iframe" id="rm_iframe" title="rapidmail" style="position:absolute;width:0;height:0;border:0;left:-9999px" aria-hidden="true"></iframe>
 
 <!-- T123 Startmail: Technik wie beim Newsletter — Prüfung im Browser, POST ins unsichtbare iframe.

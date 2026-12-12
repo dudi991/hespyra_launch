@@ -104,6 +104,9 @@
 /* T119: Ein Block, der nur aus seinem Kicker besteht, bleibt unsichtbar, bis sein Text steht.
    Dann die Klasse .leer entfernen — das Markup bleibt, wo es ist. */
 .unten .textblock.leer{display:none}
+/* T120: Stehen in einer Spalte zwei Blöcke, trennt sie der gestapelte Blockabstand — derselbe Wert,
+   mit dem unter 860px die Spalten untereinander stehen. */
+.unten .spalte .textblock + .textblock{margin-top:var(--raum-eng)}
 /* T116 Pflichthinweis: volle Inhaltsbreite, Haarlinie darüber. */
 .pflicht p{border-top:1px solid var(--hair);padding-top:26px;margin:0}
 /* Zubereitung: die drei Variantenpaare der Startseite (T103, Farben nach T106). Ohne deren Textfeld

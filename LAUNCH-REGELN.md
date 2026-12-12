@@ -15,6 +15,8 @@ Newsletter-Abschnitt. Zum Launch zurück auf „In den Warenkorb"; der Rückweg 
 
 Geschmacksgarantie: Bedingungen vor Launch festlegen und rechtlich prüfen.
 
+Löffel: Edelstahl, Gravur „6 g", kein Logo. Produktbilder zeigen den echten Löffel.
+
 Änderungen daran nur mit ausdrücklicher Anweisung „Launch-Regel ändern".
 
 Humor: höchstens ein trockener Satz pro Abschnitt. Der interessante Satz darf klein sein; danach nicht erklären.

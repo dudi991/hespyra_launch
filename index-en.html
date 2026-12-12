@@ -519,18 +519,15 @@
      ist aufgehoben. */
   .journal .links{margin-top:clamp(40px,5vw,60px)}
   .schluss{margin-top:clamp(90px,10vw,150px)}
-  /* T124: Zwei Zeilen, dieselbe Schrift und Größe — zusammen ein Gedanke. Oben die Uhrzeit des Besuchers,
-     aufrecht; darunter der Satz, kursiv. Ohne JavaScript fehlt die erste Zeile und der Satz steht allein
-     (.js-uhr setzt das Script am Seitenende). Größe, Zeilenhöhe und Laufweite sind die der Wahrheit-h2
-     (section.wahrheit h2), in beiden Stufen. Newsreader hat hier keinen eigenen Kursivschnitt, der
-     Browser neigt den aufrechten. */
-  .schluss-jetzt,.schluss-zeit{font-family:"Newsreader",serif;font-weight:400;
-    font-size:clamp(30px,8.5vw,36px);line-height:1.06;letter-spacing:0;
-    max-width:none;margin:0;text-wrap:balance}
-  @media(min-width:768px){.schluss-jetzt,.schluss-zeit{font-size:clamp(40px,5.6vw,80px)}}
-  .schluss-jetzt{display:none;font-style:normal}
-  .js-uhr .schluss-jetzt{display:block}
-  .schluss-zeit{font-style:italic}
+  /* T125: wieder die Fassung vor T123 — eine Zeile in Plex Sans, nur die Ziffern der Uhrzeit gedämpft
+     und in Mono; „Uhr" steht außerhalb von #sc-zeit und hat darum die Farbe des Satzes. Ohne JavaScript
+     fehlt der Zeitteil und der zweite Satz steht allein (.js-uhr setzt das Script am Seitenende). */
+  .schluss-zeit{font-size:clamp(28px,3.4vw,42px);line-height:1.1;letter-spacing:-.03em;font-weight:500;
+    max-width:34ch;margin:0;text-wrap:balance}
+  .schluss-zeit #sc-zeit{font-family:"IBM Plex Mono",monospace;font-weight:400;font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:#93a0ba}
+  .schluss-zeit .dp{font-family:"IBM Plex Sans",sans-serif;font-weight:500;color:inherit}
+  .sc-zeitteil{display:none}
+  .js-uhr .sc-zeitteil{display:inline}
 
   /* ---------- 9 PRODUKT: ein Commerce-Moment ---------- */
   .produkt h2{font-size:clamp(34px,5.6vw,64px);letter-spacing:-.035em}
@@ -631,7 +628,7 @@
   @media print{
     .bar{display:none}
     .journal-wrap{background:none;color:var(--ink)}
-    .journal .kicker,.journal .excerpt,.journal .stamp,.schluss-jetzt{color:var(--ink-soft)}
+    .journal .kicker,.journal .excerpt,.journal .stamp,.schluss-zeit #sc-zeit{color:var(--ink-soft)}
     .journal .photo{background:var(--photo)}
     .reveal,html.js-reveal .reveal:not(.in){opacity:1;transform:none}
     .photo img{opacity:1}
@@ -647,6 +644,7 @@
     .hero .hero-what,.hero .lead{font-size:20px}   /* Sublines gleich groß */
     .hero .hero-what-sub{font-size:16px}
     .welt .grid{margin-top:40px}
+    .schluss-zeit{letter-spacing:-.02em}
     .btn.solid{width:100%;justify-content:space-between}
   }
   /* A3 (v0.46): Der Rubrik-Kicker ist ein Link. Weil verschachtelte a ungültig sind, ist die
@@ -809,9 +807,10 @@
     section.ritual .text > :not(.lead),section.geschmack .text > :not(.t1):not(.t3){max-width:var(--fuenf)}
     section.ritual .text h2,section.geschmack .text h2{font-size:clamp(40px, 3vw, 58px)}
   }
-  /* T123: Der Zeitteil der Schlusszeile steht jetzt als eigene Zeile darüber; die Umbruchregel von T28
-     entfällt damit. Journal-Titel und -Anriss (Newsreader): keine automatische Silbentrennung. */
+  /* T28 Mobil: Schlusszeile bricht nur nach dem Punkt — Zeitteil und Satz je eine Zeile, innen kein Umbruch.
+     Journal-Titel und -Anriss (Newsreader): keine automatische Silbentrennung. */
   @media(max-width:767px){
+    .js-uhr .schluss-zeit .sc-zeitteil,.schluss-zeit #sc-satz{display:block;white-space:nowrap}
     .journal .ttl,.journal .excerpt{hyphens:manual}
   }
   /* LAUNCH: Bestellen als Rahmen-Knopf in Textfarbe, ohne Unterstreichung; Hover invertiert.
@@ -1194,8 +1193,7 @@
   </div>
   <div class="links"><a class="link" href="journal-en.html">To the journal</a></div>
   <div class="schluss">
-    <p class="schluss-jetzt">It’s <span class="uhr-zeit" id="sc-zeit">--<span class="dp">:</span>--</span>.</p>
-    <p class="schluss-zeit"><span id="sc-satz">You’ve still got an evening.</span></p>
+    <p class="schluss-zeit"><span class="sc-zeitteil">It’s <span class="uhr-zeit" id="sc-zeit">--<span class="dp">:</span>--</span>.</span> <span id="sc-satz">You’ve still got an evening.</span></p>
   </div>
 </section>
 </div>

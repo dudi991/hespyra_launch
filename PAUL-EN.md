@@ -45,7 +45,8 @@ Neue EN-Sätze T122 (Arbeitsfassung, bitte prüfen):
   zweiter Satz unverändert.
 – Schlusszeile, alle EN-Seiten: „You’ve still got an evening." statt „The evening is still open." Die
   Tagesfassung „The evening is still coming." (05–16:59) steht unverändert.
-– Preiszeile: „€2.63 per evening · €438.89 / kg", darunter „Buy once. Decide for yourself when to buy again."
+– Preiszeile: „€2.63 per evening · €438.89 / kg", darunter seit T126 „No subscription. Reorder whenever you
+  like." (löst „Buy once. Decide for yourself when to buy again." ab; steht jetzt auch auf kakao-en.html).
 – Alt-Texte: „The tin. Black, with the wordmark." und „Tin" statt pouch; Löffel „The spoon. Stainless steel,
   side on." und „[stainless steel, finish tbd]" statt brass.
 

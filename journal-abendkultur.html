@@ -647,23 +647,6 @@
   /* T112: Newsletter-Überschrift ab 768px ein Satz je Zeile, fester Umbruch nach jedem Satz.
      Unter 768px fließt sie weiter frei. */
   @media(min-width:768px){.nl .kopf h2 .s{display:block}}
-
-  /* ---------- T123 Besucheruhr ---------- */
-  /* Ganz rechts hinter dem Sprachumschalter: die lokale Zeit des Besuchers, nicht unsere. Der
-     ORTSZEIT-Moment links am Logo bleibt davon unberührt — der ist ein Moment von uns, kein Zeitanzeiger.
-     Der Abstand zum Sprachumschalter ist der Navigationsabstand (nav ul gap), ohne Zusatzregel.
-     Ohne JavaScript bleibt die Uhr weg: .js-uhr setzt erst das Script am Seitenende. */
-  .uhr-li{display:none}
-  .js-uhr .uhr-li{display:block}
-  .uhr{display:inline-flex;align-items:center;gap:7px;font-family:"IBM Plex Mono",monospace;font-size:12px;
-    letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--ink-soft);white-space:nowrap}
-  .uhr .mond{flex:none;color:var(--ink)}
-  @media(max-width:859px){
-    /* Nicht in der Kopfzeile, sondern als erste Zeile im aufgeklappten Menü. Die Linie darunter trennt
-       sie von „Journal"; der erste Menüpunkt trägt selbst keine (nav li:first-child a). */
-    .uhr-li{order:-1}
-    .uhr{display:flex;padding:14px 0;font-size:14px;letter-spacing:.02em;border-bottom:1px solid var(--hair)}
-  }
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="1ecf682b-8921-492c-9b42-71f46a9cae65"></script>
 </head>
@@ -681,9 +664,6 @@
       <li><a href="index.html#faq">Fragen</a></li>
       <li><a class="shop" href="index.html#produkt">Bestellen</a></li>
       <li><a class="lang" href="journal-abendkultur-en.html" hreflang="en" lang="en" data-lang="en" title="English">EN</a></li>
-      <!-- T123: Uhrzeit des Besuchers, ganz rechts. Ab 860px in der Kopfzeile, darunter als erste
-           Zeile im aufgeklappten Menü (CSS: order:-1). Ohne JavaScript steht hier nichts. -->
-      <li class="uhr-li"><span class="uhr"><svg class="mond" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><span class="uhr-zeit">--<span class="dp">:</span>--</span></span></li>
     </ul>
     <div class="menu"><a href="index.html#produkt">Bestellen</a> <span class="dot">·</span> <a class="lang" href="journal-abendkultur-en.html" hreflang="en" lang="en" data-lang="en" title="English">EN</a> <span class="dot dot-menu">·</span> <button type="button" id="menubtn" aria-expanded="false" aria-controls="mainnav">Menü</button></div>
   </nav>
@@ -943,22 +923,5 @@
      Testbilder aus dem Bestand der vier Motive — in keiner Quelle war ein Foto angegeben.
      K1 (v0.47): Die Rubrik führt keine Nummern mehr; nummeriert wird nur „100 Menschen. 100 Abende.". -->
 <iframe name="rm_iframe" id="rm_iframe" title="rapidmail" style="position:absolute;width:0;height:0;border:0;left:-9999px" aria-hidden="true"></iframe>
-
-<!-- T123: Besucheruhr. Lokale Zeit des Besuchers, zur vollen Minute nachgestellt. Setzt .js-uhr —
-     ohne JavaScript bleiben Kopfzeilen-Uhr und Schlusszeilen-Uhr verborgen. -->
-<script>
-  (function(){
-    document.documentElement.classList.add('js-uhr');
-    var felder=document.querySelectorAll('.uhr-zeit');
-    if(!felder.length)return;
-    function p(n){return String(n).padStart(2,'0')}
-    function stellen(){
-      var d=new Date(), s=p(d.getHours())+'<span class="dp">:</span>'+p(d.getMinutes());
-      for(var k=0;k<felder.length;k++)felder[k].innerHTML=s;
-    }
-    stellen();
-    setTimeout(function(){stellen();setInterval(stellen,60000)}, 1000*(61-new Date().getSeconds()));
-  })();
-</script>
 </body>
 </html>

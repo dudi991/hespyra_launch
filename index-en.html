@@ -519,18 +519,18 @@
      ist aufgehoben. */
   .journal .links{margin-top:clamp(40px,5vw,60px)}
   .schluss{margin-top:clamp(90px,10vw,150px)}
-  /* T123: Über dem Satz steht klein die Uhrzeit des Besuchers — dieselbe Quelle wie in der Kopfzeile.
-     Ohne JavaScript bleibt die Zeile weg (.js-uhr) und der Satz steht allein. Der Satz hat die Größe der
-     Wahrheit-h2 und steht in Newsreader kursiv: Navy und Newsreader gehören zusammen (T25). Ein eigener
-     Kursivschnitt ist nicht gehostet, der Browser neigt den aufrechten. */
-  .schluss-uhr{display:none;font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.4;
-    letter-spacing:.04em;font-variant-numeric:tabular-nums;color:#93a0ba;margin:0 0 clamp(18px,2.2vw,28px)}
-  .js-uhr .schluss-uhr{display:block}
-  /* Größe, Zeilenhöhe und Laufweite sind die der Wahrheit-h2 (section.wahrheit h2), in beiden Stufen. */
-  .schluss-zeit{font-family:"Newsreader",serif;font-style:italic;font-weight:400;
+  /* T124: Zwei Zeilen, dieselbe Schrift und Größe — zusammen ein Gedanke. Oben die Uhrzeit des Besuchers,
+     aufrecht; darunter der Satz, kursiv. Ohne JavaScript fehlt die erste Zeile und der Satz steht allein
+     (.js-uhr setzt das Script am Seitenende). Größe, Zeilenhöhe und Laufweite sind die der Wahrheit-h2
+     (section.wahrheit h2), in beiden Stufen. Newsreader hat hier keinen eigenen Kursivschnitt, der
+     Browser neigt den aufrechten. */
+  .schluss-jetzt,.schluss-zeit{font-family:"Newsreader",serif;font-weight:400;
     font-size:clamp(30px,8.5vw,36px);line-height:1.06;letter-spacing:0;
     max-width:none;margin:0;text-wrap:balance}
-  @media(min-width:768px){.schluss-zeit{font-size:clamp(40px,5.6vw,80px)}}
+  @media(min-width:768px){.schluss-jetzt,.schluss-zeit{font-size:clamp(40px,5.6vw,80px)}}
+  .schluss-jetzt{display:none;font-style:normal}
+  .js-uhr .schluss-jetzt{display:block}
+  .schluss-zeit{font-style:italic}
 
   /* ---------- 9 PRODUKT: ein Commerce-Moment ---------- */
   .produkt h2{font-size:clamp(34px,5.6vw,64px);letter-spacing:-.035em}
@@ -631,7 +631,7 @@
   @media print{
     .bar{display:none}
     .journal-wrap{background:none;color:var(--ink)}
-    .journal .kicker,.journal .excerpt,.journal .stamp,.schluss-uhr{color:var(--ink-soft)}
+    .journal .kicker,.journal .excerpt,.journal .stamp,.schluss-jetzt{color:var(--ink-soft)}
     .journal .photo{background:var(--photo)}
     .reveal,html.js-reveal .reveal:not(.in){opacity:1;transform:none}
     .photo img{opacity:1}
@@ -893,23 +893,6 @@
     .formel tr:not(:has(td[colspan])) td:first-child{overflow-wrap:anywhere}
   }
 
-  /* ---------- T123 Besucheruhr ---------- */
-  /* Ganz rechts hinter dem Sprachumschalter: die lokale Zeit des Besuchers, nicht unsere. Der
-     ORTSZEIT-Moment links am Logo bleibt davon unberührt — der ist ein Moment von uns, kein Zeitanzeiger.
-     Der Abstand zum Sprachumschalter ist der Navigationsabstand (nav ul gap), ohne Zusatzregel.
-     Ohne JavaScript bleibt die Uhr weg: .js-uhr setzt erst das Script am Seitenende. */
-  .uhr-li{display:none}
-  .js-uhr .uhr-li{display:block}
-  .uhr{display:inline-flex;align-items:center;gap:7px;font-family:"IBM Plex Mono",monospace;font-size:12px;
-    letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--ink-soft);white-space:nowrap}
-  .uhr .mond{flex:none;color:var(--ink)}
-  @media(max-width:859px){
-    /* Nicht in der Kopfzeile, sondern als erste Zeile im aufgeklappten Menü. Die Linie darunter trennt
-       sie von „Journal"; der erste Menüpunkt trägt selbst keine (nav li:first-child a). */
-    .uhr-li{order:-1}
-    .uhr{display:flex;padding:14px 0;font-size:14px;letter-spacing:.02em;border-bottom:1px solid var(--hair)}
-  }
-
   /* ---------- T123 Startmail ---------- */
   /* Klappt unter dem Knopf auf. Feld, Linie und Zeilen wie beim Newsletter, nur enger gesetzt, weil es
      kein eigener Abschnitt ist, sondern zum Knopf gehört. */
@@ -969,9 +952,6 @@
       <li><a href="#faq">Questions</a></li>
       <li><a class="shop" href="#produkt">Order</a></li>
       <li><a class="lang" href="index.html" hreflang="de" lang="de" data-lang="de" title="Deutsch">DE</a></li>
-      <!-- T123: Uhrzeit des Besuchers, ganz rechts. Ab 860px in der Kopfzeile, darunter als erste
-           Zeile im aufgeklappten Menü (CSS: order:-1). Ohne JavaScript steht hier nichts. -->
-      <li class="uhr-li"><span class="uhr"><svg class="mond" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><span class="uhr-zeit">--<span class="dp">:</span>--</span></span></li>
     </ul>
     <div class="menu"><a href="#produkt">Order</a> <span class="dot">·</span> <a class="lang" href="index.html" hreflang="de" lang="de" data-lang="de" title="Deutsch">DE</a> <span class="dot dot-menu">·</span> <button type="button" id="menubtn" aria-expanded="false" aria-controls="mainnav">Menu</button></div>
   </nav>
@@ -1124,7 +1104,7 @@
     <div class="text c7-12">
       <h2>HESPYRA.<br>30&nbsp;evenings.</h2>
       <p class="lead">Tin <span class="dot">·</span> <span class="mono">180&#8239;g</span> <span class="dot">·</span> <span class="mono">30</span> evenings</p>
-      <p class="preis">€<span class="ph">[price]</span></p>
+      <p class="preis">€79</p>
       <!-- Preisangaben rechtlich offen -->
       <p class="grundpreis">€2.63 per evening <span class="dot">·</span> €438.89&#8239;/&#8239;kg</p>
       <!-- Launch: zurück zu „In den Warenkorb“ (EN „Add to cart“).
@@ -1132,19 +1112,17 @@
            Zum Launch zurück auf:  <button type="button" class="btn solid" id="cartbtn" data-soon="Soon.">Add to cart <span class="arw">→</span></button>
            und das Skript „Warenkorb bis Shop-Start“ wieder einsetzen. -->
       <button type="button" class="btn solid vorlaunch" id="cartbtn" aria-expanded="false" aria-controls="startmail">Let me know when it’s ready. <span class="arw">→</span></button>
-      <!-- T123 Startmail: eigene Liste („startmail"), nicht der Monatsbrief. Der Knopf springt nicht
-           mehr zum Newsletter, sondern klappt dieses Feld auf. Die Formular-URL steht noch aus:
-           solange hier der Platzhalter steht, hält das Skript das Absenden an. -->
+      <!-- T123/T124 Startmail: Der Knopf springt nicht zum Newsletter, sondern klappt dieses Feld auf.
+           Es trägt in dieselbe Liste ein wie das Newsletter-Formular weiter unten — eine Liste, ein
+           Kennzeichen, eine Abmeldung. -->
       <div class="startmail" id="startmail" hidden>
-        <form action="[STARTMAIL-FORMULAR-URL]" method="post" target="rm_iframe" novalidate>
-          <input type="hidden" name="liste" value="startmail">
+        <form action="https://tf125fca5.emailsys1a.net/238/9119/938578f21b/subscribe/form.html" method="post" target="rm_iframe" novalidate>
           <input type="email" name="email" autocomplete="email" required placeholder="Email" aria-label="Email" aria-describedby="sm-err">
           <button type="submit">Let me know</button>
         </form>
         <p class="sm-err" id="sm-err" role="alert" hidden>Please enter a valid email address.</p>
-        <p class="sm-err" id="sm-tbd" role="alert" hidden>Not set up yet. Please use the newsletter below.</p>
         <p class="sm-ok" id="sm-done" role="status" hidden>An email is on its way. Confirm it, and you’ll hear from us at launch.</p>
-        <p class="fine">One email at launch. Nothing else. Unsubscribe anytime, details in the <a class="link" href="datenschutz-en.html">privacy policy</a>.</p>
+        <p class="fine">We’ll write when it’s ready. After that, about once a month. Unsubscribe anytime, details in the <a class="link" href="datenschutz-en.html">privacy policy</a>.</p>
       </div>
       <p class="small soft nb">Buy once. Decide for yourself when to buy again.</p>
       <p class="small soft nb">Enough for 30 evenings. Tuesdays count.</p>
@@ -1216,7 +1194,7 @@
   </div>
   <div class="links"><a class="link" href="journal-en.html">To the journal</a></div>
   <div class="schluss">
-    <p class="schluss-uhr"><span class="uhr-zeit" id="sc-zeit">--<span class="dp">:</span>--</span></p>
+    <p class="schluss-jetzt">It’s <span class="uhr-zeit" id="sc-zeit">--<span class="dp">:</span>--</span>.</p>
     <p class="schluss-zeit"><span id="sc-satz">You’ve still got an evening.</span></p>
   </div>
 </section>
@@ -1420,8 +1398,9 @@ Hero, momente-Liste, sc-zeit: unverändert (E2).
 -->
 <iframe name="rm_iframe" id="rm_iframe" title="rapidmail" style="position:absolute;width:0;height:0;border:0;left:-9999px" aria-hidden="true"></iframe>
 
-<!-- T123: Besucheruhr. Lokale Zeit des Besuchers, zur vollen Minute nachgestellt. Setzt .js-uhr —
-     ohne JavaScript bleiben Kopfzeilen-Uhr und Schlusszeilen-Uhr verborgen. -->
+<!-- T124: Uhrzeit der Schlusszeile. Lokale Zeit des Besuchers, zur vollen Minute nachgestellt. Setzt
+     .js-uhr — ohne JavaScript bleibt die Zeile verborgen und der Satz steht allein. Die Kopfzeile hat
+     seit T124 keine Uhr mehr. -->
 <script>
   (function(){
     document.documentElement.classList.add('js-uhr');
@@ -1438,14 +1417,14 @@ Hero, momente-Liste, sc-zeit: unverändert (E2).
 </script>
 
 <!-- T123 Startmail: Technik wie beim Newsletter — Prüfung im Browser, POST ins unsichtbare iframe.
-     Eigene Liste, eigenes Kennzeichen. Kein eigenes Umami-Ereignis: der Klick auf den Knopf zählt
-     bereits als bestellen_click, und T59 lässt genau sechs Ereignisse zu. -->
+     T124: dieselbe Liste wie der Newsletter, darum auch dasselbe Umami-Ereignis (newsletter_submit),
+     nur mit eigener Quelle. Es bleibt bei den sechs Ereignissen aus T59. -->
 <script>
   (function(){
     var knopf=document.getElementById('cartbtn'), box=document.getElementById('startmail');
     if(!knopf||!box)return;
     var f=box.querySelector('form'), i=f.querySelector('input[name="email"]'),
-        err=document.getElementById('sm-err'), tbd=document.getElementById('sm-tbd'), ok=document.getElementById('sm-done');
+        err=document.getElementById('sm-err'), ok=document.getElementById('sm-done');
     var RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     knopf.addEventListener('click',function(){
       var auf=box.hidden;
@@ -1457,9 +1436,7 @@ Hero, momente-Liste, sc-zeit: unverändert (E2).
       var v=(i.value||'').trim();
       if(!RE.test(v)){e.preventDefault();err.hidden=false;i.setAttribute('aria-invalid','true');i.focus();return;}
       i.value=v;err.hidden=true;i.removeAttribute('aria-invalid');
-      // Platzhalter statt Formular-URL: lieber nichts senden als eine Adresse, die niemand bekommt.
-      if((f.getAttribute('action')||'').charAt(0)==='['){e.preventDefault();tbd.hidden=false;return;}
-      tbd.hidden=true;
+      try{if(window.umami&&typeof umami.track==='function')umami.track('newsletter_submit',{source:'index-en-start'});}catch(x){}
       setTimeout(function(){f.hidden=true;ok.hidden=false;},0);
     });
   })();

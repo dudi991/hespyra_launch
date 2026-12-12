@@ -19,6 +19,9 @@
      auf der Oberkante der Bildkachel: beide Spalten beginnen an derselben Rasterkante, und weder
      figure noch h1 haben einen oberen Abstand. */
   .pdp,.unten{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;align-items:start}
+  /* T121: Der untere Teil rückt näher an den oberen — 60 % des Section-Abstands, mit dem jede Section
+     der Site beginnt (--raum-mit). Unter 860px bleibt der volle Wert stehen. */
+  .unten{margin-top:calc(var(--raum-mit) * .6)}
 }
 @media(max-width:859px){
   .pdp .kauf{margin-top:clamp(32px,6vw,48px)}

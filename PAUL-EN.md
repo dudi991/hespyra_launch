@@ -22,6 +22,10 @@ Unverändert aus index-en.html übernommen: „Stand-up pouch · 180 g · 30 ser
 Varianten, „No added sugar, no sweeteners.“, der Knopf „Not available yet. One email when it is.“
 und der Pflichthinweis aus dem Footer. Preisangaben rechtlich offen.
 
+Verpackung EN (T115): „tin" statt „stand-up pouch"/„pouch". Produktzeile „Tin · 180 g · 30 evenings",
+Bildunterschrift „Tin · 180 g", FAQ-Antwort „When the tin is empty, order another." Die Alt-Texte der Bilder
+sagen weiter „pouch", solange die Fotos einen Beutel zeigen.
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

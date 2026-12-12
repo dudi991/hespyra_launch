@@ -61,6 +61,14 @@ Schlusszeile T124, zwei Zeilen in derselben Größe:
 – Zeile 1, aufrecht: „It’s HH:MM." (Uhrzeit des Besuchers, DE „Es ist HH:MM Uhr.").
 – Zeile 2, kursiv: „You’ve still got an evening." bzw. tagsüber „The evening is still coming."
 
+Neue EN-Sätze T127 (Arbeitsfassung, bitte prüfen):
+– Zeile unter den vier Abendfotos: „We have no opinion on which is the right one." / „About the moment
+  before, we do." (löst „We have no opinion on which one is right. We do have one about the moment
+  before." ab).
+– Bildunterschrift im Bestellbereich: „Scoop · Stainless steel, brushed [finish to be confirmed]".
+– Mono-Zeile auf loeffel-en.html: „Stainless steel, brushed · 6 g · [length] cm".
+– Alt-Text des Löffelbildes: „Brushed stainless steel scoop, engraved 6 g at the end of the handle".
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

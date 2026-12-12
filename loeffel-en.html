@@ -705,6 +705,27 @@
   .startmail .sm-err{font-size:14px;line-height:1.45;color:var(--ink);margin:8px 0 0}
   .startmail .sm-ok{font-size:15px;line-height:1.45;color:var(--ink);margin:14px 0 0}
   .startmail .fine{font-size:13px;line-height:1.45;color:var(--ink-soft);margin:14px 0 0}
+
+  /* ---------- T127 Link-Hover ---------- */
+  /* Textlinks in Kopfzeile, Fließtext und Fußzeile färben sich beim Überfahren safran, in 150 ms.
+     Nur die Farbe: keine neue Unterstreichung, keine Bewegung — die vorhandenen Linien laufen über
+     currentColor mit. Ausgenommen bleiben Knöpfe, Wortmarke und Ortszeit sowie das Journal-Band (Navy),
+     in dem der bisherige Hover gilt; die Journal- und Artikelseiten haben diese Regel gar nicht. */
+  .bar nav li a,.bar .menu a,a.link,p a,td a{transition:color .15s ease}
+  footer a{transition:color .15s ease,opacity .3s var(--ease)}
+  .bar nav li a:hover,.bar nav li a:focus-visible,
+  .bar .menu a:hover,.bar .menu a:focus-visible,
+  a.link:hover,a.link:focus-visible,
+  p a:not(.btn):hover,p a:not(.btn):focus-visible,
+  td a:hover,td a:focus-visible,
+  footer a:hover,footer a:focus-visible{color:var(--akzent)}
+  /* In der Fußzeile tritt die Farbe an die Stelle des bisherigen Abblendens. */
+  footer a:hover,footer a:focus-visible{opacity:1}
+  .bar nav li a:hover::after,.bar nav li a:focus-visible::after,
+  a.link:hover::after,a.link:focus-visible::after{background:currentColor}
+  /* Journal-Band der Startseite: unverändert. */
+  .journal-wrap a:hover,.journal-wrap a:focus-visible{color:inherit}
+  .journal-wrap a.link:hover::after,.journal-wrap a.link:focus-visible::after{background:var(--ink-soft)}
 </style>
 <!-- T119: Regeln der Produktseiten, von kakao.html und loeffel.html gemeinsam benutzt. -->
 <link rel="stylesheet" href="css/produkt.css">
@@ -755,11 +776,11 @@
 <section class="pdp col" id="kauf">
   <div class="bild">
     <figure class="gross reveal">
-      <div class="photo" id="pdp-gross"><img src="img/vanille-2-kachel.webp" width="1536" height="658" alt="Cocoa powder, vanilla pod and spoon on paper." decoding="async"></div>
+      <div class="photo" id="pdp-gross"><img src="img/scoop-6g-kachel.webp" width="1448" height="1086" alt="Brushed stainless steel scoop, engraved 6 g at the end of the handle" decoding="async"></div>
     </figure>
-    <!-- Zwei Vorschaubilder: Kakao, Vanille und Löffel zuerst, dann das Glas mit Löffel. -->
+    <!-- T127: zuerst der Löffel allein (scoop-6g-kachel), dann das Glas mit Löffel. -->
     <div class="mini" role="group" aria-label="Product images">
-      <button type="button" aria-pressed="true" data-bild="img/vanille-2-kachel.webp" data-alt="Cocoa powder, vanilla pod and spoon on paper."><span class="photo"><img src="img/vanille-2-kachel.webp" width="1536" height="658" alt="Cocoa, vanilla and spoon" decoding="async" loading="lazy"></span></button>
+      <button type="button" aria-pressed="true" data-bild="img/scoop-6g-kachel.webp" data-alt="Brushed stainless steel scoop, engraved 6 g at the end of the handle"><span class="photo"><img src="img/scoop-6g-kachel.webp" width="1448" height="1086" alt="Scoop" decoding="async" loading="lazy"></span></button>
       <button type="button" aria-pressed="false" data-bild="img/zubereitung.webp" data-alt="Full glass of cocoa with spoon on paper."><span class="photo"><img src="img/zubereitung.webp" width="1448" height="1086" alt="Glass with spoon" decoding="async" loading="lazy"></span></button>
     </div>
   </div>
@@ -767,7 +788,7 @@
     <!-- 6 g je Löffel mit Muster nachwiegen -->
     <h1>The scoop.</h1>
     <p class="lead">Measures six grams. Exactly one evening.</p>
-    <p class="spez">Stainless steel <span class="dot">·</span> 6&#8239;g <span class="dot">·</span> <span class="ph">[length]</span>&#8239;cm</p>
+    <p class="spez">Stainless steel, brushed <span class="dot">·</span> 6&#8239;g <span class="dot">·</span> <span class="ph">[length]</span>&#8239;cm</p>
     <hr class="hair">
     <div class="menge">
       <label class="mlabel" for="menge">Quantity</label>

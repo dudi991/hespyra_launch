@@ -544,7 +544,7 @@
   .produkt figure .photo{background:transparent}
   .produkt figure .photo img{object-fit:contain}
   .produkt .beutel .photo{aspect-ratio:792/1059}
-  .produkt .loeffel .photo{aspect-ratio:1196/516}
+  .produkt .loeffel .photo{aspect-ratio:1448/1086}   /* T127: Maß des neuen Löffelbildes */
   .produkt .loeffel{width:60%;padding-top:48px}
   @media(min-width:860px){
     /* Beide Unterkanten auf einer Linie: beide Spalten füllen die Reihenhöhe, Beutel und Löffel sitzen
@@ -906,6 +906,27 @@
   .startmail .sm-err{font-size:14px;line-height:1.45;color:var(--ink);margin:8px 0 0}
   .startmail .sm-ok{font-size:15px;line-height:1.45;color:var(--ink);margin:14px 0 0}
   .startmail .fine{font-size:13px;line-height:1.45;color:var(--ink-soft);margin:14px 0 0}
+
+  /* ---------- T127 Link-Hover ---------- */
+  /* Textlinks in Kopfzeile, Fließtext und Fußzeile färben sich beim Überfahren safran, in 150 ms.
+     Nur die Farbe: keine neue Unterstreichung, keine Bewegung — die vorhandenen Linien laufen über
+     currentColor mit. Ausgenommen bleiben Knöpfe, Wortmarke und Ortszeit sowie das Journal-Band (Navy),
+     in dem der bisherige Hover gilt; die Journal- und Artikelseiten haben diese Regel gar nicht. */
+  .bar nav li a,.bar .menu a,a.link,p a,td a{transition:color .15s ease}
+  footer a{transition:color .15s ease,opacity .3s var(--ease)}
+  .bar nav li a:hover,.bar nav li a:focus-visible,
+  .bar .menu a:hover,.bar .menu a:focus-visible,
+  a.link:hover,a.link:focus-visible,
+  p a:not(.btn):hover,p a:not(.btn):focus-visible,
+  td a:hover,td a:focus-visible,
+  footer a:hover,footer a:focus-visible{color:var(--akzent)}
+  /* In der Fußzeile tritt die Farbe an die Stelle des bisherigen Abblendens. */
+  footer a:hover,footer a:focus-visible{opacity:1}
+  .bar nav li a:hover::after,.bar nav li a:focus-visible::after,
+  a.link:hover::after,a.link:focus-visible::after{background:currentColor}
+  /* Journal-Band der Startseite: unverändert. */
+  .journal-wrap a:hover,.journal-wrap a:focus-visible{color:inherit}
+  .journal-wrap a.link:hover::after,.journal-wrap a.link:focus-visible::after{background:var(--ink-soft)}
 </style>
 <!-- JSON-LD: Preis/Verfügbarkeit (offers) ergänzen, wenn der Shop steht -->
 <!-- D5: prüfen (JSON-LD description) -->
@@ -1053,7 +1074,7 @@
 <!-- 3b SCHLUSSSATZ: eigene Section auf Bildschirmmaß (T8), Satz aus der Abendwelt hierher verschoben -->
 <section class="schluss col">
   <!-- D9: Paul -->
-  <p class="meinung"><span>We have no opinion</span><span>on which one is right.</span><span>We do have one</span><span>about the moment before.</span></p>
+  <p class="meinung"><span>We have no opinion</span><span>on which is the right one.</span><span>About the moment before,</span><span>we do.</span></p>
 </section>
 
 <!-- 4 GESCHMACK -->
@@ -1125,7 +1146,7 @@
       </div>
       <p class="small soft nb">No subscription. Reorder whenever you like.</p>
       <p class="small soft nb">Enough for 30 evenings. Tuesdays count.</p>
-      <figure class="loeffel reveal"><div class="photo"><img src="img/scoop-frei.webp" width="1196" height="516" alt="The spoon. Stainless steel, side on." decoding="async" loading="lazy"></div><p class="cap"><span class="t">Spoon <span class="dot">·</span> <span class="ph">[stainless steel, finish tbd]</span></span></p></figure>
+      <figure class="loeffel reveal"><div class="photo"><img src="img/scoop-6g-papier.webp" width="1448" height="1086" alt="Brushed stainless steel scoop, engraved 6 g at the end of the handle" decoding="async" loading="lazy"></div><p class="cap"><span class="t">Scoop <span class="dot">·</span> Stainless steel, brushed <span class="ph">[finish to be confirmed]</span></span></p></figure>
     </div>
   </div>
 </section>

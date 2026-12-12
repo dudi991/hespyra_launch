@@ -651,6 +651,27 @@
     .bar .menu > a:first-child:hover{background:var(--ink);color:var(--paper)}
   }
   */
+
+  /* ---------- T127 Link-Hover ---------- */
+  /* Textlinks in Kopfzeile, Fließtext und Fußzeile färben sich beim Überfahren safran, in 150 ms.
+     Nur die Farbe: keine neue Unterstreichung, keine Bewegung — die vorhandenen Linien laufen über
+     currentColor mit. Ausgenommen bleiben Knöpfe, Wortmarke und Ortszeit sowie das Journal-Band (Navy),
+     in dem der bisherige Hover gilt; die Journal- und Artikelseiten haben diese Regel gar nicht. */
+  .bar nav li a,.bar .menu a,a.link,p a,td a{transition:color .15s ease}
+  footer a{transition:color .15s ease,opacity .3s var(--ease)}
+  .bar nav li a:hover,.bar nav li a:focus-visible,
+  .bar .menu a:hover,.bar .menu a:focus-visible,
+  a.link:hover,a.link:focus-visible,
+  p a:not(.btn):hover,p a:not(.btn):focus-visible,
+  td a:hover,td a:focus-visible,
+  footer a:hover,footer a:focus-visible{color:var(--akzent)}
+  /* In der Fußzeile tritt die Farbe an die Stelle des bisherigen Abblendens. */
+  footer a:hover,footer a:focus-visible{opacity:1}
+  .bar nav li a:hover::after,.bar nav li a:focus-visible::after,
+  a.link:hover::after,a.link:focus-visible::after{background:currentColor}
+  /* Journal-Band der Startseite: unverändert. */
+  .journal-wrap a:hover,.journal-wrap a:focus-visible{color:inherit}
+  .journal-wrap a.link:hover::after,.journal-wrap a.link:focus-visible::after{background:var(--ink-soft)}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="1ecf682b-8921-492c-9b42-71f46a9cae65"></script>
 </head>

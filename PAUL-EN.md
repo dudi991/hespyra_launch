@@ -26,6 +26,9 @@ Verpackung EN (T115): „tin" statt „stand-up pouch"/„pouch". Produktzeile �
 Bildunterschrift „Tin · 180 g", FAQ-Antwort „When the tin is empty, order another." Die Alt-Texte der Bilder
 sagen weiter „pouch", solange die Fotos einen Beutel zeigen.
 
+Geschmacksgarantie EN (Arbeitsfassung T118, bitte prüfen): „Don’t like the taste? Money back.“
+Bedingungen (Frist, angebrochene Dose) sind offen und kommen vor dem Launch in die FAQ.
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

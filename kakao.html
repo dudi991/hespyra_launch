@@ -717,19 +717,28 @@
      (#f1f1ee), der laut Launch-Regeln genau einmal je Seite vorkommt und hier nicht gemeint war. */
   .pdp .gross .photo{width:100%;aspect-ratio:1/1;background:#f2f1ec;overflow:hidden}
   .pdp .gross .photo img{object-fit:contain;object-position:center;padding:8%}
-  /* Für spätere Fotos statt Freisteller: füllt die Kachel ohne Innenabstand. Nur die Klasse ans img. */
+  /* T118: Das dritte Motiv ist ein Foto, kein Freisteller — seine eigene Fläche war fast weiß (254) und
+     stach gegen den Kachelton heraus, in der Vorschau wie in der großen Kachel. Deshalb liegt es als
+     img/vanille-2-kachel.webp bei: dieselbe Aufnahme, ihr Grund auf den Kachelton gebracht (jeder Kanal
+     mit 242/241/236 zu 254 multipliziert, also eine stetige Abbildung ohne Schwellwert, ohne Maske und
+     ohne Kante). Die Datei für die Startseite bleibt unverändert, dort steht das Bild auf Papier.
+     Für spätere Fotos statt Freisteller: füllt die Kachel ohne Innenabstand. Nur die Klasse ans img. */
   .pdp .photo img.kachel-foto{object-fit:cover;object-position:center;padding:0}
   /* T117 Vorschaubilder: direkt unter der Kachel, mittig, je 64 × 64 px mit 8px Abstand, gleicher
      Kachelton, 6px Innenabstand. Keine Linien, keine Rahmen: das aktive Bild steht in voller
      Deckkraft, die anderen gedämpft, bei Hover und Tastaturfokus ebenfalls voll. Der Fokusrahmen der
      Seite (:focus-visible) bleibt unangetastet. */
   .pdp .mini{display:flex;justify-content:center;gap:8px;margin-top:12px}
-  .pdp .mini button{flex:0 0 auto;width:64px;height:64px;padding:0;border:0;background:transparent;
-    cursor:pointer;line-height:0;opacity:.5;transition:opacity .3s var(--ease)}
-  .pdp .mini button[aria-pressed="true"],
-  .pdp .mini button:hover,
-  .pdp .mini button:focus-visible{opacity:1}
-  .pdp .mini .photo{display:block;width:64px;height:64px;background:#f2f1ec}
+  /* T118: Der Kachelton sitzt am Knopf, die Deckkraft am Bild darin. Vorher lag beides am Knopf —
+     die Deckkraft blasste den Ton mit auf, und die drei Vorschaubilder hatten verschieden helle
+     Hintergründe. Jetzt misst der Hintergrund überall #f2f1ec, gedämpft ist nur das Motiv. */
+  .pdp .mini button{flex:0 0 auto;width:64px;height:64px;padding:0;border:0;background:#f2f1ec;
+    cursor:pointer;line-height:0}
+  .pdp .mini .photo{display:block;width:64px;height:64px;background:transparent;opacity:.5;
+    transition:opacity .3s var(--ease)}
+  .pdp .mini button[aria-pressed="true"] .photo,
+  .pdp .mini button:hover .photo,
+  .pdp .mini button:focus-visible .photo{opacity:1}
   .pdp .mini .photo img{object-fit:contain;object-position:center;padding:6px}
   /* Kaufspalte. Die h1 steht in der schmalen Spalte und nimmt deshalb die h2-Stufe der Site;
      die h1-Stufe ist für die volle Seitenbreite gemacht. */
@@ -765,6 +774,10 @@
   .pdp .grundpreis + .btn{margin-top:24px}
   .pdp .btn.solid{width:100%;justify-content:space-between}
   .pdp .kauf .nb{margin:28px 0 0}
+  /* T118: Garantie in Tinte, Schlusssatz darunter gedämpft, dazwischen kein Abstand — ein Zeilenpaar
+     wie die zwei Sätze einer Zubereitungsvariante. */
+  .pdp .kauf .garantie{margin:28px 0 0}
+  .pdp .kauf .garantie + .nb{margin-top:0}
   /* T116 Unterer Teil: zwei Spalten wie oben. .ritual trägt sonst den Section-Abstand, der im Raster
      nichts zu suchen hat; die beiden Kicker bekommen denselben Abstand, damit die Sätze darunter auf
      einer Linie beginnen. Die Klasse heißt .formel-kurz, nicht .formel — .formel ist ab 1100px das
@@ -836,7 +849,7 @@
     <div class="mini" role="group" aria-label="Produktbilder">
       <button type="button" aria-pressed="true" data-bild="img/beutel-frei.webp" data-alt="Der Beutel. Schwarz, mit Wortmarke."><span class="photo"><img src="img/beutel-frei.webp" width="792" height="1059" alt="Beutel" decoding="async" loading="lazy"></span></button>
       <button type="button" aria-pressed="false" data-bild="img/zubereitung.webp" data-alt="Volles Glas Kakao mit Löffel auf Papier."><span class="photo"><img src="img/zubereitung.webp" width="1448" height="1086" alt="Glas mit Löffel" decoding="async" loading="lazy"></span></button>
-      <button type="button" aria-pressed="false" data-bild="img/vanille-2.webp" data-alt="Kakaopulver, Vanilleschote und Löffel auf Papier."><span class="photo"><img src="img/vanille-2.webp" width="1536" height="658" alt="Kakao, Vanille und Löffel" decoding="async" loading="lazy"></span></button>
+      <button type="button" aria-pressed="false" data-bild="img/vanille-2-kachel.webp" data-alt="Kakaopulver, Vanilleschote und Löffel auf Papier."><span class="photo"><img src="img/vanille-2-kachel.webp" width="1536" height="658" alt="Kakao, Vanille und Löffel" decoding="async" loading="lazy"></span></button>
     </div>
   </div>
   <div class="kauf">
@@ -854,11 +867,13 @@
     </div>
     <!-- Preisangaben rechtlich offen -->
     <p class="preis" id="preis" data-einzel="79">79&#8239;€</p>
-    <p class="grundpreis"><span class="mono">438,89&#8239;€&nbsp;/&nbsp;kg</span> <span class="dot">·</span> inkl. MwSt., zzgl. Versand</p>
+    <p class="grundpreis"><span class="mono">438,89&#8239;€&#8239;/&#8239;kg</span> <span class="dot">·</span> inkl. MwSt., zzgl. Versand</p>
     <!-- T94: derselbe vorläufige Knopf wie im Bestellen-Abschnitt der Startseite — er führt zum Newsletter,
          nicht in einen Warenkorb. Zum Launch wird daraus „In den Warenkorb“ mit der Menge aus #menge. -->
     <a class="btn solid vorlaunch" id="cartbtn" href="#newsletter">Noch nicht zu haben. Eine Mail, wenn doch. <span class="arw">→</span></a>
     <!-- Versand und Lieferzeit – offen -->
+    <!-- Bedingungen offen (Frist, angebrochene Dose) – vor Launch in FAQ ergänzen -->
+    <p class="small garantie">Schmeckt nicht? Geld zurück.</p>
     <p class="small soft nb">Ohne Zuckerzusatz, ohne Süßstoffe.</p>
   </div>
 </section>

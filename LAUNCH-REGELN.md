@@ -13,6 +13,8 @@ Bis Launch ersetzt (T94): Im Bestellen-Abschnitt steht statt „In den Warenkorb
 „Noch nicht zu haben. Eine Mail, wenn doch." (EN „Not available yet. One email when it is.") und Link auf den
 Newsletter-Abschnitt. Zum Launch zurück auf „In den Warenkorb"; der Rückweg steht als Kommentar im HTML.
 
+Geschmacksgarantie: Bedingungen vor Launch festlegen und rechtlich prüfen.
+
 Änderungen daran nur mit ausdrücklicher Anweisung „Launch-Regel ändern".
 
 Humor: höchstens ein trockener Satz pro Abschnitt. Der interessante Satz darf klein sein; danach nicht erklären.

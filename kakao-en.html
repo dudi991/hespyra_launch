@@ -830,7 +830,7 @@
     </div>
     <!-- Preisangaben rechtlich offen -->
     <p class="preis" id="preis" data-einzel="79">€79</p>
-    <p class="grundpreis">€43.89&nbsp;/&nbsp;100&#8239;g <span class="dot">·</span> incl. VAT, plus shipping</p>
+    <p class="grundpreis">€438.89&nbsp;/&nbsp;kg <span class="dot">·</span> incl. VAT, plus shipping</p>
     <!-- T94: derselbe vorläufige Knopf wie im Bestellen-Abschnitt der Startseite — er führt zum Newsletter,
          nicht in einen Warenkorb. Zum Launch wird daraus „Add to cart“ mit der Menge aus #menge. -->
     <a class="btn solid vorlaunch" id="cartbtn" href="#newsletter">Not available yet. One email when it is. <span class="arw">→</span></a>
@@ -1113,7 +1113,7 @@ Tabelle          | Salt Menge          | 50 mg                                  
     });
   })();
 
-  // T114 Mengenwahl: Minimum 1, Maximum 6. Der Preis rechnet mit; der Grundpreis je 100 g bleibt gleich.
+  // T114 Mengenwahl: Minimum 1, Maximum 6. Der Preis rechnet mit; der Grundpreis je kg bleibt gleich (T115).
   // Die Zahl steht im <input name="menge"> — ein Warenkorb liest später diesen Wert, nicht die Anzeige.
   (function(){
     var feld=document.getElementById('menge'), preis=document.getElementById('preis');

@@ -829,7 +829,7 @@
     </div>
     <!-- Preisangaben rechtlich offen -->
     <p class="preis" id="preis" data-einzel="79">79&#8239;€</p>
-    <p class="grundpreis">43,89&#8239;€&nbsp;/&nbsp;100&#8239;g <span class="dot">·</span> inkl. MwSt., zzgl. Versand</p>
+    <p class="grundpreis">438,89&#8239;€&nbsp;/&nbsp;kg <span class="dot">·</span> inkl. MwSt., zzgl. Versand</p>
     <!-- T94: derselbe vorläufige Knopf wie im Bestellen-Abschnitt der Startseite — er führt zum Newsletter,
          nicht in einen Warenkorb. Zum Launch wird daraus „In den Warenkorb“ mit der Menge aus #menge. -->
     <a class="btn solid vorlaunch" id="cartbtn" href="#newsletter">Noch nicht zu haben. Eine Mail, wenn doch. <span class="arw">→</span></a>
@@ -1065,7 +1065,7 @@
     });
   })();
 
-  // T114 Mengenwahl: Minimum 1, Maximum 6. Der Preis rechnet mit; der Grundpreis je 100 g bleibt gleich.
+  // T114 Mengenwahl: Minimum 1, Maximum 6. Der Preis rechnet mit; der Grundpreis je kg bleibt gleich (T115).
   // Die Zahl steht im <input name="menge"> — ein Warenkorb liest später diesen Wert, nicht die Anzeige.
   (function(){
     var feld=document.getElementById('menge'), preis=document.getElementById('preis');

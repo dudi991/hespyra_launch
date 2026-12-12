@@ -563,7 +563,8 @@
   .produkt .nb + .nb{margin-top:8px}
   .produkt .preis{font-family:"IBM Plex Mono",monospace;font-size:clamp(28px,3vw,40px);line-height:1;
     font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:var(--ink);margin:clamp(28px,3vw,36px) 0 0}
-  /* T43: Grundpreis unter dem Preis — Mono, klein, Farbe wie der Kicker. Platzhalter wie [Preis]; fällt mit der .vorlaunch-Zeile. */
+  /* T43: Grundpreis unter dem Preis — Mono, klein, Farbe wie der Kicker. Platzhalter wie [Preis]; fällt mit der
+     .vorlaunch-Zeile. T115: je Kilogramm, wie auf der Produktseite. */
   .produkt .grundpreis{font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.4;font-variant-numeric:tabular-nums;letter-spacing:.02em;color:var(--ink-soft);margin:8px 0 0}
   .produkt .preis + .btn,.produkt .grundpreis + .btn{margin-top:24px}
 
@@ -1082,7 +1083,7 @@
       <h2>HESPYRA.<br>30&nbsp;evenings.</h2>
       <p class="lead">Stand-up pouch <span class="dot">·</span> <span class="mono">180&#8239;g</span> <span class="dot">·</span> <span class="mono">30</span> servings of <span class="mono">6&#8239;g</span>.</p>
       <p class="preis">€<span class="ph">[price]</span></p>
-      <p class="grundpreis vorlaunch"><span class="ph">[Grundpreis]</span>&#8239;€&nbsp;/&nbsp;100&#8239;g</p>
+      <p class="grundpreis vorlaunch"><span class="ph">[Grundpreis]</span>&#8239;€&nbsp;/&nbsp;kg</p>
       <!-- Launch: zurück zu „In den Warenkorb“ (EN „Add to cart“).
            T94: Bis dahin steht hier der Hinweis-Knopf; er führt zum Newsletter statt in einen Warenkorb (Klasse .vorlaunch).
            Zum Launch zurück auf:  <button type="button" class="btn solid" id="cartbtn" data-soon="Soon.">Add to cart <span class="arw">→</span></button>

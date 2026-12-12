@@ -691,40 +691,46 @@
     .fs-head td:first-child{overflow-wrap:anywhere}
   }
   /* ---------- T114 Produktseite (kakao.html): Entwurf, noch ohne Shop-Anbindung ----------
-     Oberer Bereich ab 860px zwei Spalten — Bild 55 %, Kauf 45 %, Spalten­abstand wie das Seitenraster.
-     Darunter gestapelt, Bild zuerst; das ist die Quellreihenfolge, kein order. Alle Farben, Schriften,
-     Abstände und Klassen stehen schon in dieser Datei; neu sind nur die Maße der Kaufspalte.
-     T116: Der untere Teil (.unten) steht im selben Raster — links die Zubereitung, rechts die Formel. */
+     Oberer Bereich ab 860px zwei Spalten, darunter gestapelt, Bild zuerst; das ist die
+     Quellreihenfolge, kein order. T116: Der untere Teil (.unten) steht im selben Raster — links die
+     Zubereitung, rechts die Formel. T117: Beide Raster sind zwei gleich breite Spalten mit 56px
+     Abstand; die Bildregeln aus T116 sind durch die Bildkachel unten ersetzt. */
   /* T116: halber Abstand zur Kopfzeile. --raum-mit ist der Abstand aller ersten Sections (T15);
      hier steht die Hälfte davon, kein neuer Wert. */
   .pdp{margin-top:0;padding-top:calc(var(--raum-mit) / 2)}
   @media(min-width:860px){
-    .pdp,.unten{display:grid;grid-template-columns:55fr 45fr;column-gap:var(--gap);align-items:start}
+    /* T117: 1fr 1fr, 56px Abstand, beide Spalten oben bündig. Die h1 der rechten Spalte steht damit
+       auf der Oberkante der Bildkachel: beide Spalten beginnen an derselben Rasterkante, und weder
+       figure noch h1 haben einen oberen Abstand. */
+    .pdp,.unten{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;align-items:start}
   }
   @media(max-width:859px){
     .pdp .kauf{margin-top:clamp(32px,6vw,48px)}
     .unten .formel-kurz{margin-top:var(--raum-eng)}
     .unten > *{max-width:var(--narrow)}   /* gestapelt bleibt die Textbreite der Site */
   }
-  /* T116 Großes Bild: fester Rahmen über die ganze Breite der Bildspalte, 4:5, Motiv vollständig
-     darin und oben ausgerichtet. Damit springt beim Bildtausch nichts, obwohl die drei Motive
-     verschiedene Seitenverhältnisse haben. Die Oberkante des Rahmens liegt auf der Oberkante der h1:
-     beide Spalten beginnen an derselben Rasterkante (align-items:start), figure und h1 haben keinen
-     oberen Abstand. Kein Kastenton — der Freisteller steht auf Papier wie auf der Startseite. */
-  .pdp .gross .photo{width:100%;aspect-ratio:4/5;background:transparent}
-  .pdp .gross .photo img{object-fit:contain;object-position:center top}
-  /* T116 Vorschaureihe: drei gleich große Quadrate, zusammen so breit wie das große Bild — zwei
-     Rasterabstände ab, der Rest gedrittelt. Keine Linien mehr: das aktive Bild steht in voller
-     Deckkraft, die beiden anderen gedämpft, bei Hover und Tastaturfokus ebenfalls voll. Der
-     Fokusrahmen der Seite (:focus-visible) bleibt unangetastet. */
-  .pdp .mini{display:flex;gap:var(--gap);margin-top:var(--gap)}
-  .pdp .mini button{flex:1 1 0;min-width:0;padding:0;border:0;background:transparent;cursor:pointer;
-    line-height:0;opacity:.55;transition:opacity .3s var(--ease)}
+  /* T117 Bildkachel: Quadrat über die volle Spaltenbreite, unter 860px über die volle Inhaltsbreite.
+     Die Kachel misst immer gleich — aspect-ratio und overflow stehen an der Kachel, nicht am Bild,
+     also ändert der Bildwechsel ihre Größe nie, obwohl die drei Motive verschiedene Seitenverhältnisse
+     haben. Innenabstand 8 %: die jetzigen Bilder sind Freisteller und sollen den Rand nicht berühren.
+     Der Kachelton #f2f1ec ist neu auf der Seite; der nächstliegende bestehende Wert ist --flaeche
+     (#f1f1ee), der laut Launch-Regeln genau einmal je Seite vorkommt und hier nicht gemeint war. */
+  .pdp .gross .photo{width:100%;aspect-ratio:1/1;background:#f2f1ec;overflow:hidden}
+  .pdp .gross .photo img{object-fit:contain;object-position:center;padding:8%}
+  /* Für spätere Fotos statt Freisteller: füllt die Kachel ohne Innenabstand. Nur die Klasse ans img. */
+  .pdp .photo img.kachel-foto{object-fit:cover;object-position:center;padding:0}
+  /* T117 Vorschaubilder: direkt unter der Kachel, mittig, je 64 × 64 px mit 8px Abstand, gleicher
+     Kachelton, 6px Innenabstand. Keine Linien, keine Rahmen: das aktive Bild steht in voller
+     Deckkraft, die anderen gedämpft, bei Hover und Tastaturfokus ebenfalls voll. Der Fokusrahmen der
+     Seite (:focus-visible) bleibt unangetastet. */
+  .pdp .mini{display:flex;justify-content:center;gap:8px;margin-top:12px}
+  .pdp .mini button{flex:0 0 auto;width:64px;height:64px;padding:0;border:0;background:transparent;
+    cursor:pointer;line-height:0;opacity:.5;transition:opacity .3s var(--ease)}
   .pdp .mini button[aria-pressed="true"],
   .pdp .mini button:hover,
   .pdp .mini button:focus-visible{opacity:1}
-  .pdp .mini .photo{display:block;width:100%;aspect-ratio:1/1;background:transparent}
-  .pdp .mini .photo img{object-fit:contain;object-position:center}
+  .pdp .mini .photo{display:block;width:64px;height:64px;background:#f2f1ec}
+  .pdp .mini .photo img{object-fit:contain;object-position:center;padding:6px}
   /* Kaufspalte. Die h1 steht in der schmalen Spalte und nimmt deshalb die h2-Stufe der Site;
      die h1-Stufe ist für die volle Seitenbreite gemacht. */
   .pdp .kauf h1{font-size:clamp(30px,4.2vw,52px);line-height:1.06;letter-spacing:-.03em}

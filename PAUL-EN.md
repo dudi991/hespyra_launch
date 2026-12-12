@@ -29,6 +29,11 @@ sagen weiter „pouch", solange die Fotos einen Beutel zeigen.
 Geschmacksgarantie EN (Arbeitsfassung T118, bitte prüfen): „Don’t like the taste? Money back.“
 Bedingungen (Frist, angebrochene Dose) sind offen und kommen vor dem Launch in die FAQ.
 
+Produktseite loeffel-en.html (Arbeitsfassung T119, bitte prüfen): h1 „The scoop." · Absatz
+„Measures six grams. Exactly one evening." · Kicker „Goes with" und „Material" · Textlink „To the tin".
+Mono-Zeile „[material] · 6 g · [length] cm", Preiszeile „incl. VAT, plus shipping". Material, Länge
+und Preis sind offen.
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

@@ -1,0 +1,116 @@
+/* HESPYRA — Regeln der Produktseiten (kakao.html, loeffel.html und ihre EN-Fassungen).
+   T119: Bis dahin standen sie im <style>-Block von kakao.html. Sie liegen hier, damit beide
+   Produktseiten dieselben Regeln benutzen und nicht zwei Fassungen auseinanderlaufen. Alles übrige
+   CSS der Site steht weiter in jeder Seite; diese Datei ergänzt es und wird nach dem <style>-Block
+   geladen, steht in der Kaskade also an derselben Stelle wie vorher.
+   Die .ritual-Regeln am Ende gelten nur auf kakao.html (Zubereitung); loeffel.html hat keinen
+   solchen Block. */
+
+/* ---------- T114 Produktseite (kakao.html): Entwurf, noch ohne Shop-Anbindung ----------
+   Oberer Bereich ab 860px zwei Spalten, darunter gestapelt, Bild zuerst; das ist die
+   Quellreihenfolge, kein order. T116: Der untere Teil (.unten) steht im selben Raster — links die
+   Zubereitung, rechts die Formel. T117: Beide Raster sind zwei gleich breite Spalten mit 56px
+   Abstand; die Bildregeln aus T116 sind durch die Bildkachel unten ersetzt. */
+/* T116: halber Abstand zur Kopfzeile. --raum-mit ist der Abstand aller ersten Sections (T15);
+   hier steht die Hälfte davon, kein neuer Wert. */
+.pdp{margin-top:0;padding-top:calc(var(--raum-mit) / 2)}
+@media(min-width:860px){
+  /* T117: 1fr 1fr, 56px Abstand, beide Spalten oben bündig. Die h1 der rechten Spalte steht damit
+     auf der Oberkante der Bildkachel: beide Spalten beginnen an derselben Rasterkante, und weder
+     figure noch h1 haben einen oberen Abstand. */
+  .pdp,.unten{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;align-items:start}
+}
+@media(max-width:859px){
+  .pdp .kauf{margin-top:clamp(32px,6vw,48px)}
+  .unten > * + *{margin-top:var(--raum-eng)}
+  .unten > *{max-width:var(--narrow)}   /* gestapelt bleibt die Textbreite der Site */
+}
+/* T117 Bildkachel: Quadrat über die volle Spaltenbreite, unter 860px über die volle Inhaltsbreite.
+   Die Kachel misst immer gleich — aspect-ratio und overflow stehen an der Kachel, nicht am Bild,
+   also ändert der Bildwechsel ihre Größe nie, obwohl die drei Motive verschiedene Seitenverhältnisse
+   haben. Innenabstand 8 %: die jetzigen Bilder sind Freisteller und sollen den Rand nicht berühren.
+   Der Kachelton #f2f1ec ist neu auf der Seite; der nächstliegende bestehende Wert ist --flaeche
+   (#f1f1ee), der laut Launch-Regeln genau einmal je Seite vorkommt und hier nicht gemeint war. */
+.pdp .gross .photo{width:100%;aspect-ratio:1/1;background:#f2f1ec;overflow:hidden}
+.pdp .gross .photo img{object-fit:contain;object-position:center;padding:8%}
+/* T118: Das dritte Motiv ist ein Foto, kein Freisteller — seine eigene Fläche war fast weiß (254) und
+   stach gegen den Kachelton heraus, in der Vorschau wie in der großen Kachel. Deshalb liegt es als
+   img/vanille-2-kachel.webp bei: dieselbe Aufnahme, ihr Grund auf den Kachelton gebracht (jeder Kanal
+   mit 242/241/236 zu 254 multipliziert, also eine stetige Abbildung ohne Schwellwert, ohne Maske und
+   ohne Kante). Die Datei für die Startseite bleibt unverändert, dort steht das Bild auf Papier.
+   Für spätere Fotos statt Freisteller: füllt die Kachel ohne Innenabstand. Nur die Klasse ans img. */
+.pdp .photo img.kachel-foto{object-fit:cover;object-position:center;padding:0}
+/* T117 Vorschaubilder: direkt unter der Kachel, mittig, je 64 × 64 px mit 8px Abstand, gleicher
+   Kachelton, 6px Innenabstand. Keine Linien, keine Rahmen: das aktive Bild steht in voller
+   Deckkraft, die anderen gedämpft, bei Hover und Tastaturfokus ebenfalls voll. Der Fokusrahmen der
+   Seite (:focus-visible) bleibt unangetastet. */
+.pdp .mini{display:flex;justify-content:center;gap:8px;margin-top:12px}
+/* T118: Der Kachelton sitzt am Knopf, die Deckkraft am Bild darin. Vorher lag beides am Knopf —
+   die Deckkraft blasste den Ton mit auf, und die drei Vorschaubilder hatten verschieden helle
+   Hintergründe. Jetzt misst der Hintergrund überall #f2f1ec, gedämpft ist nur das Motiv. */
+.pdp .mini button{flex:0 0 auto;width:64px;height:64px;padding:0;border:0;background:#f2f1ec;
+  cursor:pointer;line-height:0}
+.pdp .mini .photo{display:block;width:64px;height:64px;background:transparent;opacity:.5;
+  transition:opacity .3s var(--ease)}
+.pdp .mini button[aria-pressed="true"] .photo,
+.pdp .mini button:hover .photo,
+.pdp .mini button:focus-visible .photo{opacity:1}
+.pdp .mini .photo img{object-fit:contain;object-position:center;padding:6px}
+/* Kaufspalte. Die h1 steht in der schmalen Spalte und nimmt deshalb die h2-Stufe der Site;
+   die h1-Stufe ist für die volle Seitenbreite gemacht. */
+.pdp .kauf h1{font-size:clamp(30px,4.2vw,52px);line-height:1.06;letter-spacing:-.03em}
+.pdp .kauf h1 + .lead{margin-top:18px}
+.pdp .kauf .spez{font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.5;
+  letter-spacing:.01em;font-variant-numeric:tabular-nums;color:var(--ink-soft);margin:16px 0 0}
+.pdp .kauf .hair{border:0;border-top:1px solid var(--hair);margin:clamp(28px,3vw,36px) 0 0}
+/* Mengenwahl: Beschriftung links, − Zahl + rechts. Die Zahl steht in einem <input name="menge">,
+   damit ein Warenkorb sie später unverändert auslesen kann. */
+.pdp .menge{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:22px}
+.pdp .menge .mlabel{font-size:15px}
+.pdp .stepper{display:flex;align-items:center;gap:6px}
+.pdp .stepper button{width:40px;height:40px;padding:0;border:1px solid var(--hair);background:transparent;
+  color:var(--ink);font:inherit;font-family:"IBM Plex Mono",monospace;font-size:16px;line-height:1;
+  cursor:pointer;transition:border-color .3s var(--ease),color .3s var(--ease)}
+.pdp .stepper button:hover{border-color:var(--ink)}
+.pdp .stepper button:disabled{color:#a8a69d;border-color:var(--hair);cursor:default}   /* Farbe wie .ph */
+.pdp .stepper input{width:58px;height:40px;padding:0;border:1px solid var(--hair);background:transparent;
+  color:var(--ink);font:inherit;font-family:"IBM Plex Mono",monospace;font-size:15px;
+  font-variant-numeric:tabular-nums;text-align:center;appearance:textfield;-moz-appearance:textfield}
+.pdp .stepper input::-webkit-outer-spin-button,
+.pdp .stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+/* Preis und Grundpreis: Werte des Bestellen-Abschnitts der Startseite. */
+.pdp .preis{font-family:"IBM Plex Mono",monospace;font-size:clamp(28px,3vw,40px);line-height:1;
+  font-variant-numeric:tabular-nums;letter-spacing:-.01em;margin:clamp(28px,3vw,36px) 0 0}
+/* T116: Mono nur für die Zahl — Launch-Regel „Mono nur für Zeit, Menge, Preis, Charge". Der Zusatz
+   steht in Plex Sans, in derselben Größe und Farbe. */
+.pdp .grundpreis{font-size:13px;line-height:1.4;color:var(--ink-soft);margin:8px 0 0}
+.pdp .grundpreis .mono{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;
+  letter-spacing:.02em}
+/* Der Knopf nimmt die ganze Spaltenbreite — wie der Bestellen-Knopf der Startseite unter 600px. */
+.pdp .grundpreis + .btn{margin-top:24px}
+.pdp .btn.solid{width:100%;justify-content:space-between}
+.pdp .kauf .nb{margin:28px 0 0}
+/* T118: Garantie in Tinte, Schlusssatz darunter gedämpft, dazwischen kein Abstand — ein Zeilenpaar
+   wie die zwei Sätze einer Zubereitungsvariante. */
+.pdp .kauf .garantie{margin:28px 0 0}
+.pdp .kauf .garantie + .nb{margin-top:0}
+/* T116 Unterer Teil: zwei Spalten wie oben. .ritual trägt sonst den Section-Abstand, der im Raster
+   nichts zu suchen hat; die beiden Kicker bekommen denselben Abstand, damit die Sätze darunter auf
+   einer Linie beginnen. Die Klasse heißt .textblock, nicht .formel — .formel ist ab 1100px das
+   12-Spalten-Raster des Formel-Abschnitts der Startseite. */
+.unten .ritual{margin-top:0}
+.unten .textblock .label{margin-bottom:26px}
+.unten .textblock .mehr{margin:22px 0 0}
+/* T119: Ein Block, der nur aus seinem Kicker besteht, bleibt unsichtbar, bis sein Text steht.
+   Dann die Klasse .leer entfernen — das Markup bleibt, wo es ist. */
+.unten .textblock.leer{display:none}
+/* T116 Pflichthinweis: volle Inhaltsbreite, Haarlinie darüber. */
+.pflicht p{border-top:1px solid var(--hair);padding-top:26px;margin:0}
+/* Zubereitung: die drei Variantenpaare der Startseite (T103, Farben nach T106). Ohne deren Textfeld
+   braucht es nur diese fünf Regeln — Zutat in Tinte, Beschreibung darunter gedämpft, fester Umbruch
+   nach jedem Satz, innerhalb eines Satzes nie. */
+.ritual .text .varianten{margin-top:28px}
+.ritual .varianten > span{display:block}
+.ritual .varianten > span + span{margin-top:10px}
+.ritual .varianten .s{display:block;white-space:nowrap}
+.ritual .varianten .s + .s{color:var(--ink-soft)}

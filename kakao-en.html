@@ -693,30 +693,38 @@
   /* ---------- T114 Produktseite (kakao.html): Entwurf, noch ohne Shop-Anbindung ----------
      Oberer Bereich ab 860px zwei Spalten — Bild 55 %, Kauf 45 %, Spalten­abstand wie das Seitenraster.
      Darunter gestapelt, Bild zuerst; das ist die Quellreihenfolge, kein order. Alle Farben, Schriften,
-     Abstände und Klassen stehen schon in dieser Datei; neu sind nur die Maße der Kaufspalte. */
-  .pdp{margin-top:0;padding-top:var(--raum-mit)}   /* erste Section unter der Kopfzeile, wie .fs-head (T15) */
+     Abstände und Klassen stehen schon in dieser Datei; neu sind nur die Maße der Kaufspalte.
+     T116: Der untere Teil (.unten) steht im selben Raster — links die Zubereitung, rechts die Formel. */
+  /* T116: halber Abstand zur Kopfzeile. --raum-mit ist der Abstand aller ersten Sections (T15);
+     hier steht die Hälfte davon, kein neuer Wert. */
+  .pdp{margin-top:0;padding-top:calc(var(--raum-mit) / 2)}
   @media(min-width:860px){
-    .pdp{display:grid;grid-template-columns:55fr 45fr;column-gap:var(--gap);align-items:start}
+    .pdp,.unten{display:grid;grid-template-columns:55fr 45fr;column-gap:var(--gap);align-items:start}
   }
   @media(max-width:859px){
     .pdp .kauf{margin-top:clamp(32px,6vw,48px)}
+    .unten .formel-kurz{margin-top:var(--raum-eng)}
+    .unten > *{max-width:var(--narrow)}   /* gestapelt bleibt die Textbreite der Site */
   }
-  /* Großes Bild: quadratischer Kasten, Motiv vollständig darin. Die drei vorhandenen Motive haben
-     verschiedene Seitenverhältnisse — beschnitten wird keines. Kein Kastenton: der Freisteller steht
-     auf Papier wie im Bestellen-Abschnitt der Startseite. */
-  .pdp .gross .photo{aspect-ratio:1/1;background:transparent}
-  .pdp .gross .photo img{object-fit:contain}
-  /* Vorschaureihe: drei gleich breite Kästen, Abstand wie das Raster. Der aktive Knopf trägt eine
-     Tintenlinie, die anderen eine Haarlinie — keine Icons, keine Pfeile, kein Karussell. */
+  /* T116 Großes Bild: fester Rahmen über die ganze Breite der Bildspalte, 4:5, Motiv vollständig
+     darin und oben ausgerichtet. Damit springt beim Bildtausch nichts, obwohl die drei Motive
+     verschiedene Seitenverhältnisse haben. Die Oberkante des Rahmens liegt auf der Oberkante der h1:
+     beide Spalten beginnen an derselben Rasterkante (align-items:start), figure und h1 haben keinen
+     oberen Abstand. Kein Kastenton — der Freisteller steht auf Papier wie auf der Startseite. */
+  .pdp .gross .photo{width:100%;aspect-ratio:4/5;background:transparent}
+  .pdp .gross .photo img{object-fit:contain;object-position:center top}
+  /* T116 Vorschaureihe: drei gleich große Quadrate, zusammen so breit wie das große Bild — zwei
+     Rasterabstände ab, der Rest gedrittelt. Keine Linien mehr: das aktive Bild steht in voller
+     Deckkraft, die beiden anderen gedämpft, bei Hover und Tastaturfokus ebenfalls voll. Der
+     Fokusrahmen der Seite (:focus-visible) bleibt unangetastet. */
   .pdp .mini{display:flex;gap:var(--gap);margin-top:var(--gap)}
-  .pdp .mini button{flex:1 1 0;min-width:0;padding:0 0 10px;border:0;background:transparent;
-    cursor:pointer;position:relative;line-height:0}
-  .pdp .mini .photo{display:block;aspect-ratio:1/1;background:transparent}
-  .pdp .mini .photo img{object-fit:contain}
-  .pdp .mini button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
-    background:var(--hair);transition:background .3s var(--ease)}
-  .pdp .mini button:hover::after{background:var(--ink-soft)}
-  .pdp .mini button[aria-pressed="true"]::after{background:var(--ink)}
+  .pdp .mini button{flex:1 1 0;min-width:0;padding:0;border:0;background:transparent;cursor:pointer;
+    line-height:0;opacity:.55;transition:opacity .3s var(--ease)}
+  .pdp .mini button[aria-pressed="true"],
+  .pdp .mini button:hover,
+  .pdp .mini button:focus-visible{opacity:1}
+  .pdp .mini .photo{display:block;width:100%;aspect-ratio:1/1;background:transparent}
+  .pdp .mini .photo img{object-fit:contain;object-position:center}
   /* Kaufspalte. Die h1 steht in der schmalen Spalte und nimmt deshalb die h2-Stufe der Site;
      die h1-Stufe ist für die volle Seitenbreite gemacht. */
   .pdp .kauf h1{font-size:clamp(30px,4.2vw,52px);line-height:1.06;letter-spacing:-.03em}
@@ -742,13 +750,24 @@
   /* Preis und Grundpreis: Werte des Bestellen-Abschnitts der Startseite. */
   .pdp .preis{font-family:"IBM Plex Mono",monospace;font-size:clamp(28px,3vw,40px);line-height:1;
     font-variant-numeric:tabular-nums;letter-spacing:-.01em;margin:clamp(28px,3vw,36px) 0 0}
-  .pdp .grundpreis{font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.4;
-    font-variant-numeric:tabular-nums;letter-spacing:.02em;color:var(--ink-soft);margin:8px 0 0}
+  /* T116: Mono nur für die Zahl — Launch-Regel „Mono nur für Zeit, Menge, Preis, Charge". Der Zusatz
+     steht in Plex Sans, in derselben Größe und Farbe. */
+  .pdp .grundpreis{font-size:13px;line-height:1.4;color:var(--ink-soft);margin:8px 0 0}
+  .pdp .grundpreis .mono{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;
+    letter-spacing:.02em}
   /* Der Knopf nimmt die ganze Spaltenbreite — wie der Bestellen-Knopf der Startseite unter 600px. */
   .pdp .grundpreis + .btn{margin-top:24px}
   .pdp .btn.solid{width:100%;justify-content:space-between}
   .pdp .kauf .nb{margin:28px 0 0}
-  .pdp .kauf .mehr{margin:12px 0 0}
+  /* T116 Unterer Teil: zwei Spalten wie oben. .ritual trägt sonst den Section-Abstand, der im Raster
+     nichts zu suchen hat; die beiden Kicker bekommen denselben Abstand, damit die Sätze darunter auf
+     einer Linie beginnen. Die Klasse heißt .formel-kurz, nicht .formel — .formel ist ab 1100px das
+     12-Spalten-Raster des Formel-Abschnitts der Startseite. */
+  .unten .ritual{margin-top:0}
+  .unten .formel-kurz .label{margin-bottom:26px}
+  .unten .formel-kurz .mehr{margin:22px 0 0}
+  /* T116 Pflichthinweis: volle Inhaltsbreite, Haarlinie darüber. */
+  .pflicht p{border-top:1px solid var(--hair);padding-top:26px;margin:0}
   /* Zubereitung: die drei Variantenpaare der Startseite (T103, Farben nach T106). Ohne deren Textfeld
      braucht es nur diese fünf Regeln — Zutat in Tinte, Beschreibung darunter gedämpft, fester Umbruch
      nach jedem Satz, innerhalb eines Satzes nie. */
@@ -830,25 +849,36 @@
     </div>
     <!-- Preisangaben rechtlich offen -->
     <p class="preis" id="preis" data-einzel="79">€79</p>
-    <p class="grundpreis">€438.89&nbsp;/&nbsp;kg <span class="dot">·</span> incl. VAT, plus shipping</p>
+    <p class="grundpreis"><span class="mono">€438.89&nbsp;/&nbsp;kg</span> <span class="dot">·</span> incl. VAT, plus shipping</p>
     <!-- T94: derselbe vorläufige Knopf wie im Bestellen-Abschnitt der Startseite — er führt zum Newsletter,
          nicht in einen Warenkorb. Zum Launch wird daraus „Add to cart“ mit der Menge aus #menge. -->
     <a class="btn solid vorlaunch" id="cartbtn" href="#newsletter">Not available yet. One email when it is. <span class="arw">→</span></a>
+    <!-- Versand und Lieferzeit – offen -->
     <p class="small soft nb">No added sugar, no sweeteners.</p>
+  </div>
+</section>
+
+<!-- A UNTERER TEIL (T116): ab 860px dasselbe Zweispaltenraster wie oben — links die Zubereitung
+     (die drei Variantenpaare der Startseite, Markup und Stil von dort, ohne Bild), rechts der Verweis
+     auf die Formel. Unter 860px gestapelt. -->
+<section class="unten col">
+  <div class="ritual" id="zubereitung">
+    <div class="text">
+      <p class="label">Preparation</p>
+      <p class="lead varianten"><span><span class="s">With water.</span><span class="s">Slightly earthy, barely sweet.</span></span><span><span class="s">With milk or oat drink.</span><span class="s">Rounder, softer.</span></span><span><span class="s">With honey or sugar.</span><span class="s">If you like it sweeter.</span></span></p>
+    </div>
+  </div>
+  <div class="formel-kurz">
+    <p class="label">Formula</p>
+    <p class="lead">Eleven ingredients, six grams per serving.</p>
     <p class="mehr"><a class="link" href="was-drin-ist-en.html">What’s in it</a></p>
   </div>
 </section>
 
-<!-- A ZUBEREITUNG: die drei Variantenpaare der Startseite, Markup und Stil von dort, ohne Bild. -->
-<section class="ritual narrow" id="zubereitung">
-  <div class="text">
-    <p class="label">Preparation</p>
-    <p class="lead varianten"><span><span class="s">With water.</span><span class="s">Slightly earthy, barely sweet.</span></span><span><span class="s">With milk or oat drink.</span><span class="s">Rounder, softer.</span></span><span><span class="s">With honey or sugar.</span><span class="s">If you like it sweeter.</span></span></p>
-  </div>
-</section>
+<!-- Pflichtangaben: Zutaten, Verzehrempfehlung, Hinweise – Wortlaut offen -->
 
-<!-- B Pflichthinweis für Nahrungsergänzungsmittel, Wortlaut wie im Footer. -->
-<section class="pflicht narrow">
+<!-- B Pflichthinweis für Nahrungsergänzungsmittel, Wortlaut wie im Footer. Volle Inhaltsbreite (T116). -->
+<section class="pflicht col">
   <p class="small soft">Food supplements should not be used as a substitute for a varied, balanced diet and a healthy lifestyle. Do not exceed the recommended daily dose. Keep out of reach of young children.</p>
 </section>
 

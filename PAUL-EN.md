@@ -14,6 +14,14 @@ Geschmacks-Absatz Zubereitung EN (Arbeitsfassung T101, bitte prüfen): „With w
 with milk or oat drink, rounder. If you like it sweeter, add honey or sugar. There’s no sugar and no sweetener in it.
 On purpose.“ — Wortlaut rechtlich offen (Glycin). Tabelle (T99) und FAQ-Frage (T100) sind wieder raus.
 
+Produktseite kakao-en.html (Arbeitsfassung T114, bitte prüfen): h1 „Cocoa with real vanilla.“ ·
+Absatz „One spoon, one minute. With water, milk or oat drink.“ · Mengenzeile „Quantity“ ·
+Preiszeile „€79“ und „€43.89 / 100 g · incl. VAT, plus shipping“ · Vorschaubilder (alt) „Pouch“ /
+„Glass with spoon“ / „Cocoa, vanilla and spoon“ · aria-label „Decrease quantity“ / „Increase quantity“.
+Unverändert aus index-en.html übernommen: „Stand-up pouch · 180 g · 30 servings of 6 g“, die drei
+Varianten, „No added sugar, no sweeteners.“, der Knopf „Not available yet. One email when it is.“
+und der Pflichthinweis aus dem Footer. Preisangaben rechtlich offen.
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

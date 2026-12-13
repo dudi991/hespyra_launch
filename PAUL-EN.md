@@ -81,6 +81,15 @@ Neue EN-Sätze T129 (Arbeitsfassung, bitte prüfen):
 – loeffel-en, Satz unter „The scoop.“: „Six grams. Exactly one evening.“ (löst „Measures six grams.
   Exactly one evening.“ ab).
 
+Neue EN-Sätze T131 (Arbeitsfassung, bitte prüfen):
+– index-en, Bestellbereich: beide Bildunterschriften sind jetzt Links und enden auf „→" — „Tin · 180 g →"
+  und „Scoop · Stainless steel, brushed [finish to be confirmed] →".
+– kakao-en, zweite Zeile unter der h1, zwei Zeilen mit festem Umbruch: „Slightly earthy, barely sweet.
+  Rounder with milk or oat drink." / „One scoop. One minute." (löst „One spoon, one minute. With water,
+  milk or oat drink." ab; damit heißt der Löffel auch hier scoop, nicht spoon).
+– loeffel-en, unterer Bereich: Kicker „Material" mit „Brushed stainless steel." / „Dishwasher-safe." und
+  Kicker „Storage" mit „Cutlery drawer."
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

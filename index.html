@@ -552,11 +552,22 @@
     /* Beide Unterkanten auf einer Linie: beide Spalten füllen die Reihenhöhe, Beutel und Löffel sitzen
        jeweils unten, die Bildunterschriften liegen damit auf einer Grundlinie. */
     .produkt .row{align-items:stretch}
-    .produkt .beutel{display:grid;grid-template-rows:1fr auto;height:100%}
+    /* T131: Der Anker steht zwischen figure und ihren beiden Teilen. Die Zeilenaufteilung sitzt
+       darum an ihm; die figure reicht nur noch die Reihenhöhe durch. */
+    .produkt .beutel{display:grid;height:100%}
+    .produkt .beutel > a{display:grid;grid-template-rows:1fr auto;height:100%}
     .produkt .beutel .photo{align-self:end;width:100%}
     .produkt .text{display:flex;flex-direction:column}
     .produkt .loeffel{margin-top:auto}
   }
+  /* T131: Bild und Bildunterschrift sind je ein gemeinsamer Link auf die Verkaufsseite. Der Anker ist
+     ein Block und erbt die Farbe; beim Überfahren färbt sich die Unterschrift safran wie die übrigen
+     Textlinks (T127), der Trenner färbt mit. Das Bild bleibt ruhig: die 2-%-Vergrößerung verlinkter
+     Bilder gilt hier nicht, die Freisteller stehen ohne Rahmen, der sie fassen würde. */
+  .produkt figure > a{display:block;color:inherit;transition:color .15s ease}
+  .produkt figure > a:hover,.produkt figure > a:focus-visible{color:var(--akzent)}
+  .produkt figure > a:hover .cap .t .dot,.produkt figure > a:focus-visible .cap .t .dot{color:inherit}
+  .produkt figure > a:hover .photo img{transform:none}
   /* Beide Bildunterschriften stehen auf einer Grundlinie, auch wenn eine davon zweizeilig umbricht. */
   .produkt figure .cap{padding-left:var(--cap-ein,0);min-height:2.8em}
   .produkt .loeffel .cap{padding-left:0}
@@ -1121,7 +1132,7 @@
   <p class="label">Bestellen</p>
   <div class="row g12">
     <div class="objekte c1-5">
-      <figure class="beutel reveal"><div class="photo"><img src="img/beutel-frei.webp" width="792" height="1059" alt="Die Dose. Schwarz, mit Wortmarke." decoding="async" loading="lazy"></div><p class="cap"><span class="t">Dose <span class="dot">·</span> 180&#8239;g</span></p></figure>
+      <figure class="beutel reveal"><a href="kakao.html"><div class="photo"><img src="img/beutel-frei.webp" width="792" height="1059" alt="Die Dose. Schwarz, mit Wortmarke." decoding="async" loading="lazy"></div><p class="cap"><span class="t">Dose <span class="dot">·</span> 180&#8239;g →</span></p></a></figure>
     </div>
     <div class="text c7-12">
       <h2>HESPYRA.<br>30&nbsp;Abende.</h2>
@@ -1148,7 +1159,7 @@
       </div>
       <p class="small soft nb">Kein Abo. Du bestellst nach, wenn du magst.</p>
       <p class="small soft nb">Dienstage zählen mit.</p>
-      <figure class="loeffel reveal"><div class="photo"><img src="img/scoop-6g-papier.webp" width="1448" height="1086" alt="Messlöffel aus gebürstetem Edelstahl, am Griffende die Gravur 6 g" decoding="async" loading="lazy"></div><p class="cap"><span class="t">Löffel <span class="dot">·</span> Edelstahl, gebürstet <span class="ph">[Ausführung offen]</span></span></p></figure>
+      <figure class="loeffel reveal"><a href="loeffel.html"><div class="photo"><img src="img/scoop-6g-papier.webp" width="1448" height="1086" alt="Messlöffel aus gebürstetem Edelstahl, am Griffende die Gravur 6 g" decoding="async" loading="lazy"></div><p class="cap"><span class="t">Löffel <span class="dot">·</span> Edelstahl, gebürstet <span class="ph">[Ausführung offen]</span> →</span></p></a></figure>
     </div>
   </div>
 </section>

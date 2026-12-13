@@ -630,6 +630,42 @@
   .proto .m .dot{color:var(--ink-soft)}
   .proto h2{font-size:clamp(22px,2.6vw,32px);line-height:1.12;letter-spacing:-.025em}
   .proto .lead{margin-top:16px;font-size:clamp(16.5px,1.3vw,18.5px);line-height:1.6}
+
+  /* ---------- T149 Formelseite: Einstieg, Summenzeile, Schlussblock, Marke in der Seitenleiste ---------- */
+  /* Reihenfolge seit T149: Einstieg, Rezepturtabelle, Christian Baker, Zutaten, Was nicht drin ist,
+     Herstellung, Schluss. Der große Abstand, der bisher zwischen Tabelle und erster Zutat stand,
+     steht jetzt zwischen Tabelle und Christian Baker. */
+  .fs-head + .fs{margin-top:clamp(110px,15vw,230px)}
+  /* Einstieg: Lesebreite, jeder Satz ein eigener Absatz, Schriftgrad der übrigen Fließtexte. */
+  .fs-head .einstieg{max-width:34em;margin-top:26px}
+  .fs-head .einstieg p{margin:0;font-size:clamp(16.5px,1.3vw,18.5px);line-height:1.6;text-wrap:pretty}
+  .fs-head .einstieg p + p{margin-top:18px}
+  /* Summe der Rohstoffe, direkt unter der Tabelle, in Mono wie die Mengenspalte. */
+  .fs-head .summe{font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.4;letter-spacing:.02em;
+    font-variant-numeric:tabular-nums;color:var(--ink-soft);margin:16px 0 0}
+  /* Schlussblock: Text und Bild, ab 860px nebeneinander. Preis und Preiszeile wie im Bestellbereich
+     der Startseite — dort hängen die Regeln an .produkt, das es hier nicht gibt. */
+  .schluss h2 .s{display:block}
+  .schluss .lead{max-width:34em}
+  .schluss .preis{font-family:"IBM Plex Mono",monospace;font-size:clamp(28px,3vw,40px);line-height:1;
+    font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:var(--ink);margin:clamp(28px,3vw,36px) 0 0}
+  .schluss .grundpreis{font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.4;
+    font-variant-numeric:tabular-nums;letter-spacing:.02em;color:var(--ink-soft);margin:8px 0 0}
+  .schluss .mehr{margin:24px 0 0}
+  .schluss .mehr .arw{display:inline-block;transition:transform .35s var(--ease)}
+  .schluss .mehr a:hover .arw{transform:translateX(4px)}
+  .schluss .bild{margin:clamp(36px,4vw,56px) 0 0}
+  @media(min-width:860px){
+    .schluss{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr);gap:var(--gap);align-items:start}
+    .schluss .bild{margin:0}
+  }
+  /* Ein Punkt in Safran links vor dem Eintrag zeigt, welcher Abschnitt gerade oben im Bild steht.
+     Gesetzt wird .aktiv vom Script am Fuß der Seite; ohne JavaScript bleibt die Leiste wie sie war. */
+  @media(min-width:860px){
+    .zutaten-index.seite a{position:relative}
+    .zutaten-index.seite a.aktiv::before{content:"";position:absolute;left:-14px;top:50%;margin-top:-3px;
+      width:6px;height:6px;border-radius:50%;background:var(--akzent)}
+  }
   /* T1.2: Reicht auf 390 der Platz für Ort · Zeit nicht, wandert „Bestellen" ins Menü (steht dort in #mainnav).
      „EN ≡" bleibt. Die Ortszeit hat Vorrang. Die Klasse setzt das Script. */
   .bar.ohne-bestellen .menu > a:first-child,.bar.ohne-bestellen .menu > a:first-child + .dot{display:none}
@@ -762,9 +798,19 @@
 <div class="inhalt c1-8">
 <section class="fs-head narrow">
   <p class="label">Formula</p>
-  <h1 class="reveal">What’s in it.</h1>
-  <p class="lead reveal">Eleven ingredients, six grams per serving.</p>
+  <h1 class="reveal">What goes into six grams.</h1>
+  <!-- T149: Einstieg. Fließtext in Lesebreite, jeder Satz ein eigener Absatz, ohne Bild.
+       Die Zeile „Elf Zutaten …“ steht erst unmittelbar über der Tabelle. -->
+  <div class="einstieg reveal">
+    <p>We gave Christian Baker a rather particular brief.</p>
+    <p>The working day was over. The evening, however, was still very much ahead of us.</p>
+    <p>There might be friends coming over. A book to finish. A concert to get to. Or absolutely nothing planned.</p>
+    <p>We wanted something for the beginning of that evening.</p>
+    <p>And it had to taste good.</p>
+    <p>That last part has taken quite some time.</p>
+  </div>
   <nav class="zutaten-index" aria-label="Ingredients">
+    <a href="#formuliert">Formulated with</a> <span class="dot">·</span>
     <a href="#magnesium">Magnesium</a> <span class="dot">·</span>
     <a href="#l-theanin"><span class="wort">L-Theanine</span></a> <span class="dot">·</span>
     <a href="#phosphatidylserin">Phosphatidylserine</a> <span class="dot">·</span>
@@ -777,28 +823,36 @@
     <a href="#bourbon-vanille">Bourbon vanilla</a> <span class="dot">·</span>
     <a href="#salz">Salt</a> <span class="dot">·</span>
     <a href="#nicht-drin">What’s not in it</a> <span class="dot">·</span>
-    <a href="#formuliert">Formulated with</a> <span class="dot">·</span>
     <a href="#herstellung">Manufacturing</a>
   </nav>
+  <p class="lead reveal">Eleven ingredients, six grams per serving.</p>
   <!-- Arbeitsstand 06.09.2026 auf Basis der NovaLabs-Rezeptur 25188-2 (ETD 6 g). Nichts getestet, alles kann sich ändern. -->
   <!-- .vorlaunch: fliegt, sobald die Mengen nach dem NovaLabs-Angebot final gesetzt sind. Dann
      Gesamttabelle und alle elf Datenblätter einmal gegen die finale Rezeptur prüfen. -->
   <p class="small soft vorlaunch reveal" style="margin-top:40px;margin-bottom:-26px">Amounts per serving (6&#8239;g).</p>
   <table class="reveal">
     <thead class="vh"><tr><th scope="col">Ingredient</th><th scope="col">Form</th><th scope="col">Amount</th></tr></thead>
-    <tr><td><a href="#magnesium">Magnesium</a><span class="form">bisglycinate</span></td><td>bisglycinate</td><td>78&#8239;mg elemental</td></tr>
-    <tr><td><a href="#magnesium">Magnesium</a><span class="form">taurate</span></td><td>taurate</td><td>72&#8239;mg elemental</td></tr>
+    <tr><td><a href="#magnesium">Magnesium</a><span class="form">bisglycinate and taurate</span></td><td>bisglycinate and taurate</td><td>150&#8239;mg elemental</td></tr>
     <tr><td><a href="#l-theanin"><span class="wort">L-Theanine</span></a><span class="form">from 167&#8239;mg green tea extract, 60&#8239;%</span></td><td>from 167&#8239;mg green tea extract, 60&#8239;%</td><td>100&#8239;mg</td></tr>
     <tr><td><a href="#phosphatidylserin">Phosphatidyl&shy;serine</a><span class="form">SunPS®, 70&#8239;%, from sunflower</span></td><td>SunPS®, 70&#8239;%, from sunflower</td><td>70&#8239;mg</td></tr>
-    <tr><td><a href="#ashwagandha">Ashwagandha</a><span class="form">KSM-66®, organic, root extract, 5&#8239;% withanolides, 300&#8239;mg</span></td><td>KSM-66®, organic, root extract, 5&#8239;% withanolides, 300&#8239;mg</td><td>300&#8239;mg</td></tr>
+    <tr><td><a href="#ashwagandha">Ashwagandha</a><span class="form">KSM-66®, organic, root extract, 5&#8239;% withanolides</span></td><td>KSM-66®, organic, root extract, 5&#8239;% withanolides</td><td>300&#8239;mg</td></tr>
     <tr><td><a href="#safran">Saffron</a><span class="form">Affron®, extract</span></td><td>Affron®, extract</td><td>28&#8239;mg</td></tr>
     <tr><td><a href="#reishi">Reishi</a><span class="form">fruiting body extract</span></td><td>fruiting body extract</td><td>1,000&#8239;mg</td></tr>
-    <tr><td><a href="#kakao">Cocoa</a><span class="form">alkalised, 10–12&#8239;% fat, 1,000&#8239;mg</span></td><td>alkalised, 10–12&#8239;% fat, 1,000&#8239;mg</td><td>1,000&#8239;mg</td></tr>
+    <tr><td><a href="#kakao">Cocoa</a><span class="form">alkalised, 10–12&#8239;% fat</span></td><td>alkalised, 10–12&#8239;% fat</td><td>1,000&#8239;mg</td></tr>
     <tr><td><a href="#glycin">Glycine</a><span class="form">amino acid</span></td><td>amino acid</td><td>1,380&#8239;mg</td></tr>
     <tr><td><a href="#kokosmilchpulver">Coconut milk powder</a></td><td></td><td>200&#8239;mg</td></tr>
     <tr><td><a href="#bourbon-vanille">Bourbon vanilla</a><span class="form">organic</span></td><td>organic</td><td>300&#8239;mg</td></tr>
     <tr><td><a href="#salz">Salt</a></td><td></td><td>51&#8239;mg (20&#8239;mg sodium)</td></tr>
   </table>
+  <p class="summe reveal">Raw materials in total: 6,000&#8239;mg.</p>
+</section>
+
+<section class="fs narrow" id="formuliert">
+  <h2 class="reveal">Formulated with Christian Baker</h2>
+  <p class="meta reveal"><a href="https://profoundformulas.com" rel="noopener">Profound Formulas</a> <span class="dot">·</span> independent <span class="dot">·</span> Barcelona</p>
+  <p class="lead reveal">We couldn’t have put this formula together ourselves. So we asked someone who has been doing it for sixteen years.</p>
+  <p class="lead reveal">With Profound Formulas, Christian Baker develops supplement formulations — independently, with no products of his own and no raw materials he needs to sell. He decided which form of magnesium, which saffron extract, how much mushroom. We decided how it should taste.</p>
+  <figure class="bild reveal"><div class="framed"><div class="photo"><img src="img/christian.jpg" width="1800" height="1200" alt="Christian Baker, Profound Formulas, Barcelona." decoding="async" loading="lazy"></div></div><p class="cap"><span class="t">Barcelona <span class="dot">·</span> <span class="ph">[time]</span></span></p></figure>
 </section>
 
 <section class="zutat narrow" id="magnesium">
@@ -876,7 +930,7 @@
     <div><dt>What</dt><dd>Ganoderma lucidum, fruiting body</dd></div>
     <div><dt>Form</dt><dd>fruiting body extract, 1,000&#8239;mg</dd></div>
     <div><dt>Standardised</dt><dd>30&#8239;% polysaccharides (300&#8239;mg)</dd></div>
-    <div><dt>Plant part</dt><dd>fruiting body, no mycelium</dd></div>
+    <div><dt>Fungal part</dt><dd>fruiting body, no mycelium</dd></div>
     <div><dt>Extraction</dt><dd><span class="ph">[water / water-ethanol — specification]</span></dd></div>
     <div><dt>Cultivation</dt><dd><span class="ph">[region, organic — specification]</span></dd></div>
     <div><dt>Tested for</dt><dd><span class="ph">[heavy metals, pesticides, microbiology — analysis]</span></dd></div>
@@ -952,14 +1006,6 @@
   </ul>
 </section>
 
-<section class="fs narrow" id="formuliert">
-  <h2 class="reveal">Formulated with Christian Baker</h2>
-  <p class="meta reveal"><a href="https://profoundformulas.com" rel="noopener">Profound Formulas</a> <span class="dot">·</span> independent <span class="dot">·</span> Barcelona</p>
-  <p class="lead reveal">We couldn’t have put this formula together ourselves. So we asked someone who has been doing it for sixteen years.</p>
-  <p class="lead reveal">With Profound Formulas, Christian Baker develops supplement formulations — independently, with no products of his own and no raw materials he needs to sell. He decided which form of magnesium, which saffron extract, how much mushroom. We decided how it should taste. Where the two did not go together, he usually won.</p>
-  <figure class="bild reveal"><div class="framed"><div class="photo"><img src="img/christian.jpg" width="1800" height="1200" alt="Christian Baker, Profound Formulas, Barcelona." decoding="async" loading="lazy"></div></div><p class="cap"><span class="t">Barcelona <span class="dot">·</span> <span class="ph">[time]</span></span></p></figure>
-</section>
-
 <section class="fs narrow" id="herstellung">
   <h2 class="reveal">Manufacturing</h2>
   <p class="lead reveal">Made in <span class="ph">[place]</span>, Austria, at <span class="ph">[NovaLabs — naming to be confirmed]</span>. Certified to <span class="ph">[standard]</span>. Every batch is tested and released by the manufacturer. The first batch is additionally tested by an independent laboratory. Both will be posted here.</p>
@@ -968,8 +1014,23 @@
   </div>
 </section>
 
+<!-- T149 Schlussblock: letzter Abschnitt der Formelseite, vor dem Newsletter. Preis und Preiszeile
+     in Markup und Klassen wie im Bestellbereich der Startseite; die Regeln dafür hängen dort an
+     .produkt und stehen hier eigens unter .schluss. Keine weiteren Verkaufsargumente. -->
+<section class="fs schluss" id="schluss">
+  <div class="st">
+    <h2 class="reveal"><span class="s">All that.</span><span class="s">One scoop.</span></h2>
+    <p class="lead reveal">Cocoa, real vanilla and 30 evenings.</p>
+    <p class="preis reveal">€79</p>
+    <p class="grundpreis reveal">€2.63 per evening <span class="dot">·</span> €438.89&#8239;/&#8239;kg</p>
+    <p class="mehr reveal"><a class="link" href="kakao-en.html">See the tin <span class="arw">→</span></a></p>
+  </div>
+  <figure class="bild reveal"><div class="photo"><img src="img/scoop-6g-papier.webp" width="1448" height="1086" alt="Measuring scoop in brushed stainless steel, 6 g engraved on the end of the handle" decoding="async" loading="lazy"></div></figure>
+</section>
+
 </div>
 <nav class="zutaten-index seite c10-12" aria-label="Ingredients">
+    <a href="#formuliert">Formulated with</a> <span class="dot">·</span>
     <a href="#magnesium">Magnesium</a> <span class="dot">·</span>
     <a href="#l-theanin"><span class="wort">L-Theanine</span></a> <span class="dot">·</span>
     <a href="#phosphatidylserin">Phosphatidylserine</a> <span class="dot">·</span>
@@ -982,7 +1043,6 @@
     <a href="#bourbon-vanille">Bourbon vanilla</a> <span class="dot">·</span>
     <a href="#salz">Salt</a> <span class="dot">·</span>
     <a href="#nicht-drin">What’s not in it</a> <span class="dot">·</span>
-    <a href="#formuliert">Formulated with</a> <span class="dot">·</span>
     <a href="#herstellung">Manufacturing</a>
   </nav>
 </div>
@@ -1229,5 +1289,35 @@ Tabelle          | Salt Menge          | 50 mg                                  
 -->
 
 <iframe name="rm_iframe" id="rm_iframe" title="rapidmail" style="position:absolute;width:0;height:0;border:0;left:-9999px" aria-hidden="true"></iframe>
+
+<!-- T149: Der Punkt in der Seitenleiste. Ein IntersectionObserver, keine Bibliothek: beobachtet wird
+     jeder Abschnitt, auf den die Leiste zeigt. Der oberste gerade sichtbare bekommt .aktiv. Der
+     rootMargin schneidet oben die Kopfzeile und unten 60 % des Bildes weg — so wandert der Punkt
+     mit dem Abschnitt, der oben steht, und nicht mit dem letzten, der irgendwo ins Bild ragt. -->
+<script>
+  (function(){
+    if(!('IntersectionObserver' in window))return;
+    var links=document.querySelectorAll('.zutaten-index.seite a[href^="#"]');
+    if(!links.length)return;
+    var karte={},ziele=[],sichtbar={};
+    Array.prototype.forEach.call(links,function(a){
+      var id=a.getAttribute('href').slice(1),el=document.getElementById(id);
+      if(!el)return;
+      karte[id]=a;ziele.push(el);
+    });
+    if(!ziele.length)return;
+    function zeige(){
+      var aktiv=null;
+      for(var i=0;i<ziele.length;i++){if(sichtbar[ziele[i].id]){aktiv=ziele[i].id;break;}}
+      Array.prototype.forEach.call(links,function(a){a.classList.remove('aktiv')});
+      if(aktiv&&karte[aktiv])karte[aktiv].classList.add('aktiv');
+    }
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(x){sichtbar[x.target.id]=x.isIntersecting});
+      zeige();
+    },{rootMargin:'-84px 0px -60% 0px'});
+    ziele.forEach(function(el){io.observe(el)});
+  })();
+</script>
 </body>
 </html>

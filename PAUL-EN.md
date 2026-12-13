@@ -157,6 +157,11 @@ Neue EN-Sätze T145 (Arbeitsfassung, bitte prüfen):
 – Unverändert: „No added sugar, no sweeteners. On purpose." / „If you like it sweeter, you know
   where the sugar is."
 
+Neue EN-Sätze T146 (Arbeitsfassung, bitte prüfen):
+– index-en und kakao-en, zweite Zeile des Zucker-Absatzes: „If you like it sweeter, you know where
+  the sugar is." wird „If you like it sweeter, sweeten it." (DE „Wer es süßer mag, süßt nach.").
+  Die Zeile davor bleibt: „No added sugar, no sweeteners. On purpose."
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

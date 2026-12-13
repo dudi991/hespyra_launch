@@ -725,7 +725,9 @@
   a.link:hover::after,a.link:focus-visible::after{background:currentColor}
   /* Journal-Band der Startseite: unverändert. */
   .journal-wrap a:hover,.journal-wrap a:focus-visible{color:inherit}
-  .journal-wrap a.link:hover::after,.journal-wrap a.link:focus-visible::after{background:var(--ink-soft)}
+  .journal-wrap a.link:hover::after,.journal-wrap a.link:focus-visible::after{background:var(--ink-soft)}
+/* T143: Wörter, die nicht umbrechen dürfen. „L-Theanin“ bräche sonst am Bindestrich. */
+.wort{white-space:nowrap}
 </style>
 <!-- T119: Regeln der Produktseiten, von kakao.html und loeffel.html gemeinsam benutzt. -->
 <link rel="stylesheet" href="css/produkt.css">
@@ -787,8 +789,10 @@
   </div>
   <div class="kauf">
     <h1>Kakao mit echter Vanille.</h1>
-    <p class="lead">Für den Abend. Mit Magnesium, L-Theanin und Safran.</p>
-    <p class="lead">Leicht erdig, kaum süß. Mit Milch oder Haferdrink etwas runder.<br>Ein Löffel. Eine Minute.</p>
+    <p class="lead">Für den Abend. Mit Magnesium, <span class="wort">L-Theanin</span> und Safran.</p>
+    <!-- T143: „Ein Löffel. Eine Minute." steht als eigener Absatz, nicht mehr als zweite Zeile.
+         Der Satz über den Geschmack entfällt hier; er steht in der Zubereitung weiter unten. -->
+    <p class="lead">Ein Löffel. Eine Minute.</p>
     <p class="spez">Dose <span class="dot">·</span> 180&#8239;g <span class="dot">·</span> 30 Abende à 6&#8239;g</p>
     <hr class="hair">
     <div class="menge">
@@ -822,7 +826,6 @@
     <!-- Bedingungen offen (Frist, angebrochene Dose) – vor Launch in FAQ ergänzen -->
     <p class="small garantie">Schmeckt nicht? Geld zurück.</p>
     <p class="small soft nb">Kein Abo. Du bestellst nach, wenn du magst.</p>
-    <p class="small soft nb">Ohne Zuckerzusatz, ohne Süßstoffe.</p>
   </div>
 </section>
 
@@ -848,7 +851,7 @@
            etwas, ändert es sich hier mit. -->
       <table class="zutaten">
         <tr><td>Magnesium (Bisglycinat und Taurat)</td><td>150&nbsp;mg</td></tr>
-        <tr><td>L-Theanin (aus Grüntee-Extrakt)</td><td>100&nbsp;mg</td></tr>
+        <tr><td><span class="wort">L-Theanin</span> (aus Grüntee-Extrakt)</td><td>100&nbsp;mg</td></tr>
         <tr><td>Safran (Affron®, Extrakt)</td><td>28&nbsp;mg</td></tr>
       </table>
       <p class="mehr"><a class="link" href="was-drin-ist.html">Sechs Gramm. Ziemlich viel Arbeit. →</a></p>

@@ -710,7 +710,9 @@
   a.link:hover::after,a.link:focus-visible::after{background:currentColor}
   /* Journal-Band der Startseite: unverändert. */
   .journal-wrap a:hover,.journal-wrap a:focus-visible{color:inherit}
-  .journal-wrap a.link:hover::after,.journal-wrap a.link:focus-visible::after{background:var(--ink-soft)}
+  .journal-wrap a.link:hover::after,.journal-wrap a.link:focus-visible::after{background:var(--ink-soft)}
+/* T143: Wörter, die nicht umbrechen dürfen. „L-Theanin“ bräche sonst am Bindestrich. */
+.wort{white-space:nowrap}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="1ecf682b-8921-492c-9b42-71f46a9cae65"></script>
 </head>
@@ -760,7 +762,7 @@
   <p class="lead reveal">Elf Zutaten, sechs Gramm pro Portion.</p>
   <nav class="zutaten-index" aria-label="Zutaten">
     <a href="#magnesium">Magnesium</a> <span class="dot">·</span>
-    <a href="#l-theanin">L-Theanin</a> <span class="dot">·</span>
+    <a href="#l-theanin"><span class="wort">L-Theanin</span></a> <span class="dot">·</span>
     <a href="#phosphatidylserin">Phosphatidylserin</a> <span class="dot">·</span>
     <a href="#ashwagandha">Ashwagandha</a> <span class="dot">·</span>
     <a href="#safran">Safran</a> <span class="dot">·</span>
@@ -782,7 +784,7 @@
     <thead class="vh"><tr><th scope="col">Zutat</th><th scope="col">Form</th><th scope="col">Menge</th></tr></thead>
     <tr><td><a href="#magnesium">Magnesium</a><span class="form">Bisglycinat</span></td><td>Bisglycinat</td><td>78&#8239;mg elementar</td></tr>
     <tr><td><a href="#magnesium">Magnesium</a><span class="form">Taurat</span></td><td>Taurat</td><td>72&#8239;mg elementar</td></tr>
-    <tr><td><a href="#l-theanin">L-Theanin</a><span class="form">aus 167&#8239;mg Grüntee-Extrakt, 60&#8239;%</span></td><td>aus 167&#8239;mg Grüntee-Extrakt, 60&#8239;%</td><td>100&#8239;mg</td></tr>
+    <tr><td><a href="#l-theanin"><span class="wort">L-Theanin</span></a><span class="form">aus 167&#8239;mg Grüntee-Extrakt, 60&#8239;%</span></td><td>aus 167&#8239;mg Grüntee-Extrakt, 60&#8239;%</td><td>100&#8239;mg</td></tr>
     <tr><td><a href="#phosphatidylserin">Phosphatidyl&shy;serin</a><span class="form">SunPS®, 70&#8239;%, aus Sonnenblume</span></td><td>SunPS®, 70&#8239;%, aus Sonnenblume</td><td>70&#8239;mg</td></tr>
     <tr><td><a href="#ashwagandha">Ashwagandha</a><span class="form">KSM-66®, Bio, Wurzelextrakt, 5&#8239;% Withanolide, 300&#8239;mg</span></td><td>KSM-66®, Bio, Wurzelextrakt, 5&#8239;% Withanolide, 300&#8239;mg</td><td>300&#8239;mg</td></tr>
     <tr><td><a href="#safran">Safran</a><span class="form">Affron®, Extrakt</span></td><td>Affron®, Extrakt</td><td>28&#8239;mg</td></tr>
@@ -809,17 +811,17 @@
 </section>
 
 <section class="zutat narrow" id="l-theanin">
-  <h2 class="reveal">L-Theanin</h2>
+  <h2 class="reveal"><span class="wort">L-Theanin</span></h2>
   <dl class="spec reveal">
-    <div><dt>Was</dt><dd>L-Theanin, Aminosäure aus grünem Tee</dd></div>
+    <div><dt>Was</dt><dd><span class="wort">L-Theanin</span>, Aminosäure aus grünem Tee</dd></div>
     <div><dt>Form</dt><dd>Grüntee-Extrakt, 167&#8239;mg</dd></div>
-    <div><dt>Standardisiert</dt><dd>60&#8239;% L-Theanin</dd></div>
-    <div><dt>Davon L-Theanin</dt><dd>100&#8239;mg</dd></div>
+    <div><dt>Standardisiert</dt><dd>60&#8239;% <span class="wort">L-Theanin</span></dd></div>
+    <div><dt>Davon <span class="wort">L-Theanin</span></dt><dd>100&#8239;mg</dd></div>
     <div><dt>Pflanzenteil</dt><dd><span class="ph">[Spezifikation]</span></dd></div>
     <div><dt>Herkunft</dt><dd><span class="ph">[Spezifikation]</span></dd></div>
     <div><dt>Geprüft auf</dt><dd><span class="ph">[Koffeinrestgehalt, Schwermetalle, Pestizide — Analyse]</span></dd></div>
   </dl>
-  <p class="lead reveal">167&#8239;mg Grüntee-Extrakt, standardisiert auf 60 Prozent L-Theanin. Das ergibt 100&#8239;mg L-Theanin pro Portion.</p>
+  <p class="lead reveal">167&#8239;mg Grüntee-Extrakt, standardisiert auf 60 Prozent <span class="wort">L-Theanin</span>. Das ergibt 100&#8239;mg <span class="wort">L-Theanin</span> pro Portion.</p>
 </section>
 
 <section class="zutat narrow" id="phosphatidylserin">
@@ -965,7 +967,7 @@
 </div>
 <nav class="zutaten-index seite c10-12" aria-label="Zutaten">
     <a href="#magnesium">Magnesium</a> <span class="dot">·</span>
-    <a href="#l-theanin">L-Theanin</a> <span class="dot">·</span>
+    <a href="#l-theanin"><span class="wort">L-Theanin</span></a> <span class="dot">·</span>
     <a href="#phosphatidylserin">Phosphatidylserin</a> <span class="dot">·</span>
     <a href="#ashwagandha">Ashwagandha</a> <span class="dot">·</span>
     <a href="#safran">Safran</a> <span class="dot">·</span>

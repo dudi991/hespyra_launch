@@ -227,6 +227,13 @@
     transition:background .3s var(--ease)}
   .btn.solid::after{display:none}
   .btn.solid:hover{background:#2a2a24}
+  /* T143: Rand-Variante des Knopfes. Gleiche Höhe und Schrift wie .solid — der Rand nimmt den
+     Platz von je einem Pixel Innenabstand ein. Beim Überfahren füllt sie sich, der Hauptknopf
+     dunkelt nach; so bleibt der Unterschied zwischen erstem und zweitem Weg sichtbar. */
+  .btn.rand{border:1px solid var(--ink);color:var(--ink);padding:16px 25px;font-size:16px;letter-spacing:-.005em;
+    transition:background .3s var(--ease),color .3s var(--ease)}
+  .btn.rand::after{display:none}
+  .btn.rand:hover{background:var(--ink);color:var(--paper)}
   .link{display:inline-block;position:relative;font-size:15px;padding-bottom:2px}
   .link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);
     transition:background .3s var(--ease)}
@@ -586,6 +593,9 @@
      Papierton der Seite, und es gibt keine Fläche, die heller oder dunkler stehen könnte. */
   .produkt .loeffel .photo{aspect-ratio:1448/1086;background:transparent}
   .produkt .loeffel{width:60%}
+  /* T143: Der zweite Weg steht unter dem Löffelbild und ist so breit wie es — 60% der Spalte,
+     unter 768px 64% wie das kleinere Bild dort. */
+  .produkt .zum-loeffel{width:60%;justify-content:space-between;margin-top:24px}
   .produkt .dazu{padding-top:48px}   /* T141: der Abstand, der bis dahin an der figure stand */
   /* T140: Unter 768px steht die Überschrift vor dem Bild. Die Reihenfolge ergibt sich aus dem
      Quelltext, nicht aus einem order — die rechte Spalte ist dafür in .kopf und .kauf geteilt und
@@ -780,6 +790,7 @@
     section.ritual + section,section.geschmack + section,section.schluss + section{margin-top:var(--raum-mit)}
     .produkt .loeffel{width:100%}
     .produkt .loeffel .photo{width:64%;margin-left:0;margin-right:auto}
+    .produkt .zum-loeffel{width:64%}
   }
   /* T20: Mobil — Bestellen/FAQ-Abstände. */
   @media(max-width:767px){
@@ -910,14 +921,15 @@
     section.geschmack .photo{aspect-ratio:3/2;height:auto}   /* T130: Verhältnis der neuen Datei (1536×1024) */
     section.geschmack .photo img{object-fit:cover;object-position:center}
   }
-  /* T141: Unter 768px steht das Vanille-Bild im Hochformat. Der Rahmen misst 4:5, das Bild füllt ihn
-     (cover) und zeigt den Ausschnitt um Pulver und Löffel. Die Regeln aus T62 (Bild im Fluss, ohne
-     Seitenverhältnis) gelten für dieses eine Bild nicht mehr; der Grund bleibt Papier und das Bild
-     liegt weiter mit multiply darauf, der Rand läuft also nahtlos aus. Ab 768px unverändert. */
+  /* T141/T143: Unter 768px steht das Vanille-Bild im Quadrat. Der Rahmen misst 1:1, das Bild füllt
+     ihn (cover) und zeigt den rechten Ausschnitt — Löffelkopf und Griffende mit der Gravur „6 g“
+     liegen darin. Die Regeln aus T62 (Bild im Fluss, ohne Seitenverhältnis) gelten für dieses eine
+     Bild nicht mehr; der Grund bleibt Papier und das Bild liegt weiter mit multiply darauf, der Rand
+     läuft also nahtlos aus. Ab 768px unverändert. */
   @media(max-width:767px){
-    section.geschmack .photo{aspect-ratio:4/5;height:auto}
+    section.geschmack .photo{aspect-ratio:1/1;height:auto}
     section.geschmack .photo img{position:absolute;inset:0;width:100%;height:100%;
-      object-fit:cover;object-position:62% 50%}
+      object-fit:cover;object-position:100% 50%}
   }
   /* T137: Zubereitung sind jetzt drei Absätze — Minute, Mischung, Zusatz. Alle in Tinte, alle in derselben
      Größe und Stärke; die gedämpfte zweite Zeile der alten Variantenpaare gibt es nicht mehr. Die beiden
@@ -940,6 +952,9 @@
   @media(max-width:767px){
     section.ritual .text .lead{max-width:none}
     .ritual .minute .s{display:block}
+    /* T143: Umbrochene Sätze kleben sonst aneinander — eine halbe Zeile zwischen den beiden
+       Zeilen eines Absatzes. Der große Abstand zwischen den Absätzen (1.8em) bleibt. */
+    .ritual .minute .s + .s,.ritual .text .lead .z + .z{margin-top:.5em}
   }
   /* T110: Im Vanille-Feld steht nur noch ein Absatz. Er trägt .t1 und damit Größe und Tinte des entfernten
      Geschmacksabsatzes; der Abstand zur h2 bleibt dadurch derselbe. Fester Umbruch nach dem ersten Satz,
@@ -1003,6 +1018,8 @@
   /* Journal-Band der Startseite: unverändert. */
   .journal-wrap a:hover,.journal-wrap a:focus-visible{color:inherit}
   .journal-wrap a.link:hover::after,.journal-wrap a.link:focus-visible::after{background:var(--ink-soft)}
+/* T143: Wörter, die nicht umbrechen dürfen. „L-Theanin“ bräche sonst am Bindestrich. */
+.wort{white-space:nowrap}
 </style>
 <!-- JSON-LD: Preis/Verfügbarkeit (offers) ergänzen, wenn der Shop steht -->
 <!-- D5: prüfen (JSON-LD description) -->
@@ -1087,7 +1104,7 @@
              filter:brightness(1.01) gleicht nur den Render aus (Hintergrund 254 statt 255). Beim echten Foto wird die DATEI
              korrigiert (Hintergrund auf reines Weiß), nicht das CSS — die filter-Regel fällt dann weg.
            T8: Das Glas steht im Textblock direkt hinter der h1 und ist an deren Zeilen ausgerichtet (siehe CSS .hero .glas). -->
-        <p class="lead c1-6">Magnesium, L-theanine and saffron.</p>
+        <p class="lead c1-6">Magnesium, <span class="wort">L-theanine</span> and saffron.</p>
         <div class="resolver c7-12" id="hero-sub">
           <p class="hero-what">For the moment before.</p>
         </div>
@@ -1180,7 +1197,7 @@
   <table>
     <thead class="vh"><tr><th scope="col">Ingredient</th><th scope="col">Amount per serving</th></tr></thead>
     <tr><td><a href="was-drin-ist-en.html#magnesium">Magnesium (bisglycinate and taurate)</a></td><td>150&nbsp;mg</td></tr>
-    <tr><td><a href="was-drin-ist-en.html#l-theanin">L-Theanine (from green tea extract)</a></td><td>100&nbsp;mg</td></tr>
+    <tr><td><a href="was-drin-ist-en.html#l-theanin"><span class="wort">L-Theanine</span> (from green tea extract)</a></td><td>100&nbsp;mg</td></tr>
     <tr><td><a href="was-drin-ist-en.html#safran">Saffron (Affron®, extract)</a></td><td>28&nbsp;mg</td></tr>
     <tr><td colspan="2">and eight more ingredients</td></tr>
   </table>
@@ -1199,10 +1216,9 @@
          beiden Teile wieder in die rechte Spalte, das Bild in die linke. -->
     <div class="text kopf c7-12">
       <h2>30&nbsp;evenings.<br>Tuesdays count.</h2>
-      <p class="lead">Tin <span class="dot">·</span> <span class="mono">180&#8239;g</span> <span class="dot">·</span> <span class="mono">6&#8239;g</span> per evening</p>
     </div>
     <div class="objekte c1-5">
-      <figure class="beutel reveal"><a href="kakao-en.html"><div class="photo"><img src="img/beutel-frei.webp" width="792" height="1059" alt="The tin. Black, with the wordmark." decoding="async" loading="lazy"></div><p class="cap"><span class="t">Tin <span class="dot">·</span> 180&#8239;g →</span></p></a></figure>
+      <figure class="beutel reveal"><a href="kakao-en.html"><div class="photo"><img src="img/beutel-frei.webp" width="792" height="1059" alt="The tin. Black, with the wordmark." decoding="async" loading="lazy"></div><p class="cap"><span class="t">Tin <span class="dot">·</span> 180&#8239;g <span class="dot">·</span> 6&#8239;g per evening →</span></p></a></figure>
     </div>
     <div class="text kauf c7-12">
       <p class="preis">€79</p>
@@ -1230,7 +1246,9 @@
            der figure stand, steht jetzt über ihm; zum Bild bleiben die 20px, die jeder Kicker der
            Seite zu seinem Text hat. -->
       <p class="label dazu">Goes with</p>
-      <figure class="loeffel reveal"><a href="loeffel-en.html"><div class="photo"><img src="img/scoop-6g-papier.webp" width="1448" height="1086" alt="Brushed stainless steel scoop, engraved 6 g at the end of the handle" decoding="async" loading="lazy"></div><p class="cap"><span class="t">Scoop <span class="dot">·</span> Stainless steel, brushed <span class="ph">[finish to be confirmed]</span> →</span></p></a></figure>
+      <figure class="loeffel reveal"><a href="loeffel-en.html"><div class="photo"><img src="img/scoop-6g-papier.webp" width="1448" height="1086" alt="Brushed stainless steel scoop, engraved 6 g at the end of the handle" decoding="async" loading="lazy"></div><p class="cap"><span class="t">Scoop <span class="dot">·</span> Stainless steel, brushed <span class="ph">[finish to be confirmed]</span></span></p></a></figure>
+      <!-- später: Kaufen, wie Hauptbutton -->
+      <a class="btn rand zum-loeffel" href="loeffel-en.html">To the scoop <span class="arw">→</span></a>
     </div>
   </div>
 </section>

@@ -151,3 +151,6 @@
    Die Variantenpaare mit ihrer gedämpften Zweitzeile gibt es hier nicht mehr. */
 .ritual .text .lead .z{display:block}
 .ritual .text .zusatz{margin-top:1.8em}
+/* T143: Unter 768px brechen die Zeilen innerhalb eines Satzes um. Damit die beiden Zeilen eines
+   Absatzes dann nicht aneinanderkleben, steht zwischen ihnen eine halbe Zeile. Wie auf der Startseite. */
+@media(max-width:767px){.ritual .text .lead .z + .z{margin-top:.5em}}

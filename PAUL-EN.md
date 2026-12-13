@@ -127,6 +127,17 @@ Neue EN-Sätze T138 (Arbeitsfassung, bitte prüfen):
   die Kurzform stand so im Auftrag). Antwort „We thought about it. Then we didn't." (löst „There
   isn't one. We have a price instead." ab).
 
+Neue EN-Sätze T143 (Arbeitsfassung, bitte prüfen):
+– kakao-en, Kaufspalte: „Slightly earthy, barely sweet. Rounder with milk or oat drink." entfällt.
+  „One scoop. One minute." steht jetzt als eigener Absatz unter „For the evening. With magnesium,
+  L-theanine and saffron." — nicht mehr als zweite Zeile desselben Absatzes.
+– kakao-en, unter dem Knopf: „No added sugar, no sweeteners." entfällt. „Don’t like the taste? Money
+  back." und „No subscription. Reorder whenever you like." bleiben.
+– index-en, Bestellbereich: Die Zeile „Tin · 180 g · 6 g per evening" steht nicht mehr unter der
+  Überschrift, sondern als Bildunterschrift am Produktbild: „Tin · 180 g · 6 g per evening →".
+– index-en, unter dem Löffelbild: neuer Knopf „To the scoop" (Rand-Variante, Ziel loeffel-en.html).
+  Die Bildunterschrift des Löffels verliert dafür ihren Pfeil.
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

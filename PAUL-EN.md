@@ -122,6 +122,11 @@ Neue EN-Sätze T137 (Arbeitsfassung, bitte prüfen):
   rounder and softer.", Absatz 3 „No added sugar, no sweeteners. On purpose." / „If you like it
   sweeter, you know where the sugar is." Je zwei Zeilen mit festem Umbruch, alles in Tinte.
 
+Neue EN-Sätze T138 (Arbeitsfassung, bitte prüfen):
+– index-en, FAQ: Frage jetzt „Where's the discount code?" (vorher „Where is the discount code?" —
+  die Kurzform stand so im Auftrag). Antwort „We thought about it. Then we didn't." (löst „There
+  isn't one. We have a price instead." ab).
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

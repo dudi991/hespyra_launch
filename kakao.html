@@ -781,8 +781,8 @@
     <!-- Vorschaubilder: die drei vorhandenen Motive der Startseite. Klick tauscht das große Bild. -->
     <div class="mini" role="group" aria-label="Produktbilder">
       <button type="button" aria-pressed="true" data-bild="img/beutel-frei.webp" data-alt="Die Dose. Schwarz, mit Wortmarke."><span class="photo"><img src="img/beutel-frei.webp" width="792" height="1059" alt="Dose" decoding="async" loading="lazy"></span></button>
-      <button type="button" aria-pressed="false" data-bild="img/zubereitung.webp" data-alt="Volles Glas Kakao mit Löffel auf Papier."><span class="photo"><img src="img/zubereitung.webp" width="1448" height="1086" alt="Glas mit Löffel" decoding="async" loading="lazy"></span></button>
-      <button type="button" aria-pressed="false" data-bild="img/vanille-2-kachel.webp" data-alt="Kakaopulver, Vanilleschote und Löffel auf Papier."><span class="photo"><img src="img/vanille-2-kachel.webp" width="1536" height="658" alt="Kakao, Vanille und Löffel" decoding="async" loading="lazy"></span></button>
+      <button type="button" aria-pressed="false" data-bild="img/zubereitungHESPYRA.webp" data-alt="Volles Glas Kakao, darin der Edelstahl-Löffel mit Gravur 6 g" data-mult><span class="photo"><img class="mult" src="img/zubereitungHESPYRA.webp" width="1448" height="1086" alt="Glas mit Löffel" decoding="async" loading="lazy"></span></button>
+      <button type="button" aria-pressed="false" data-bild="img/ZubereitungNeu.webp" data-alt="Kakaopulver, Vanilleschote und Edelstahl-Löffel mit Gravur 6 g" data-mult><span class="photo"><img class="mult" src="img/ZubereitungNeu.webp" width="1536" height="1024" alt="Kakao, Vanille und Löffel" decoding="async" loading="lazy"></span></button>
     </div>
   </div>
   <div class="kauf">
@@ -1077,6 +1077,8 @@
         if(!q||gross.getAttribute('src')===q)return;
         knoepfe.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
         gross.src=q; gross.alt=b.getAttribute('data-alt')||'';
+        // T130: multiply nur für die Aufnahmen auf weißem Grund, nicht für die Freisteller.
+        gross.classList.toggle('mult', b.hasAttribute('data-mult'));
         gross.classList.add('ld');   // das Einblende-Skript hat das erste Bild schon freigegeben
       });
     });

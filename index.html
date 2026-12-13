@@ -255,14 +255,16 @@
   .hero .photo img{object-position:var(--focus-x) var(--focus-y)}
   /* Hero auf Papier: kein Scrim, dunkle Schrift. Das Foto-Feld ist leer (Papierton), das Glas steht seit T8 im Textblock. */
   .hero .photo{position:relative;background:var(--paper)}
-  /* T8: Hero-Glas (Platzhalter-Render 1122×1402; Glas im Bild x 250–871, y 312–1124 → Unterkante bei 80,2 % der Bildhöhe).
+  /* T8: Hero-Glas. T130: Foto HeroHESPYRA.webp, 1448×1086; das Glas liegt im Bild bei x 408–970, y 298–928,
+     also Unterkante bei 85,5 % der Bildhöhe und linke Kante bei 28,2 % der Bildbreite. Die drei Zahlen unten
+     stammen daraus. Die Glashöhe misst 58,0 % der Bildhöhe — fast genau so viel wie im alten Render (57,9 %),
+     deshalb bleibt die Bildhöhe bei 70 % der Hero-Höhe und das Glas steht so groß wie vorher.
      Das <img> steht im Textblock als 0 px hoher Anker direkt unter der h1 (.glas). Lage seit T17: gespiegelt, rechte Glaskante
      am Punkt hinter „Vanille.", Unterkante 24 px über der h1 (Überlappung nur mit .hero--ebene). multiply am Anker.
      FOTO-BRIEF für das echte Glasfoto: Fenster links, Schatten rechts (Licht von links) — dann entfällt scaleX(-1).
      Größe: Bildhöhe 70 % der Hero-Höhe (Glas ≈ 40 %; vorher 57 %, +23 %). Glas bleibt 24 px über der h1 und rechts am Punkt,
      wächst also nach oben — weniger Leerraum unter der Kopfzeile. width/height-Attribute unverändert (Seitenverhältnis 4:5 gleich, kein CLS).
-     Testbild seit heute: uploads/hero-glas-test.webp (Glas mit Kakao, 1122×1402 = 4:5, gleiche Maße wie zuvor).
-     Rückweg: src wieder auf uploads/hero-glas.webp stellen, Alt-Text auf „leeres Glas“. */
+     Rückweg: src wieder auf uploads/hero-glas-test.webp stellen und die drei Zahlen auf .7772 / .8003 / .198. */
   .hero{--hero-h:max(min(640px, 100svh - var(--bar-h)), 100svh - var(--bar-h) - 1px)}   /* T14: = tatsächliche Hero-Höhe; Glas relativ dazu */
   @media(max-width:600px){.hero{--hero-h:88svh}}
   .hero .full{overflow:hidden}
@@ -271,21 +273,22 @@
   @media(max-width:600px){.hero .glas{font-size:clamp(44px,12vw,50px)}}
   .hero .glas img{position:absolute;display:block;width:auto;height:calc(.70 * var(--hero-h));
     /* T8.1: gespiegelt — Schatten fällt nach rechts. Rechte Glaskante (gespiegelt bei 77,7 % der Bildbreite) schließt mit dem
-       Punkt hinter „Vanille.“ ab: Punkt-Ende = h1-Anfang + 11.905 em (Plex Sans 500, −.04em, gemessen). Bildbreite = .8003 × Höhe. */
+       Punkt hinter „Vanille.“ ab: Punkt-Ende = h1-Anfang + 11.905 em (Plex Sans 500, −.04em, gemessen).
+       T130: Bildbreite = 1.3333 × Höhe (4:3 statt 4:5), gespiegelte Glaskante bei 71,82 % der Bildbreite. */
     transform:scaleX(-1);
-    left:calc(11.905 * 1em - .7772 * .8003 * .70 * var(--hero-h));
+    left:calc(11.905 * 1em - .7182 * 1.3333 * .70 * var(--hero-h));
     /* T17: Standard ohne Überlappung — Glas-Unterkante 24 px über der h1-Oberkante. Anker = h1-Unterkante, h1 hier 2 Zeilen:
        Glas-Unterkante = Anker − 2 Zeilen − 24px; Bild-Unterkante liegt .198 × Bildhöhe tiefer. */
-    bottom:calc(2 * .94em + 24px - .198 * .70 * var(--hero-h));
+    bottom:calc(2 * .94em + 24px - .1455 * .70 * var(--hero-h));
     /* Render-Hintergrund ist 254, nicht 255: ohne Anhebung steht die Bildfläche eine Stufe dunkler als --paper (sichtbarer Rahmen). */
     filter:brightness(1.01);
     -webkit-mask-image:linear-gradient(to right,transparent,#000 20%);mask-image:linear-gradient(to right,transparent,#000 20%)}
   /* ≤600px: h1 dreizeilig, „Vanille.“ steht in Zeile 2 (Punkt-Ende = h1-Anfang + 6.105 em bei −.03em). */
-  @media(max-width:600px){.hero .glas img{left:calc(6.105 * 1em - .7772 * .8003 * .70 * var(--hero-h));bottom:calc(3 * .94em + 24px - .198 * .70 * var(--hero-h))}}
+  @media(max-width:600px){.hero .glas img{left:calc(6.105 * 1em - .7182 * 1.3333 * .70 * var(--hero-h));bottom:calc(3 * .94em + 24px - .1455 * .70 * var(--hero-h))}}
   /* Variante hero--ebene (Klasse am <section>): Glas-Unterkante auf 35 % der Versalhöhe von Zeile 1, Glas überlappt die h1 (T8.1).
      Zeile-1-Oberkante + .14em (Versallinie) + .35 × .70em = + .385em. */
-  .hero--ebene .glas img{bottom:calc(2 * .94em - .385em - .198 * .70 * var(--hero-h))}
-  @media(max-width:600px){.hero--ebene .glas img{bottom:calc(3 * .94em - .385em - .198 * .70 * var(--hero-h))}}
+  .hero--ebene .glas img{bottom:calc(2 * .94em - .385em - .1455 * .70 * var(--hero-h))}
+  @media(max-width:600px){.hero--ebene .glas img{bottom:calc(3 * .94em - .385em - .1455 * .70 * var(--hero-h))}}
   /* hero--frei entfällt: seit T17 Standard. */
   @media(max-width:767px){.hero{--focus-y:70%}}
   /* T8: kein z-index — sonst isoliert der Textblock seine Ebene und das Glas multipliziert nur mit Transparenz (weißes Rechteck). */
@@ -836,7 +839,7 @@
      Mobil (T62) unverändert, dort steht das Bild im Fluss. */
   @media(min-width:768px){
     section.geschmack .kacheln{height:auto;min-height:0}
-    section.geschmack .photo{aspect-ratio:1536/658;height:auto}   /* T77: Verhältnis der beschnittenen Datei */
+    section.geschmack .photo{aspect-ratio:3/2;height:auto}   /* T130: Verhältnis der neuen Datei (1536×1024) */
     section.geschmack .photo img{object-fit:cover;object-position:center}
   }
   /* T103: Zubereitung wie nach T97 — Minuten-Zeile, drei Variantenzeilen als Gruppe (28px darüber, 10px dazwischen),
@@ -1010,7 +1013,7 @@
              filter:brightness(1.01) gleicht nur den Render aus (Hintergrund 254 statt 255). Beim echten Foto wird die DATEI
              korrigiert (Hintergrund auf reines Weiß), nicht das CSS — die filter-Regel fällt dann weg.
            T8: Das Glas steht im Textblock direkt hinter der h1 und ist an deren Zeilen ausgerichtet (siehe CSS .hero .glas). -->
-        <div class="glas"><img src="uploads/hero-glas-test.webp" width="1122" height="1402" alt="Ein Glas mit Kakao auf weißem Grund" decoding="async" fetchpriority="high"></div>
+        <div class="glas"><img src="img/HeroHESPYRA.webp" width="1448" height="1086" alt="Ein Glas mit Kakao auf weißem Grund" decoding="async" fetchpriority="high"></div>
         <p class="lead c1-6">Magnesium, L-Theanin und Safran.</p>
         <div class="resolver c7-12" id="hero-sub">
           <p class="hero-what">Für den Moment davor.</p>
@@ -1047,7 +1050,7 @@
       <p class="lead zusatz"><span class="s">Ohne Zuckerzusatz, ohne Süßstoffe.</span> <span class="s">Absichtlich.</span></p>
     </div>
     <figure class="ritual-kachel reveal">
-      <div class="photo" style="--focus:50% 55%"><img src="img/zubereitung.webp" width="1448" height="1086" alt="Volles Glas Kakao mit Löffel auf Papier." decoding="async" loading="lazy"></div>
+      <div class="photo" style="--focus:50% 55%"><img src="img/zubereitungHESPYRA.webp" width="1448" height="1086" alt="Volles Glas Kakao, darin der Edelstahl-Löffel mit Gravur 6 g" decoding="async" loading="lazy"></div>
       <!-- Bildunterschrift-Slot im Kachelformat (T7.5), vorerst leer: Das Bild ist ein Render und hat keine Uhrzeit.
            Mit dem Foto einsetzen und Werte eintragen:
       <p class="cap" data-ort="" data-zeit=""><span class="t">Ort <span class="dot">·</span> Zeit</span><span>Satz</span></p>
@@ -1080,8 +1083,8 @@
 <section class="geschmack" id="vanille">
   <figure>
     <div class="kacheln">
-      <!-- Motiv-Vorgabe fürs Shooting: Vanilleschote und Kakao, nah, kein Glas. Platzhalter bis dahin. -->
-      <div class="photo reveal" style="--focus:25% 90%"><img src="img/vanille-2.webp" width="1536" height="658" alt="Kakaopulver, Vanilleschote und Löffel auf Papier." decoding="async" loading="lazy"></div>
+      <!-- T130: Kakao, Vanille und Löffel. Das Bild ist 3:2; die Kachel nimmt dieses Maß an (CSS .geschmack). -->
+      <div class="photo reveal" style="--focus:50% 50%"><img src="img/ZubereitungNeu.webp" width="1536" height="1024" alt="Kakaopulver, Vanilleschote und Edelstahl-Löffel mit Gravur 6 g" decoding="async" loading="lazy"></div>
       <div class="text">
         <h2>Kakao und echte Vanille.</h2>
         <p class="lead t1"><span class="s">Die Formel war uns wichtig.</span> <span class="s">Schmecken musste es trotzdem.</span></p>

@@ -64,6 +64,12 @@
 .pdp .mini button:hover .photo,
 .pdp .mini button:focus-visible .photo{opacity:1}
 .pdp .mini .photo img{object-fit:contain;object-position:center;padding:6px}
+/* T130: Die Aufnahmen auf weißem Grund (Glas mit Löffel, Kakao mit Vanille und Löffel) liegen mit multiply
+   auf der Kachel: wo das Bild weiß ist, bleibt der Kachelton stehen, und in der Kachel steht kein hellerer
+   Kasten. Die Freisteller (Dose, Löffel) bleiben ohne — sie haben keinen Grund, der stören könnte. Beim
+   großen Bild setzt das Tauschskript die Klasse, bei den Vorschaubildern steht sie im Markup. */
+.pdp .photo img.mult{mix-blend-mode:multiply}
+
 /* Kaufspalte. Die h1 steht in der schmalen Spalte und nimmt deshalb die h2-Stufe der Site;
    die h1-Stufe ist für die volle Seitenbreite gemacht. */
 .pdp .kauf h1{font-size:clamp(30px,4.2vw,52px);line-height:1.06;letter-spacing:-.03em}

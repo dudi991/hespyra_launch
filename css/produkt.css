@@ -151,3 +151,13 @@
 .ritual .varianten > span + span{margin-top:10px}
 .ritual .varianten .s{display:block;white-space:nowrap}
 .ritual .varianten .s + .s{color:var(--ink-soft)}
+
+/* T133: Die Löffelseite trägt .unten--eng an ihrer Section. Ihre Blöcke stehen enger als die auf
+   kakao.html — fest 40px statt --raum-eng, nebeneinander in der linken Spalte wie gestapelt
+   zwischen allen dreien. Die Regeln stehen am Dateiende und haben dieselbe Spezifität wie die
+   allgemeinen oben; sie gewinnen über die Reihenfolge, nicht über ein !important. kakao.html hat
+   die Klasse nicht und bleibt bei --raum-eng. */
+.unten--eng .spalte .textblock + .textblock{margin-top:40px}
+@media(max-width:859px){
+  .unten--eng > * + *{margin-top:40px}
+}

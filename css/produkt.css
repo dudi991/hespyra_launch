@@ -144,11 +144,10 @@
 .unten .textblock .nach{margin:10px 0 0;font-size:15px;line-height:1.5;color:var(--ink-soft)}
 /* T116 Pflichthinweis: volle Inhaltsbreite, Haarlinie darüber. */
 .pflicht p{border-top:1px solid var(--hair);padding-top:26px;margin:0}
-/* Zubereitung: die drei Variantenpaare der Startseite (T103, Farben nach T106). Ohne deren Textfeld
-   braucht es nur diese fünf Regeln — Zutat in Tinte, Beschreibung darunter gedämpft, fester Umbruch
-   nach jedem Satz, innerhalb eines Satzes nie. */
-.ritual .text .varianten{margin-top:28px}
-.ritual .varianten > span{display:block}
-.ritual .varianten > span + span{margin-top:10px}
-.ritual .varianten .s{display:block;white-space:nowrap}
-.ritual .varianten .s + .s{color:var(--ink-soft)}
+/* T139 Zubereitung: dieselben zwei Absätze wie im Abschnitt Zubereitung der Startseite (T137) und
+   dieselben Klassen — zwei Zeilen je Absatz mit festem Umbruch (.z), alles in Tinte, gleiche Größe und
+   Stärke. Der erste Absatz steht im Standardabstand der Seite unter dem Kicker (.ritual .lead), der
+   zweite 1.8em darunter: gut eine Leerzeile mehr als der Zeilenabstand, wie auf der Startseite.
+   Die Variantenpaare mit ihrer gedämpften Zweitzeile gibt es hier nicht mehr. */
+.ritual .text .lead .z{display:block}
+.ritual .text .zusatz{margin-top:1.8em}

@@ -277,7 +277,12 @@
   .hero .glas{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;mix-blend-mode:multiply;
     font-size:clamp(44px,7vw,100px);line-height:.94;
     --punkt-em:10.327}   /* T95: EN-Messung — Satzende „vanilla.“ ab h1-Anfang, h1 zweizeilig (DE: 11.905) */
-  @media(max-width:600px){.hero .glas{font-size:clamp(44px,12vw,50px);--punkt-em:4.921}}   /* T95: h1 dreizeilig, „vanilla.“ in Zeile 2 (DE: 6.105) */
+  /* T139: Unter 768px steht das Glas da, wo es auf der deutschen Startseite steht — mittig über der
+     Überschrift. Die alten EN-Werte zeigten auf das Satzende von „vanilla.“; diesen Satz gibt es seit
+     T136 nicht mehr, und das Glas stand dadurch links aus dem Bild heraus. Ab 768px bleibt es bei der
+     EN-Messung aus T95. */
+  @media(max-width:767px){.hero .glas{--punkt-em:11.905}}
+  @media(max-width:600px){.hero .glas{font-size:clamp(44px,12vw,50px);--punkt-em:6.105}}
   .hero .glas img{position:absolute;display:block;width:auto;height:calc(.70 * var(--hero-h));
     /* T8.1: gespiegelt — Schatten fällt nach rechts. Rechte Glaskante (gespiegelt bei 77,7 % der Bildbreite) schließt mit dem
        Punkt hinter „vanilla.“ ab: Punkt-Ende = h1-Anfang + var(--punkt-em) em. T95: eigene EN-Messung statt des DE-Werts
@@ -296,6 +301,12 @@
   /* Variante hero--ebene (Klasse am <section>): Glas-Unterkante auf 35 % der Versalhöhe von Zeile 1, Glas überlappt die h1 (T8.1).
      Zeile-1-Oberkante + .14em (Versallinie) + .35 × .70em = + .385em. */
   .hero--ebene .glas img{bottom:calc(-.385em - .1455 * .70 * var(--hero-h))}
+  /* T139: Unter 768px ist die Überschrift deutlich kleiner. So braucht jeder der beiden Sätze höchstens
+     zwei Zeilen — bei 360 bis 430px Breite also vier Zeilen insgesamt. Kein nowrap hier: die Sätze
+     dürfen und sollen umbrechen. */
+  @media(max-width:767px){
+    .hero h1{font-size:clamp(1.75rem, 8vw, 2.1rem);line-height:1.1}
+  }
   /* hero--frei entfällt: seit T17 Standard. */
   @media(max-width:767px){.hero{--focus-y:70%}}
   /* T8: kein z-index — sonst isoliert der Textblock seine Ebene und das Glas multipliziert nur mit Transparenz (weißes Rechteck). */
@@ -306,6 +317,10 @@
   .hero h1,.hero .lead,.hero .hero-what,.hero .hero-what-sub{color:var(--ink)}
   .hero--shadow h1,.hero--shadow .lead,.hero--shadow .hero-what,.hero--shadow .hero-what-sub{text-shadow:0 1px 24px rgba(20,20,15,.35)}
   .hero h1{max-width:none;position:relative}
+  /* T139: Jeder Satz der Überschrift ist ein eigener Block. Der feste Umbruch zwischen den beiden
+     steckt damit im Markup und nicht mehr in einem <br>, und jeder Satz bricht für sich um —
+     text-wrap:balance verteilt seine Zeilen gleichmäßig, damit kein einzelnes Wort allein steht. */
+  .hero h1 .satz{display:block;text-wrap:balance}
   /* T136: Die beiden Sätze der Hero-Überschrift stehen ab 860px je in einer Zeile. Damit der längere
      in die Inhaltsbreite passt, nimmt die h1 dort die kleinere der beiden Größen: ihre gewohnte Stufe
      oder genau so viel, wie die Breite hergibt (Satzlänge 14.0em, gemessen in Plex Sans 500 bei
@@ -317,7 +332,7 @@
   @media(min-width:860px){
     .hero{--h1-fs:min(clamp(44px,7vw,100px), calc((min(100vw, 1280px) - 63px) / 14.0))}
     .hero h1{font-size:var(--h1-fs)}
-    .hero h1 .nw{white-space:nowrap}
+    .hero h1 .satz{white-space:nowrap}
     /* Das Glas steht, wo es stand. Die h1 ist hier kleiner als ihre gewohnte Stufe; wäre der Abstand
        einfach 24px zur Oberkante, rutschte das Glas um zwei Zeilenhöhen Unterschied nach unten. Dieser
        Unterschied kommt wieder dazu — 1em ist die alte Stufe, var(--h1-fs) die neue. */
@@ -1036,7 +1051,7 @@
     <div class="photo"></div>
     <div class="text">
       <div class="g12">
-        <h1 class="c1-12"><span class="glas"><img src="img/HeroHESPYRA.webp" width="1448" height="1086" alt="A glass of cocoa on a white background" decoding="async" fetchpriority="high"></span><span class="nw">Every evening starts somewhere.</span><br><span class="nw">Ours with cocoa and real vanilla.</span></h1>
+        <h1 class="c1-12"><span class="glas"><img src="img/HeroHESPYRA.webp" width="1448" height="1086" alt="A glass of cocoa on a white background" decoding="async" fetchpriority="high"></span><span class="satz">Every evening starts somewhere.</span><span class="satz">Ours with cocoa and real vanilla.</span></h1>
         <!-- Hero-Glas: RENDER, PLATZHALTER. Wird durch das echte Glasfoto ersetzt.
              Bis dahin keine Bildunterschrift: Ein Render hat keinen Ort und keine Uhrzeit. data-zeit="19:50" am Hero ist
              ohne Foto-Beleg — okay für den Testbau, nicht für den Launch. Mit dem Foto kommen seine Uhrzeit in data-ort/data-zeit

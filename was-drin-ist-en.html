@@ -678,6 +678,41 @@
   .notizen > div + div{margin-top:18px}
   .notizen dt{color:var(--ink);font-weight:400}
   .notizen dd{margin:0;color:var(--ink-soft);text-wrap:pretty}
+  /* ---------- T151: Datenblätter am Handy, Bilder in den Zutaten ---------- */
+  /* Unter 768px steht von jedem Datenblatt zuerst nur eine Mono-Zeile mit Form und Menge aus der
+     Haupttabelle; der Schalter klappt die Liste auf. Ab 768px sind Zeile und Schalter weg und die
+     Liste steht immer offen. Ohne JavaScript fehlt html.js — dann ist auf jeder Breite alles offen
+     und der Schalter bleibt verborgen, damit kein toter Knopf dasteht. */
+  .zutat .kurz{font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.5;letter-spacing:.01em;
+    font-variant-numeric:tabular-nums;color:var(--ink-soft);margin:22px 0 0}
+  .zutat .kurz .dot{color:var(--ink-soft)}
+  .zutat .blattknopf{display:none;margin:10px 0 0;padding:0;border:0;background:transparent;cursor:pointer;
+    font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.5;letter-spacing:.01em;
+    color:var(--ink-soft);align-items:baseline;gap:10px;transition:color .3s var(--ease)}
+  .zutat .blattknopf:hover{color:var(--ink)}
+  .zutat .blattknopf .plus{font-size:16px;flex:none;transition:transform .35s var(--ease)}
+  .zutat .blattknopf[aria-expanded="true"] .plus{transform:rotate(45deg)}
+  @media(max-width:767px){
+    html.js .zutat .blattknopf{display:flex}
+    html.js .zutat .spec{display:none}
+    html.js .zutat .spec.offen{display:block}
+    /* Die Liste trägt .reveal. Aufgeklappt darf sie nie unsichtbar bleiben, darum hier ohne Einblenden. */
+    .zutat .spec,html.js-reveal .zutat .spec:not(.in){opacity:1;transform:none;transition:none}
+  }
+  @media(min-width:768px){
+    .zutat .kurz{display:none}
+    .zutat .blattknopf{display:none}
+  }
+  /* Bilder in den Zutaten: kein Rahmen, keine Bildunterschrift, Einblenden wie sonst auf der Seite. */
+  .zutat .bild{margin:clamp(36px,4vw,56px) 0 0}
+  .zutat .bild[hidden]{display:none}
+  .zutat .bild .photo{aspect-ratio:3/2}
+  /* .frei = freigestelltes Bild auf Papier, Einbindung wie im Abschnitt „Kakao und echte Vanille."
+     der Startseite. */
+  .zutat .bild.frei .photo{background:var(--paper)}
+  .zutat .bild.frei .photo img{object-fit:contain;object-position:center;mix-blend-mode:multiply}
+  /* Das Porträt steht in Schwarz-Weiß. Keine neue Datei. */
+  #formuliert .photo img{filter:grayscale(1)}
   /* T1.2: Reicht auf 390 der Platz für Ort · Zeit nicht, wandert „Bestellen" ins Menü (steht dort in #mainnav).
      „EN ≡" bleibt. Die Ortszeit hat Vorrang. Die Klasse setzt das Script. */
   .bar.ohne-bestellen .menu > a:first-child,.bar.ohne-bestellen .menu > a:first-child + .dot{display:none}
@@ -767,6 +802,9 @@
 .wort{white-space:nowrap}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="1ecf682b-8921-492c-9b42-71f46a9cae65"></script>
+<script>document.documentElement.classList.add('js')</script>
+<!-- T151: html.js so früh wie möglich, damit die Datenblätter unter 768px nicht erst offen
+     aufblitzen und dann zuklappen. Das Schalten selbst steht am Fuß der Seite. -->
 </head>
 <body>
 
@@ -874,7 +912,9 @@
   <p class="lead reveal">One serving contains 553&#8239;mg of magnesium bisglycinate and 900&#8239;mg of magnesium taurate. Together, they provide 150&#8239;mg of actual magnesium.</p>
   <p class="lead reveal">That last number is the one to look at.</p>
   <p class="lead reveal">Magnesium contributes to normal functioning of the nervous system and to normal psychological function.</p>
-  <dl class="spec reveal">
+  <p class="kurz">bisglycinate and taurate <span class="dot">·</span> 150&#8239;mg elemental</p>
+  <button type="button" class="blattknopf" aria-expanded="false" aria-controls="blatt-magnesium">Data sheet <span class="plus">+</span></button>
+  <dl class="spec reveal" id="blatt-magnesium">
     <div><dt>What</dt><dd>magnesium, two organic compounds</dd></div>
     <div><dt>Form</dt><dd>553&#8239;mg bisglycinate + 900&#8239;mg taurate</dd></div>
     <div><dt>Of which magnesium</dt><dd>150&#8239;mg elemental (40&#8239;% NRV)</dd></div>
@@ -886,7 +926,9 @@
 <section class="zutat narrow" id="l-theanin">
   <h2 class="reveal"><span class="wort">L-Theanine</span></h2>
   <p class="lead reveal">167&#8239;mg green tea extract, standardised to 60 per cent <span class="wort">L-theanine</span>. That gives 100&#8239;mg <span class="wort">L-theanine</span> per serving.</p>
-  <dl class="spec reveal">
+  <p class="kurz">from 167&#8239;mg green tea extract, 60&#8239;% <span class="dot">·</span> 100&#8239;mg</p>
+  <button type="button" class="blattknopf" aria-expanded="false" aria-controls="blatt-l-theanin">Data sheet <span class="plus">+</span></button>
+  <dl class="spec reveal" id="blatt-l-theanin">
     <div><dt>What</dt><dd><span class="wort">L-theanine</span>, amino acid from green tea</dd></div>
     <div><dt>Form</dt><dd>green tea extract, 167&#8239;mg</dd></div>
     <div><dt>Standardised</dt><dd>60&#8239;% <span class="wort">L-theanine</span></dd></div>
@@ -900,7 +942,9 @@
 <section class="zutat narrow" id="phosphatidylserin">
   <h2 class="reveal">Phosphatidyl&shy;serine</h2>
   <p class="lead reveal">SunPS®: a raw material from sunflower, standardised to 70 per cent phosphatidylserine. 100&#8239;mg of raw material provide 70&#8239;mg phosphatidylserine.</p>
-  <dl class="spec reveal">
+  <p class="kurz">SunPS®, 70&#8239;%, from sunflower <span class="dot">·</span> 70&#8239;mg</p>
+  <button type="button" class="blattknopf" aria-expanded="false" aria-controls="blatt-phosphatidylserin">Data sheet <span class="plus">+</span></button>
+  <dl class="spec reveal" id="blatt-phosphatidylserin">
     <div><dt>What</dt><dd>phosphatidylserine, phospholipid</dd></div>
     <div><dt>Form</dt><dd>SunPS®, 100&#8239;mg</dd></div>
     <div><dt>Standardised</dt><dd>70&#8239;% phosphatidylserine</dd></div>
@@ -914,7 +958,9 @@
 <section class="zutat narrow" id="ashwagandha">
   <h2 class="reveal">Ashwagandha</h2>
   <p class="lead reveal">Root only. Organic.</p>
-  <dl class="spec reveal">
+  <p class="kurz">KSM-66®, organic, root extract, 5&#8239;% withanolides <span class="dot">·</span> 300&#8239;mg</p>
+  <button type="button" class="blattknopf" aria-expanded="false" aria-controls="blatt-ashwagandha">Data sheet <span class="plus">+</span></button>
+  <dl class="spec reveal" id="blatt-ashwagandha">
     <div><dt>What</dt><dd>Withania somnifera, root</dd></div>
     <div><dt>Form</dt><dd>KSM-66®, organic, root extract, 300&#8239;mg</dd></div>
     <div><dt>Standardised</dt><dd>5&#8239;% withanolides (15&#8239;mg per serving)</dd></div>
@@ -930,7 +976,11 @@
   <p class="lead reveal">Our saffron comes from Spain, where it is grown, picked by hand and processed.</p>
   <p class="lead reveal">We chose a standardised extract called Affron®. It means we can specify exactly what we expect from our saffron, batch after batch.</p>
   <p class="lead reveal">The most expensive item in the formula, by a wide margin. It is in there anyway.</p>
-  <dl class="spec reveal">
+  <!-- T151: hidden entfernen, sobald die Datei da ist -->
+  <figure class="bild reveal" hidden><div class="photo"><img src="img/safran-makro.webp" alt="Saffron threads, close-up" decoding="async" loading="lazy"></div></figure>
+  <p class="kurz">Affron®, extract <span class="dot">·</span> 28&#8239;mg</p>
+  <button type="button" class="blattknopf" aria-expanded="false" aria-controls="blatt-safran">Data sheet <span class="plus">+</span></button>
+  <dl class="spec reveal" id="blatt-safran">
     <div><dt>What</dt><dd>Crocus sativus, stigmas</dd></div>
     <div><dt>Form</dt><dd>Affron®, extract, 28&#8239;mg</dd></div>
     <div><dt>Standardised</dt><dd>&gt;&nbsp;3.5&#8239;% Lepticrosalides® (approx. 0.98&#8239;mg)</dd></div>
@@ -944,7 +994,9 @@
   <h2 class="reveal">Reishi</h2>
   <p class="lead reveal">Reishi has quite a distinctive taste.</p>
   <p class="lead reveal">We know this because we’ve spent a considerable amount of time deciding how much of it we wanted to taste.</p>
-  <dl class="spec reveal">
+  <p class="kurz">fruiting body extract <span class="dot">·</span> 1,000&#8239;mg</p>
+  <button type="button" class="blattknopf" aria-expanded="false" aria-controls="blatt-reishi">Data sheet <span class="plus">+</span></button>
+  <dl class="spec reveal" id="blatt-reishi">
     <div><dt>What</dt><dd>Ganoderma lucidum, fruiting body</dd></div>
     <div><dt>Form</dt><dd>fruiting body extract, 1,000&#8239;mg</dd></div>
     <div><dt>Standardised</dt><dd>30&#8239;% polysaccharides (300&#8239;mg)</dd></div>
@@ -958,7 +1010,10 @@
 <section class="zutat narrow" id="kakao">
   <h2 class="reveal">Cocoa</h2>
   <p class="lead reveal">One gram of alkalised cocoa powder per serving. That is the starting point for colour and taste in sample development.</p>
-  <dl class="spec reveal">
+  <figure class="bild frei reveal"><div class="photo"><img src="img/ZubereitungNeu.webp" width="1536" height="1024" alt="Cocoa powder, vanilla pod and stainless steel scoop engraved 6 g" decoding="async" loading="lazy"></div></figure>
+  <p class="kurz">alkalised, 10–12&#8239;% fat <span class="dot">·</span> 1,000&#8239;mg</p>
+  <button type="button" class="blattknopf" aria-expanded="false" aria-controls="blatt-kakao">Data sheet <span class="plus">+</span></button>
+  <dl class="spec reveal" id="blatt-kakao">
     <div><dt>What</dt><dd>Theobroma cacao, cocoa powder</dd></div>
     <div><dt>Form</dt><dd>alkalised, 10–12&#8239;% fat, 1,000&#8239;mg</dd></div>
     <div><dt>Origin</dt><dd><span class="ph">[country — specification]</span></dd></div>
@@ -970,7 +1025,9 @@
   <h2 class="reveal">Glycine</h2>
   <p class="lead reveal">1,401&#8239;mg of the 98.5 per cent raw material give around 1,380&#8239;mg glycine per serving.</p>
   <p class="lead reveal">We did not want sugar or sweeteners — glycine tastes naturally a little sweet.</p>
-  <dl class="spec reveal">
+  <p class="kurz">amino acid <span class="dot">·</span> 1,380&#8239;mg</p>
+  <button type="button" class="blattknopf" aria-expanded="false" aria-controls="blatt-glycin">Data sheet <span class="plus">+</span></button>
+  <dl class="spec reveal" id="blatt-glycin">
     <div><dt>What</dt><dd>glycine, amino acid</dd></div>
     <div><dt>Form</dt><dd>1,401&#8239;mg raw material, 98.5&#8239;%</dd></div>
     <div><dt>Of which glycine</dt><dd>1,380&#8239;mg</dd></div>
@@ -982,7 +1039,9 @@
 <section class="zutat narrow" id="kokosmilchpulver">
   <h2 class="reveal">Coconut milk powder</h2>
   <p class="lead reveal">200&#8239;mg coconut milk powder per serving. It is intended for texture; how it behaves sensorially in the finished mix will show in sample development. <span class="ph">[check specification: carriers, further components.]</span></p>
-  <dl class="spec reveal">
+  <p class="kurz">200&#8239;mg</p>
+  <button type="button" class="blattknopf" aria-expanded="false" aria-controls="blatt-kokosmilchpulver">Data sheet <span class="plus">+</span></button>
+  <dl class="spec reveal" id="blatt-kokosmilchpulver">
     <div><dt>What</dt><dd>Cocos nucifera, milk powder</dd></div>
     <div><dt>Form</dt><dd>200&#8239;mg</dd></div>
     <div><dt>Function</dt><dd>texture</dd></div>
@@ -993,7 +1052,9 @@
 <section class="zutat narrow" id="bourbon-vanille">
   <h2 class="reveal">Bourbon vanilla</h2>
   <p class="lead reveal">Real vanilla has a surprisingly complicated life before it ends up in a glass of cocoa.</p>
-  <dl class="spec reveal">
+  <p class="kurz">organic <span class="dot">·</span> 300&#8239;mg</p>
+  <button type="button" class="blattknopf" aria-expanded="false" aria-controls="blatt-bourbon-vanille">Data sheet <span class="plus">+</span></button>
+  <dl class="spec reveal" id="blatt-bourbon-vanille">
     <div><dt>What</dt><dd>Vanilla planifolia</dd></div>
     <div><dt>Form</dt><dd>300&#8239;mg</dd></div>
     <div><dt>Cultivation</dt><dd>organic</dd></div>
@@ -1005,7 +1066,9 @@
 <section class="zutat narrow" id="salz">
   <h2 class="reveal">Salt</h2>
   <p class="lead reveal">Cocoa without salt tastes flat.</p>
-  <dl class="spec reveal">
+  <p class="kurz">51&#8239;mg (20&#8239;mg sodium)</p>
+  <button type="button" class="blattknopf" aria-expanded="false" aria-controls="blatt-salz">Data sheet <span class="plus">+</span></button>
+  <dl class="spec reveal" id="blatt-salz">
     <div><dt>What</dt><dd>sodium chloride</dd></div>
     <div><dt>Form</dt><dd>51&#8239;mg salt, of which 20&#8239;mg sodium.</dd></div>
     <div><dt>Function</dt><dd>taste</dd></div>
@@ -1319,6 +1382,23 @@ Tabelle          | Salt Menge          | 50 mg                                  
 -->
 
 <iframe name="rm_iframe" id="rm_iframe" title="rapidmail" style="position:absolute;width:0;height:0;border:0;left:-9999px" aria-hidden="true"></iframe>
+
+<!-- T151: Datenblätter aufklappen. Der Schalter steht nur unter 768px im Bild (siehe CSS); das
+     Umschalten selbst kennt keine Breite — ab 768px ist die Liste ohnehin immer offen. -->
+<script>
+  (function(){
+    var knoepfe=document.querySelectorAll('.zutat .blattknopf');
+    Array.prototype.forEach.call(knoepfe,function(k){
+      var blatt=document.getElementById(k.getAttribute('aria-controls'));
+      if(!blatt)return;
+      k.addEventListener('click',function(){
+        var auf=!blatt.classList.contains('offen');
+        blatt.classList.toggle('offen',auf);
+        k.setAttribute('aria-expanded',auf?'true':'false');
+      });
+    });
+  })();
+</script>
 
 <!-- T149: Der Punkt in der Seitenleiste. Ein IntersectionObserver, keine Bibliothek: beobachtet wird
      jeder Abschnitt, auf den die Leiste zeigt. Der oberste gerade sichtbare bekommt .aktiv. Der

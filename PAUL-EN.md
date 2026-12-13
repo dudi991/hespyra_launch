@@ -95,6 +95,12 @@ Neue EN-Sätze T132 (Arbeitsfassung, bitte prüfen):
   „30 evenings." ab). Die kleine Zeile „Tuesdays count." unter dem Knopf entfällt dafür; „No
   subscription. Reorder whenever you like." bleibt.
 
+Neue EN-Sätze T134 (Arbeitsfassung, bitte prüfen):
+– loeffel-en: Der untere Bereich entfällt; „Brushed stainless steel." und „Dishwasher-safe." sind
+  damit weg. Am Fuß der Kaufspalte stehen jetzt nebeneinander „Storage" / „Cutlery drawer." und
+  „Goes with" / „Cocoa with real vanilla." mit dem Link „To the tin". Die Mono-Zeile „Stainless steel,
+  brushed · 6 g · [length] cm" bleibt.
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

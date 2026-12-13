@@ -115,6 +115,20 @@
 /* T126: Folgt eine zweite gedämpfte Zeile, steht sie eng unter der ersten — wie im Bestellen-Abschnitt
    der Startseite (.produkt .nb + .nb). */
 .pdp .kauf .nb + .nb{margin-top:8px}
+/* T134: Am Fuß der Kaufspalte stehen Aufbewahrung und Dazu nebeneinander. Die Haarlinie darüber
+   trägt eigene Abstände — 32px über, 24px unter der Linie — und nicht den Wert, mit dem die Linie
+   über der Mengenwahl steht. Die Kicker stehen im Stil der Site, nur enger am Satz (12px statt 20px),
+   und die Sätze selbst in der Größe des Absatzes unter der h1 (.lead). */
+.pdp .kauf .hair.vor-paar{margin:32px 0 24px}
+.pdp .kauf .paar{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gap)}
+.pdp .kauf .paar .label{margin-bottom:12px}
+.pdp .kauf .paar .lead{margin:0}
+.pdp .kauf .paar .mehr{margin:22px 0 0}
+/* Unter 480px untereinander, im selben Abstand, in dem auch die Blöcke standen. */
+@media(max-width:479px){
+  .pdp .kauf .paar{grid-template-columns:1fr;row-gap:32px}
+}
+
 /* T116 Unterer Teil: zwei Spalten wie oben. .ritual trägt sonst den Section-Abstand, der im Raster
    nichts zu suchen hat; die beiden Kicker bekommen denselben Abstand, damit die Sätze darunter auf
    einer Linie beginnen. Die Klasse heißt .textblock, nicht .formel — .formel ist ab 1100px das
@@ -135,10 +149,6 @@
 .unten .zutaten tr:first-child td{border-top:1px solid var(--hair)}
 .unten .zutaten td:last-child{text-align:right;white-space:nowrap;font-family:"IBM Plex Mono",monospace;
   font-variant-numeric:tabular-nums;font-size:15px;color:var(--ink-soft)}
-/* T131: Stehen in einem Textblock zwei Sätze, bricht die Zeile fest nach jedem — beide in Tinte und
-   in Textgröße, wie die Zutatzeile „Mit Wasser." der Zubereitung. Kein eigener Abstand: die Zeilen
-   gehören zusammen und stehen im Zeilenabstand des Absatzes. */
-.unten .textblock .lead .s{display:block}
 /* T129: Gedämpfter Nachsatz unter dem Satz eines Blocks, in Textgröße. */
 .unten .textblock .nach{margin:10px 0 0;font-size:15px;line-height:1.5;color:var(--ink-soft)}
 /* T116 Pflichthinweis: volle Inhaltsbreite, Haarlinie darüber. */
@@ -151,13 +161,3 @@
 .ritual .varianten > span + span{margin-top:10px}
 .ritual .varianten .s{display:block;white-space:nowrap}
 .ritual .varianten .s + .s{color:var(--ink-soft)}
-
-/* T133: Die Löffelseite trägt .unten--eng an ihrer Section. Ihre Blöcke stehen enger als die auf
-   kakao.html — fest 40px statt --raum-eng, nebeneinander in der linken Spalte wie gestapelt
-   zwischen allen dreien. Die Regeln stehen am Dateiende und haben dieselbe Spezifität wie die
-   allgemeinen oben; sie gewinnen über die Reihenfolge, nicht über ein !important. kakao.html hat
-   die Klasse nicht und bleibt bei --raum-eng. */
-.unten--eng .spalte .textblock + .textblock{margin-top:40px}
-@media(max-width:859px){
-  .unten--eng > * + *{margin-top:40px}
-}

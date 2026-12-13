@@ -579,7 +579,8 @@
      durchsichtig, nicht auf Papierton gerechnet. Deshalb hier kein --photo als Füllung: es trägt der
      Papierton der Seite, und es gibt keine Fläche, die heller oder dunkler stehen könnte. */
   .produkt .loeffel .photo{aspect-ratio:1448/1086;background:transparent}
-  .produkt .loeffel{width:60%;padding-top:48px}
+  .produkt .loeffel{width:60%}
+  .produkt .dazu{padding-top:48px}   /* T141: der Abstand, der bis dahin an der figure stand */
   /* T140: Unter 768px steht die Überschrift vor dem Bild. Die Reihenfolge ergibt sich aus dem
      Quelltext, nicht aus einem order — die rechte Spalte ist dafür in .kopf und .kauf geteilt und
      das Bild steht dazwischen. Der Preis verliert dort seinen eigenen Abstand nach oben; zwischen
@@ -607,7 +608,7 @@
     .produkt .beutel > a{display:grid;grid-template-rows:1fr auto;height:100%}
     .produkt .beutel .photo{align-self:end;width:100%}
     .produkt .text{display:flex;flex-direction:column}
-    .produkt .loeffel{margin-top:auto}
+    .produkt .dazu{margin-top:auto}   /* T141: schiebt Kicker und Bild gemeinsam nach unten */
   }
   /* T131: Bild und Bildunterschrift sind je ein gemeinsamer Link auf die Verkaufsseite. Der Anker ist
      ein Block und erbt die Farbe; beim Überfahren färbt sich die Unterschrift safran wie die übrigen
@@ -733,7 +734,8 @@
     .ritual .kacheln,.geschmack .kacheln{min-height:auto}
     .ritual .text,.geschmack .text{min-height:auto;justify-content:flex-start}
     /* 3 Bestellen: Löffel volle Breite wie der Beutel, Bildunterschrift an derselben Position */
-    .produkt .loeffel{width:100%;padding-top:0}
+    .produkt .loeffel{width:100%}
+    .produkt .dazu{padding-top:0}
     .produkt .loeffel .cap{padding-left:var(--cap-ein,0)}
   }
   /* T13.4: Mobil — keine automatische Silbentrennung in Mono-Zeilen und Bildunterschriften. */
@@ -775,7 +777,7 @@
   }
   /* T20: Mobil — Bestellen/FAQ-Abstände. */
   @media(max-width:767px){
-    .produkt .loeffel{margin-top:calc(var(--raum-eng) + 24px)}          /* T132: letzte Zeile unter dem Knopf → Löffel */
+    .produkt .dazu{margin-top:calc(var(--raum-eng) + 24px)}             /* T132/T141: letzte Zeile unter dem Knopf → Kicker */
     .produkt{padding-bottom:0}
     .produkt .loeffel .cap{min-height:0}                               /* keine Reservezeile vor der FAQ */
     .produkt + .faq{margin-top:var(--raum-mit)}                         /* Löffel-Bildunterschrift → FAQ = Standard-Section-Abstand */
@@ -901,6 +903,15 @@
     section.geschmack .kacheln{height:auto;min-height:0}
     section.geschmack .photo{aspect-ratio:3/2;height:auto}   /* T130: Verhältnis der neuen Datei (1536×1024) */
     section.geschmack .photo img{object-fit:cover;object-position:center}
+  }
+  /* T141: Unter 768px steht das Vanille-Bild im Hochformat. Der Rahmen misst 4:5, das Bild füllt ihn
+     (cover) und zeigt den Ausschnitt um Pulver und Löffel. Die Regeln aus T62 (Bild im Fluss, ohne
+     Seitenverhältnis) gelten für dieses eine Bild nicht mehr; der Grund bleibt Papier und das Bild
+     liegt weiter mit multiply darauf, der Rand läuft also nahtlos aus. Ab 768px unverändert. */
+  @media(max-width:767px){
+    section.geschmack .photo{aspect-ratio:4/5;height:auto}
+    section.geschmack .photo img{position:absolute;inset:0;width:100%;height:100%;
+      object-fit:cover;object-position:62% 50%}
   }
   /* T137: Zubereitung sind jetzt drei Absätze — Minute, Mischung, Zusatz. Alle in Tinte, alle in derselben
      Größe und Stärke; die gedämpfte zweite Zeile der alten Variantenpaare gibt es nicht mehr. Die beiden
@@ -1209,6 +1220,10 @@
         <p class="fine">Wir schreiben, wenn es so weit ist. Danach ungefähr einmal im Monat. Abmelden jederzeit, Näheres im <a class="link" href="datenschutz.html">Datenschutz</a>.</p>
       </div>
       <p class="small soft nb">Kein Abo. Du bestellst nach, wenn du magst.</p>
+      <!-- T141: Kicker über dem Löffelbild, im Stil der Verkaufsseiten. Der Abstand, der bisher über
+           der figure stand, steht jetzt über ihm; zum Bild bleiben die 20px, die jeder Kicker der
+           Seite zu seinem Text hat. -->
+      <p class="label dazu">Dazu</p>
       <figure class="loeffel reveal"><a href="loeffel.html"><div class="photo"><img src="img/scoop-6g-papier.webp" width="1448" height="1086" alt="Messlöffel aus gebürstetem Edelstahl, am Griffende die Gravur 6 g" decoding="async" loading="lazy"></div><p class="cap"><span class="t">Löffel <span class="dot">·</span> Edelstahl, gebürstet <span class="ph">[Ausführung offen]</span> →</span></p></a></figure>
     </div>
   </div>

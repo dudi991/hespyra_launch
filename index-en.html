@@ -876,30 +876,27 @@
     section.geschmack .photo{aspect-ratio:3/2;height:auto}   /* T130: Verhältnis der neuen Datei (1536×1024) */
     section.geschmack .photo img{object-fit:cover;object-position:center}
   }
-  /* T103: Zubereitung wie nach T97 — Minuten-Zeile, drei Variantenzeilen als Gruppe (28px darüber, 10px dazwischen),
-     Schlusssatz (28px darüber). Minuten-Zeile und Schlusssatz stehen ab 1024px einzeilig und haben dafür eine eigene,
-     breitere Spalte: --zeile-breit = 22.5 × Fließtextgröße (die längere der beiden misst 21.2 em, EN 19.6 em, der Rest
-     ist Reserve für Ersatzschriften). Die drei Varianten behalten die schmale Spalte (--block) und brechen fest nach
-     dem ersten Satz; innerhalb eines Satzes wird nie umbrochen. Der Abstand zur Bildnaht bleibt mindestens --gap;
+  /* T137: Zubereitung sind jetzt drei Absätze — Minute, Mischung, Zusatz. Alle in Tinte, alle in derselben
+     Größe und Stärke; die gedämpfte zweite Zeile der alten Variantenpaare gibt es nicht mehr. Die beiden
+     hinteren bestehen aus zwei Zeilen mit festem Umbruch (.z). Zwischen den Absätzen 1.8em — gut eine
+     Leerzeile mehr als der Zeilenabstand (1.4); innerhalb eines Absatzes bleibt er normal.
+     Alle drei Absätze stehen in derselben, breiteren Spalte: --zeile-breit = 23.4 × Fließtextgröße
+     (die längste misst 21.95 em (DE 24.95 em), der Rest ist Reserve für Ersatzschriften). Kein nowrap: passt eine Zeile nicht, bricht sie
+     lieber selbst um, statt über den Rand zu laufen. Der Abstand zur Bildnaht bleibt mindestens --gap;
      ab 768px ersetzt diese Regel das padding-right aus T37. Unter 768px volle Spaltenbreite. */
-  .ritual .text .varianten{margin-top:28px}
-  .ritual .varianten > span{display:block}
-  .ritual .varianten > span + span{margin-top:10px}
-  .ritual .varianten .s{display:block;white-space:nowrap}
-  .ritual .varianten .s + .s{color:var(--ink-soft)}   /* T106 (= T104): die Beschreibung gedämpft, die Zutat in Tinte */
-  .ritual .text .zusatz{margin-top:28px}
+  .ritual .text .lead .z{display:block}
+  .ritual .text .mischung,.ritual .text .zusatz{margin-top:1.8em}
   @media(min-width:768px){
-    section.ritual .text{--zeile-breit:calc(22.5 * clamp(20px, 1.6vw, 24px));
+    section.ritual .text{--zeile-breit:calc(23.4 * clamp(20px, 1.6vw, 24px));
       padding-right:max(var(--gap), calc(50vw - var(--achse) - var(--zeile-breit)))}
-    section.ritual .text .minute,section.ritual .text .zusatz{width:min(100%, var(--zeile-breit));max-width:none}
-    section.ritual .text .varianten{width:min(100%, var(--block));max-width:none}
+    section.ritual .text .lead{width:min(100%, var(--zeile-breit));max-width:none}
   }
   /* T107: Unter 768px nutzen die Zeilen die volle Spaltenbreite, und Minuten-Zeile wie Schlusssatz brechen fest
      nach dem ersten Satz. Kein nowrap: passt ein Satz auf sehr schmalen Geräten nicht, bricht er lieber selbst um,
-     statt über den Rand zu laufen. Ab 768px bleiben beide einzeilig (--zeile-breit aus T103). */
+     statt über den Rand zu laufen. Ab 768px steht jede Zeile für sich (--zeile-breit aus T137). */
   @media(max-width:767px){
     section.ritual .text .lead{max-width:none}
-    .ritual .minute .s,.ritual .zusatz .s{display:block}
+    .ritual .minute .s{display:block}
   }
   /* T110: Im Vanille-Feld steht nur noch ein Absatz. Er trägt .t1 und damit Größe und Tinte des entfernten
      Geschmacksabsatzes; der Abstand zur h2 bleibt dadurch derselbe. Fester Umbruch nach dem ersten Satz,
@@ -1077,9 +1074,9 @@
       <h2>One scoop. That’s it.</h2>
       <!-- Zeit mit Muster nachmessen -->
       <p class="lead minute"><span class="s">Takes a minute.</span> <span class="s">We haven’t timed ourselves.</span></p>
-      <p class="lead varianten"><span><span class="s">With water.</span><span class="s">Slightly earthy, barely sweet.</span></span><span><span class="s">With milk or oat drink.</span><span class="s">Rounder, softer.</span></span><span><span class="s">With honey or sugar.</span><span class="s">If you like it sweeter.</span></span></p>
+      <p class="lead mischung"><span class="z">With water, slightly earthy and barely sweet.</span><span class="z">With milk or oat drink, rounder and softer.</span></p>
       <!-- Wortlaut rechtlich offen (Glycin) -->
-      <p class="lead zusatz"><span class="s">No added sugar, no sweeteners.</span> <span class="s">On purpose.</span></p>
+      <p class="lead zusatz"><span class="z">No added sugar, no sweeteners. On purpose.</span><span class="z">If you like it sweeter, you know where the sugar is.</span></p>
     </div>
     <figure class="ritual-kachel reveal">
       <div class="photo" style="--focus:50% 55%"><img src="img/zubereitungHESPYRA.webp" width="1448" height="1086" alt="Full glass of cocoa with the stainless steel scoop engraved 6 g" decoding="async" loading="lazy"></div>

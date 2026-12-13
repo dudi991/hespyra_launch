@@ -115,6 +115,13 @@ Neue EN-Sätze T136 (Arbeitsfassung, bitte prüfen):
   unverändert („HESPYRA — For the moment before." / „A cocoa with real vanilla. Just stir. For the
   moment before."). Falls sie zur neuen Überschrift passen sollen, bitte sagen.
 
+Neue EN-Sätze T137 (Arbeitsfassung, bitte prüfen):
+– index-en, Zubereitung: Die drei Variantenpaare („With water." / „Slightly earthy, barely sweet." usw.)
+  sind weg. Es stehen jetzt drei Absätze. Absatz 1 unverändert („Takes a minute. We haven't timed
+  ourselves."), Absatz 2 „With water, slightly earthy and barely sweet." / „With milk or oat drink,
+  rounder and softer.", Absatz 3 „No added sugar, no sweeteners. On purpose." / „If you like it
+  sweeter, you know where the sugar is." Je zwei Zeilen mit festem Umbruch, alles in Tinte.
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

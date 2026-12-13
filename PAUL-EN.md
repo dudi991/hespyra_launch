@@ -90,6 +90,11 @@ Neue EN-Sätze T131 (Arbeitsfassung, bitte prüfen):
 – loeffel-en, unterer Bereich: Kicker „Material" mit „Brushed stainless steel." / „Dishwasher-safe." und
   Kicker „Storage" mit „Cutlery drawer."
 
+Neue EN-Sätze T132 (Arbeitsfassung, bitte prüfen):
+– index-en, Überschrift im Bestellbereich: „30 evenings." / „Tuesdays count." (löst „HESPYRA." /
+  „30 evenings." ab). Die kleine Zeile „Tuesdays count." unter dem Knopf entfällt dafür; „No
+  subscription. Reorder whenever you like." bleibt.
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

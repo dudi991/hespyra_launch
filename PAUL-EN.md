@@ -107,6 +107,14 @@ Neue EN-Sätze T135 (Arbeitsfassung, bitte prüfen):
 – loeffel-en, gedämpfte Zeile unter dem Knopf: „Goes with: Cocoa with real vanilla." mit dem Link
   „To the tin" in derselben Zeile.
 
+Neue EN-Sätze T136 (Arbeitsfassung, bitte prüfen):
+– index-en, Hero-Überschrift: „Every evening starts somewhere." / „Ours with cocoa and real vanilla."
+  (löst „Cocoa for the evening." / „With real vanilla." ab). Fester Umbruch zwischen den Sätzen, ab
+  860px steht jeder Satz in einer Zeile.
+– Die alte Überschrift stand in keinem Meta-Feld; <title>, Beschreibung, og: und twitter: sind
+  unverändert („HESPYRA — For the moment before." / „A cocoa with real vanilla. Just stir. For the
+  moment before."). Falls sie zur neuen Überschrift passen sollen, bitte sagen.
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

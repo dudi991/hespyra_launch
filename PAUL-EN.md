@@ -146,6 +146,17 @@ Neue EN-Sätze T144 (Arbeitsfassung, bitte prüfen):
   know"). Auf kakao-en.html und loeffel-en.html stehen sie unverändert weiter.
 – „No subscription. Reorder whenever you like." bleibt.
 
+Neue EN-Sätze T145 (Arbeitsfassung, bitte prüfen):
+– index-en und kakao-en, Geschmackszeilen: „With water, slightly earthy and barely sweet." /
+  „With milk or oat drink, rounder and softer." werden zu „With water, light and earthy." /
+  „With milk or oat drink, round and soft."
+– index-en, nur dort: dritte Zeile im selben Absatz, gleiche Schrift und Farbe — „Opinion in the
+  house is divided." Auf kakao-en steht sie nicht.
+– kakao-en, unterer Block: Label „Preparation" wird „Taste" (DE „Zubereitung" → „Geschmack"). Auf
+  index-en bleibt das Label „Preparation".
+– Unverändert: „No added sugar, no sweeteners. On purpose." / „If you like it sweeter, you know
+  where the sugar is."
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

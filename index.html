@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><!-- Vorschau: vor dem Launch entfernen -->
 <meta name="theme-color" content="#fbfbf9">
+<!-- T145: Die Seite gibt es nur hell. Browser mit erzwungenem Dunkelmodus (Chrome Android,
+     Samsung Internet) sollen sie darum in Ruhe lassen; eigene Dunkel-Stile gibt es nicht. -->
+<meta name="color-scheme" content="only light">
 <!-- D5: prüfen -->
 <meta name="description" content="Ein Kakao mit echter Vanille, zum Anrühren am Abend. Magnesium, L-Theanin und Safran. Aus Forchheim.">
 <meta property="og:title" content="HESPYRA – Für den Moment davor.">
@@ -42,6 +45,7 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
   :root{
+    color-scheme:only light;  /* T145: siehe Meta-Angabe im Kopf — die Seite gibt es nur hell */
     --bar-h:56px;            /* Kopfzeile inkl. 1 px Hairline: 18+18 Padding + 19 px Zeile + 1 = 56 px; auf ≤600 px 55 px (T4) */
     --paper:#fbfbf9;          /* getöntes Weiß, nicht #fff */
     --ink:#14140f;            /* fast-schwarz, nicht #000 */
@@ -1118,7 +1122,7 @@
       <h2>Ein Löffel reicht.</h2>
       <!-- Zeit mit Muster nachmessen -->
       <p class="lead minute"><span class="s">Eine Minute.</span> <span class="s">Kürzer haben wir nicht versucht.</span></p>
-      <p class="lead mischung"><span class="z">Mit Wasser leicht erdig, kaum süß.</span><span class="z">Mit Milch oder Haferdrink runder und weicher.</span></p>
+      <p class="lead mischung"><span class="z">Mit Wasser leicht und erdig.</span><span class="z">Mit Milch oder Haferdrink rund und weich.</span><span class="z">Im Haus gibt es dazu zwei Meinungen.</span></p>
       <!-- Wortlaut rechtlich offen (Glycin) -->
       <p class="lead zusatz"><span class="z">Ohne Zuckerzusatz, ohne Süßstoffe. Absichtlich.</span><span class="z">Wer es süßer mag, weiß vermutlich, wo der Zucker steht.</span></p>
     </div>

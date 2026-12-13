@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><!-- Vorschau: vor dem Launch entfernen -->
 <meta name="theme-color" content="#fbfbf9">
+<!-- T145: Die Seite gibt es nur hell. Browser mit erzwungenem Dunkelmodus (Chrome Android,
+     Samsung Internet) sollen sie darum in Ruhe lassen; eigene Dunkel-Stile gibt es nicht. -->
+<meta name="color-scheme" content="only light">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="img/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
@@ -35,6 +38,7 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
   :root{
+    color-scheme:only light;  /* T145: siehe Meta-Angabe im Kopf — die Seite gibt es nur hell */
     --paper:#fbfbf9;          /* getöntes Weiß, nicht #fff */
     --ink:#14140f;            /* fast-schwarz, nicht #000 */
     --akzent:#C24F16;         /* Safran. Nur Ortszeit-Trenner: Nav und Bildunterschriften. Sonst nichts. */

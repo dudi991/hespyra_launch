@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><!-- Vorschau: vor dem Launch entfernen -->
 <meta name="theme-color" content="#fbfbf9">
+<!-- T145: Die Seite gibt es nur hell. Browser mit erzwungenem Dunkelmodus (Chrome Android,
+     Samsung Internet) sollen sie darum in Ruhe lassen; eigene Dunkel-Stile gibt es nicht. -->
+<meta name="color-scheme" content="only light">
 <!-- D5: prüfen -->
 <meta name="description" content="A cocoa with real vanilla. Just stir. For the moment before.">
 <meta property="og:title" content="HESPYRA – For the moment before.">
@@ -42,6 +45,7 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
   :root{
+    color-scheme:only light;  /* T145: siehe Meta-Angabe im Kopf — die Seite gibt es nur hell */
     --bar-h:56px;            /* Kopfzeile inkl. 1 px Hairline: 18+18 Padding + 19 px Zeile + 1 = 56 px; auf ≤600 px 55 px (T4) */
     --paper:#fbfbf9;          /* getöntes Weiß, nicht #fff */
     --ink:#14140f;            /* fast-schwarz, nicht #000 */
@@ -1123,7 +1127,7 @@
       <h2>One scoop. That’s it.</h2>
       <!-- Zeit mit Muster nachmessen -->
       <p class="lead minute"><span class="s">Takes a minute.</span> <span class="s">We haven’t timed ourselves.</span></p>
-      <p class="lead mischung"><span class="z">With water, slightly earthy and barely sweet.</span><span class="z">With milk or oat drink, rounder and softer.</span></p>
+      <p class="lead mischung"><span class="z">With water, light and earthy.</span><span class="z">With milk or oat drink, round and soft.</span><span class="z">Opinion in the house is divided.</span></p>
       <!-- Wortlaut rechtlich offen (Glycin) -->
       <p class="lead zusatz"><span class="z">No added sugar, no sweeteners. On purpose.</span><span class="z">If you like it sweeter, you know where the sugar is.</span></p>
     </div>

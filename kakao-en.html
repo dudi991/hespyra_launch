@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><!-- T114: Entwurf, von keiner Seite verlinkt. Bleibt bis zur Shop-Anbindung. -->
 <meta name="theme-color" content="#fbfbf9">
+<!-- T145: Die Seite gibt es nur hell. Browser mit erzwungenem Dunkelmodus (Chrome Android,
+     Samsung Internet) sollen sie darum in Ruhe lassen; eigene Dunkel-Stile gibt es nicht. -->
+<meta name="color-scheme" content="only light">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="img/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
@@ -35,6 +38,7 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
   :root{
+    color-scheme:only light;  /* T145: siehe Meta-Angabe im Kopf — die Seite gibt es nur hell */
     --paper:#fbfbf9;          /* getöntes Weiß, nicht #fff */
     --ink:#14140f;            /* fast-schwarz, nicht #000 */
     --akzent:#C24F16;         /* Safran. Nur Ortszeit-Trenner: Nav und Bildunterschriften. Sonst nichts. */
@@ -725,7 +729,7 @@
   a.link:hover::after,a.link:focus-visible::after{background:currentColor}
   /* Journal-Band der Startseite: unverändert. */
   .journal-wrap a:hover,.journal-wrap a:focus-visible{color:inherit}
-  .journal-wrap a.link:hover::after,.journal-wrap a.link:focus-visible::after{background:var(--ink-soft)}
+  .journal-wrap a.link:hover::after,.journal-wrap a.link:focus-visible::after{background:var(--ink-soft)}
 /* T143: Wörter, die nicht umbrechen dürfen. „L-Theanin“ bräche sonst am Bindestrich. */
 .wort{white-space:nowrap}
 </style>
@@ -836,8 +840,9 @@
 <section class="unten col">
   <div class="ritual" id="zubereitung">
     <div class="text">
-      <p class="label">Preparation</p>
-      <p class="lead mischung"><span class="z">With water, slightly earthy and barely sweet.</span><span class="z">With milk or oat drink, rounder and softer.</span></p>
+      <!-- T145: Der Block heißt hier „Geschmack". Die Kennung des Abschnitts bleibt zubereitung. -->
+      <p class="label">Taste</p>
+      <p class="lead mischung"><span class="z">With water, light and earthy.</span><span class="z">With milk or oat drink, round and soft.</span></p>
       <p class="lead zusatz"><span class="z">No added sugar, no sweeteners. On purpose.</span><span class="z">If you like it sweeter, you know where the sugar is.</span></p>
     </div>
   </div>

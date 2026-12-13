@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><!-- T119: Entwurf, von keiner Seite verlinkt. Bleibt bis zur Shop-Anbindung. -->
 <meta name="theme-color" content="#fbfbf9">
+<!-- T145: Die Seite gibt es nur hell. Browser mit erzwungenem Dunkelmodus (Chrome Android,
+     Samsung Internet) sollen sie darum in Ruhe lassen; eigene Dunkel-Stile gibt es nicht. -->
+<meta name="color-scheme" content="only light">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="img/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
@@ -35,6 +38,7 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
   :root{
+    color-scheme:only light;  /* T145: siehe Meta-Angabe im Kopf — die Seite gibt es nur hell */
     --paper:#fbfbf9;          /* getöntes Weiß, nicht #fff */
     --ink:#14140f;            /* fast-schwarz, nicht #000 */
     --akzent:#C24F16;         /* Safran. Nur Ortszeit-Trenner: Nav und Bildunterschriften. Sonst nichts. */
@@ -788,7 +792,7 @@
   <div class="kauf">
     <!-- 6 g je Löffel mit Muster nachwiegen -->
     <h1>Der Löffel.</h1>
-    <p class="lead">Misst sechs Gramm ab. Also genau einen Abend.</p>
+    <p class="lead">Misst sechs Gramm ab. Also genau einen Abend.</p>
     <!-- T135: zweiter Absatz unter der h1, im Aufbau der Kakaoseite. Den engen Abstand zum ersten
          gibt .pdp .kauf h1 + .lead + .lead. -->
     <p class="lead">Aufbewahrung: Besteckschublade.</p>

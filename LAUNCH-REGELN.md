@@ -1,19 +1,26 @@
 Beim Einbau von Preis, Warenkorb und Checkout bleibt unverändert:
-– keine Rabatte, Badges, Countdowns, Icons, Rahmenknöpfe, Versalien (außer Kicker)
+– keine Rabatte, Badges, Countdowns, Icons, Versalien (außer Kicker)
+– Rahmenknöpfe: seit T143/T144 nur im Bestellbereich der Startseite — die beiden Wege auf die
+  Verkaufsseiten („Zum Kakao", „Zum Löffel"). 1px Rand in Tinte, transparenter Grund, sonst wie der
+  gefüllte Knopf. Sonst nirgends.
 – kein Rabatt fürs Newsletter-Anmelden, kein Popup, kein Overlay
 – Farben: paper #fbfbf9, ink #14140f, hairline #dedcd4, navy #141F33, Safran #C24F16 nur als Trennpunkt
 – Ortszeit, Schlusszeile, Wahrheit-Band, Reihenfolge der Abschnitte
 – Mono nur für Zeit, Menge, Preis, Charge
-– Bestellen-Knopf: „In den Warenkorb", sonst nichts
+– Kauf-Knopf auf den Verkaufsseiten: „In den Warenkorb", sonst nichts
+– Startseite: Buttons führen auf die Verkaufsseiten, Anmeldung nur dort
 – Dose statt Standbeutel: Die Verpackung heißt in sichtbarem Text und Meta „Dose" (EN „tin"), die Produktzeile
   überall „Dose · 180 g · 30 Abende" (EN „Tin · 180 g · 30 evenings"). Die Klasse .beutel bleibt,
   bis die Bilder eine Dose zeigen. Seit T122 nennen auch die Alt-Texte die Dose, obwohl die Bilder noch
   den Beutel zeigen. Die Portionsangabe „pro Portion (6 g)" in der Formel bleibt.
 
-Bis Launch ersetzt (T94): Im Bestellen-Abschnitt steht statt „In den Warenkorb" ein Knopf im gleichen Stil mit
-„Noch nicht zu haben. Eine Mail, wenn doch." (EN seit T122 „Let me know when it’s ready."). Seit T123 springt er
-nicht mehr zum Newsletter, sondern klappt darunter ein E-Mail-Feld auf. Es trägt seit T124 in dieselbe
-rapidmail-Liste ein wie der Newsletter — eine Liste, eine Abmeldung.
+Bis Launch ersetzt (T94): Auf kakao.html und loeffel.html steht statt „In den Warenkorb" ein Knopf im
+gleichen Stil mit „Noch nicht zu haben. Eine Mail, wenn doch." (EN seit T122 „Let me know when it’s
+ready."). Seit T123 springt er nicht mehr zum Newsletter, sondern klappt darunter ein E-Mail-Feld auf.
+Es trägt seit T124 in dieselbe rapidmail-Liste ein wie der Newsletter — eine Liste, eine Abmeldung.
+Seit T144 steht das auf der Startseite nicht mehr: dort führen „Zum Kakao" und „Zum Löffel" auf die
+Verkaufsseiten, die Anmeldung gibt es nur dort. Die Kennung cartbtn bleibt am Knopf der Startseite,
+daran hängt das Umami-Ereignis bestellen_click.
 Zum Launch zurück auf „In den Warenkorb"; der Rückweg steht als Kommentar im HTML.
 
 Geschmacksgarantie: Bedingungen vor Launch festlegen und rechtlich prüfen.

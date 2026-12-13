@@ -593,9 +593,10 @@
      Papierton der Seite, und es gibt keine Fläche, die heller oder dunkler stehen könnte. */
   .produkt .loeffel .photo{aspect-ratio:1448/1086;background:transparent}
   .produkt .loeffel{width:60%}
-  /* T143: Der zweite Weg steht unter dem Löffelbild und ist so breit wie es — 60% der Spalte,
-     unter 768px 64% wie das kleinere Bild dort. */
-  .produkt .zum-loeffel{width:60%;justify-content:space-between;margin-top:24px}
+  /* T143/T144: Beide Wege aus dem Bestellbereich sind Knöpfe in der Rand-Variante — gleich breit,
+     linksbündig, 60% der Spalte wie das Löffelbild; unter 768px die volle Spaltenbreite. */
+  .produkt .btn.rand{width:60%;justify-content:space-between}
+  .produkt .zum-loeffel{margin-top:24px}
   .produkt .dazu{padding-top:48px}   /* T141: der Abstand, der bis dahin an der figure stand */
   /* T140: Unter 768px steht die Überschrift vor dem Bild. Die Reihenfolge ergibt sich aus dem
      Quelltext, nicht aus einem order — die rechte Spalte ist dafür in .kopf und .kauf geteilt und
@@ -640,7 +641,8 @@
   .produkt .beutel{--cap-ein:0}
   .produkt .loeffel{--cap-ein:0}
   .produkt .text{max-width:var(--narrow)}
-  @media(min-width:1100px){.produkt .text{position:sticky;top:80px}}
+  /* T144: Kein sticky im Bestellbereich. Seit T140 trägt auch der Kopf der rechten Spalte
+     .text — die Überschrift blieb beim Scrollen stehen und schob sich über das Bild. */
   /* T80: Zahlen in der Produktzeile in Mono, wie Zeit, Menge, Preis und Charge. */
   .produkt .lead .mono{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;font-size:.95em;letter-spacing:.01em}
   .produkt .nb{margin:28px 0 0}
@@ -790,7 +792,7 @@
     section.ritual + section,section.geschmack + section,section.schluss + section{margin-top:var(--raum-mit)}
     .produkt .loeffel{width:100%}
     .produkt .loeffel .photo{width:64%;margin-left:0;margin-right:auto}
-    .produkt .zum-loeffel{width:64%}
+    .produkt .btn.rand{width:100%}
   }
   /* T20: Mobil — Bestellen/FAQ-Abstände. */
   @media(max-width:767px){
@@ -921,15 +923,13 @@
     section.geschmack .photo{aspect-ratio:3/2;height:auto}   /* T130: Verhältnis der neuen Datei (1536×1024) */
     section.geschmack .photo img{object-fit:cover;object-position:center}
   }
-  /* T141/T143: Unter 768px steht das Vanille-Bild im Quadrat. Der Rahmen misst 1:1, das Bild füllt
-     ihn (cover) und zeigt den rechten Ausschnitt — Löffelkopf und Griffende mit der Gravur „6 g“
-     liegen darin. Die Regeln aus T62 (Bild im Fluss, ohne Seitenverhältnis) gelten für dieses eine
-     Bild nicht mehr; der Grund bleibt Papier und das Bild liegt weiter mit multiply darauf, der Rand
-     läuft also nahtlos aus. Ab 768px unverändert. */
+  /* T144: Der Zuschnitt aus T141/T143 ist zurückgenommen. Unter 768px steht das Bild wieder ganz
+     da — Rahmen im Verhältnis der Datei (1536×1024, also 3:2), contain, volle Breite der
+     Inhaltsspalte, nichts ragt darüber hinaus. Schote, Pulver und Löffel mit der Gravur sind
+     vollständig zu sehen. Grund in Papier und multiply bleiben. Ab 768px unverändert. */
   @media(max-width:767px){
-    section.geschmack .photo{aspect-ratio:1/1;height:auto}
-    section.geschmack .photo img{position:absolute;inset:0;width:100%;height:100%;
-      object-fit:cover;object-position:100% 50%}
+    section.geschmack .photo{aspect-ratio:3/2;height:auto;width:100%;max-width:100%}
+    section.geschmack .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
   }
   /* T137: Zubereitung sind jetzt drei Absätze — Minute, Mischung, Zusatz. Alle in Tinte, alle in derselben
      Größe und Stärke; die gedämpfte zweite Zeile der alten Variantenpaare gibt es nicht mehr. Die beiden
@@ -986,17 +986,6 @@
   /* ---------- T123 Startmail ---------- */
   /* Klappt unter dem Knopf auf. Feld, Linie und Zeilen wie beim Newsletter, nur enger gesetzt, weil es
      kein eigener Abschnitt ist, sondern zum Knopf gehört. */
-  .startmail{margin-top:20px;max-width:460px}
-  .startmail form{display:flex;gap:0;border-bottom:1px solid var(--hair);transition:border-color .3s var(--ease)}
-  .startmail form:focus-within{border-color:var(--ink)}
-  .startmail input{flex:1;border:0;background:transparent;padding:12px 0;font:inherit;font-size:16px;letter-spacing:-.005em}
-  .startmail input:focus{outline:0}
-  .startmail input::placeholder{color:#a8a69d}
-  .startmail button{border:0;background:transparent;font:inherit;font-size:16px;font-weight:500;letter-spacing:-.005em;
-    cursor:pointer;padding:12px 0 12px 18px;color:var(--ink);white-space:nowrap}
-  .startmail .sm-err{font-size:14px;line-height:1.45;color:var(--ink);margin:8px 0 0}
-  .startmail .sm-ok{font-size:15px;line-height:1.45;color:var(--ink);margin:14px 0 0}
-  .startmail .fine{font-size:13px;line-height:1.45;color:var(--ink-soft);margin:14px 0 0}
 
   /* ---------- T127 Link-Hover ---------- */
   /* Textlinks in Kopfzeile, Fließtext und Fußzeile färben sich beim Überfahren safran, in 150 ms.
@@ -1224,23 +1213,11 @@
       <p class="preis">€79</p>
       <!-- Preisangaben rechtlich offen -->
       <p class="grundpreis">€2.63 per evening <span class="dot">·</span> €438.89&#8239;/&#8239;kg</p>
-      <!-- Launch: zurück zu „In den Warenkorb“ (EN „Add to cart“).
-           T94: Bis dahin steht hier der Hinweis-Knopf; er führt zum Newsletter statt in einen Warenkorb (Klasse .vorlaunch).
-           Zum Launch zurück auf:  <button type="button" class="btn solid" id="cartbtn" data-soon="Soon.">Add to cart <span class="arw">→</span></button>
-           und das Skript „Warenkorb bis Shop-Start“ wieder einsetzen. -->
-      <button type="button" class="btn solid vorlaunch" id="cartbtn" aria-expanded="false" aria-controls="startmail">Let me know when it’s ready. <span class="arw">→</span></button>
-      <!-- T123/T124 Startmail: Der Knopf springt nicht zum Newsletter, sondern klappt dieses Feld auf.
-           Es trägt in dieselbe Liste ein wie das Newsletter-Formular weiter unten — eine Liste, ein
-           Kennzeichen, eine Abmeldung. -->
-      <div class="startmail" id="startmail" hidden>
-        <form action="https://tf125fca5.emailsys1a.net/238/9119/938578f21b/subscribe/form.html" method="post" target="rm_iframe" novalidate>
-          <input type="email" name="email" autocomplete="email" required placeholder="Email" aria-label="Email" aria-describedby="sm-err">
-          <button type="submit">Let me know</button>
-        </form>
-        <p class="sm-err" id="sm-err" role="alert" hidden>Please enter a valid email address.</p>
-        <p class="sm-ok" id="sm-done" role="status" hidden>An email is on its way. Confirm it, and you’ll hear from us at launch.</p>
-        <p class="fine">We’ll write when it’s ready. After that, about once a month. Unsubscribe anytime, details in the <a class="link" href="datenschutz-en.html">privacy policy</a>.</p>
-      </div>
+      <!-- später: Kaufen
+           T144: Bis dahin führt der Knopf auf die Verkaufsseite statt in einen Warenkorb; die
+           Anmeldung steht nur noch dort. Die Kennung bleibt cartbtn, daran hängt das
+           Umami-Ereignis bestellen_click. -->
+      <a class="btn rand zum-kakao" id="cartbtn" href="kakao-en.html">To the cocoa <span class="arw">→</span></a>
       <p class="small soft nb">No subscription. Reorder whenever you like.</p>
       <!-- T141: Kicker über dem Löffelbild, im Stil der Verkaufsseiten. Der Abstand, der bisher über
            der figure stand, steht jetzt über ihm; zum Bild bleiben die 20px, die jeder Kicker der
@@ -1537,30 +1514,5 @@ Hero, momente-Liste, sc-zeit: unverändert (E2).
   })();
 </script>
 
-<!-- T123 Startmail: Technik wie beim Newsletter — Prüfung im Browser, POST ins unsichtbare iframe.
-     T124: dieselbe Liste wie der Newsletter, darum auch dasselbe Umami-Ereignis (newsletter_submit),
-     nur mit eigener Quelle. Es bleibt bei den sechs Ereignissen aus T59. -->
-<script>
-  (function(){
-    var knopf=document.getElementById('cartbtn'), box=document.getElementById('startmail');
-    if(!knopf||!box)return;
-    var f=box.querySelector('form'), i=f.querySelector('input[name="email"]'),
-        err=document.getElementById('sm-err'), ok=document.getElementById('sm-done');
-    var RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-    knopf.addEventListener('click',function(){
-      var auf=box.hidden;
-      box.hidden=!auf;
-      knopf.setAttribute('aria-expanded',auf?'true':'false');
-      if(auf)i.focus();
-    });
-    f.addEventListener('submit',function(e){
-      var v=(i.value||'').trim();
-      if(!RE.test(v)){e.preventDefault();err.hidden=false;i.setAttribute('aria-invalid','true');i.focus();return;}
-      i.value=v;err.hidden=true;i.removeAttribute('aria-invalid');
-      try{if(window.umami&&typeof umami.track==='function')umami.track('newsletter_submit',{source:'index-en-start'});}catch(x){}
-      setTimeout(function(){f.hidden=true;ok.hidden=false;},0);
-    });
-  })();
-</script>
 </body>
 </html>

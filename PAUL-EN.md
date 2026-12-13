@@ -138,6 +138,14 @@ Neue EN-Sätze T143 (Arbeitsfassung, bitte prüfen):
 – index-en, unter dem Löffelbild: neuer Knopf „To the scoop" (Rand-Variante, Ziel loeffel-en.html).
   Die Bildunterschrift des Löffels verliert dafür ihren Pfeil.
 
+Neue EN-Sätze T144 (Arbeitsfassung, bitte prüfen):
+– index-en, Bestellbereich: Der Knopf „Let me know when it's ready." entfällt. An seiner Stelle steht
+  „To the cocoa" und führt auf kakao-en.html — wie „To the scoop" auf loeffel-en.html.
+– Damit entfallen auf der Startseite auch das Anmeldefeld und seine Zeilen („Please enter a valid
+  email address.", „An email is on its way. …", „We'll write when it's ready. …", Knopf „Let me
+  know"). Auf kakao-en.html und loeffel-en.html stehen sie unverändert weiter.
+– „No subscription. Reorder whenever you like." bleibt.
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

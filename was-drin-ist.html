@@ -542,6 +542,7 @@
   @media(max-width:767px){
     .zutaten-index:not(.seite){display:block;white-space:normal;line-height:1.8}
     .zutaten-index:not(.seite) a,.zutaten-index:not(.seite) .dot{display:none}
+    .zutaten-index:not(.seite) a[href="#entwicklungsnotizen"],
     .zutaten-index:not(.seite) a[href="#nicht-drin"],
     .zutaten-index:not(.seite) a[href="#formuliert"],
     .zutaten-index:not(.seite) a[href="#herstellung"]{display:block;border-bottom:0;padding-bottom:0}
@@ -666,6 +667,17 @@
     .zutaten-index.seite a.aktiv::before{content:"";position:absolute;left:-14px;top:50%;margin-top:-3px;
       width:6px;height:6px;border-radius:50%;background:var(--akzent)}
   }
+  /* ---------- T150: Fließtext über der Tabelle, Entwicklungsnotizen ---------- */
+  /* Seit T150 steht in jedem Zutaten-Abschnitt der Fließtext über der Detailtabelle. Die Tabelle
+     braucht darüber etwas mehr Luft als zuvor unter der Überschrift. */
+  .zutat .lead + .spec{margin-top:clamp(28px,3vw,36px)}
+  /* Entwicklungsnotizen: Stichwort als eigene Zeile in Tinte und normaler Stärke, der Satz darunter
+     gedämpft wie in „Was nicht drin ist". Abstand zwischen den Einträgen wie zwischen den Absätzen
+     des Einstiegs. Keine Karten, keine Linien, keine Zeichen. */
+  .notizen{margin:clamp(30px,4vw,48px) 0 0;font-size:clamp(16.5px,1.3vw,18.5px);line-height:1.6}
+  .notizen > div + div{margin-top:18px}
+  .notizen dt{color:var(--ink);font-weight:400}
+  .notizen dd{margin:0;color:var(--ink-soft);text-wrap:pretty}
   /* T1.2: Reicht auf 390 der Platz für Ort · Zeit nicht, wandert „Bestellen" ins Menü (steht dort in #mainnav).
      „EN ≡" bleibt. Die Ortszeit hat Vorrang. Die Klasse setzt das Script. */
   .bar.ohne-bestellen .menu > a:first-child,.bar.ohne-bestellen .menu > a:first-child + .dot{display:none}
@@ -822,6 +834,7 @@
     <a href="#kokosmilchpulver">Kokosmilchpulver</a> <span class="dot">·</span>
     <a href="#bourbon-vanille">Bourbon-Vanille</a> <span class="dot">·</span>
     <a href="#salz">Salz</a> <span class="dot">·</span>
+    <a href="#entwicklungsnotizen">Entwicklungsnotizen</a> <span class="dot">·</span>
     <a href="#nicht-drin">Was nicht drin ist</a> <span class="dot">·</span>
     <a href="#herstellung">Herstellung</a>
   </nav>
@@ -857,6 +870,10 @@
 
 <section class="zutat narrow" id="magnesium">
   <h2 class="reveal">Magnesium</h2>
+  <p class="lead reveal">Die Zahlen auf Magnesiumverpackungen können ziemlich verwirrend sein.</p>
+  <p class="lead reveal">Eine Portion enthält 553&#8239;mg Magnesiumbisglycinat und 900&#8239;mg Magnesiumtaurat. Zusammen ergeben sie 150&#8239;mg tatsächliches Magnesium.</p>
+  <p class="lead reveal">Auf die letzte Zahl kommt es an.</p>
+  <p class="lead reveal">Magnesium trägt zu einer normalen Funktion des Nervensystems und zur normalen psychischen Funktion bei.</p>
   <dl class="spec reveal">
     <div><dt>Was</dt><dd>Magnesium, zwei organische Verbindungen</dd></div>
     <div><dt>Form</dt><dd>553&#8239;mg Bisglycinat + 900&#8239;mg Taurat</dd></div>
@@ -864,12 +881,11 @@
     <div><dt>Herkunft</dt><dd><span class="ph">[Spezifikation]</span></dd></div>
     <div><dt>Geprüft auf</dt><dd><span class="ph">[Schwermetalle, Mikrobiologie — Analyse]</span></dd></div>
   </dl>
-  <p class="lead reveal">553&#8239;mg Magnesiumbisglycinat und 900&#8239;mg Magnesiumtaurat. Zusammen 150&#8239;mg elementares Magnesium, 40 Prozent des Tagesreferenzwerts.</p>
-  <p class="lead reveal">Magnesium trägt zu einer normalen Funktion des Nervensystems und zur normalen psychischen Funktion bei.</p>
 </section>
 
 <section class="zutat narrow" id="l-theanin">
   <h2 class="reveal"><span class="wort">L-Theanin</span></h2>
+  <p class="lead reveal">167&#8239;mg Grüntee-Extrakt, standardisiert auf 60 Prozent <span class="wort">L-Theanin</span>. Das ergibt 100&#8239;mg <span class="wort">L-Theanin</span> pro Portion.</p>
   <dl class="spec reveal">
     <div><dt>Was</dt><dd><span class="wort">L-Theanin</span>, Aminosäure aus grünem Tee</dd></div>
     <div><dt>Form</dt><dd>Grüntee-Extrakt, 167&#8239;mg</dd></div>
@@ -879,11 +895,11 @@
     <div><dt>Herkunft</dt><dd><span class="ph">[Spezifikation]</span></dd></div>
     <div><dt>Geprüft auf</dt><dd><span class="ph">[Koffeinrestgehalt, Schwermetalle, Pestizide — Analyse]</span></dd></div>
   </dl>
-  <p class="lead reveal">167&#8239;mg Grüntee-Extrakt, standardisiert auf 60 Prozent <span class="wort">L-Theanin</span>. Das ergibt 100&#8239;mg <span class="wort">L-Theanin</span> pro Portion.</p>
 </section>
 
 <section class="zutat narrow" id="phosphatidylserin">
   <h2 class="reveal">Phosphatidyl&shy;serin</h2>
+  <p class="lead reveal">SunPS®: ein auf 70 Prozent Phosphatidylserin standardisierter Rohstoff aus Sonnenblume. 100&#8239;mg Rohstoff liefern 70&#8239;mg Phosphatidylserin.</p>
   <dl class="spec reveal">
     <div><dt>Was</dt><dd>Phosphatidylserin, Phospholipid</dd></div>
     <div><dt>Form</dt><dd>SunPS®, 100&#8239;mg</dd></div>
@@ -893,11 +909,11 @@
     <div><dt>Herkunft</dt><dd><span class="ph">[Spezifikation]</span></dd></div>
     <div><dt>Geprüft auf</dt><dd><span class="ph">[Allergene, Schwermetalle — Analyse]</span></dd></div>
   </dl>
-  <p class="lead reveal">SunPS®: ein auf 70 Prozent Phosphatidylserin standardisierter Rohstoff aus Sonnenblume. 100&#8239;mg Rohstoff liefern 70&#8239;mg Phosphatidylserin.</p>
 </section>
 
 <section class="zutat narrow" id="ashwagandha">
   <h2 class="reveal">Ashwagandha</h2>
+  <p class="lead reveal">Ausschließlich die Wurzel. In Bio-Qualität.</p>
   <dl class="spec reveal">
     <div><dt>Was</dt><dd>Withania somnifera, Wurzel</dd></div>
     <div><dt>Form</dt><dd>KSM-66®, Bio, Wurzelextrakt, 300&#8239;mg</dd></div>
@@ -907,25 +923,27 @@
     <div><dt>Extraktion</dt><dd><span class="ph">[Verfahren — Spezifikation]</span></dd></div>
     <div><dt>Geprüft auf</dt><dd><span class="ph">[Schwermetalle, Pestizide, Mikrobiologie — Analyse]</span></dd></div>
   </dl>
-  <p class="lead reveal">Ausschließlich die Wurzel. In Bio-Qualität.</p>
 </section>
 
 <section class="zutat narrow" id="safran">
   <h2 class="reveal">Safran</h2>
+  <p class="lead reveal">Unser Safran kommt aus Spanien. Dort wird er angebaut, von Hand geerntet und verarbeitet.</p>
+  <p class="lead reveal">Wir haben uns für einen standardisierten Extrakt namens Affron® entschieden. Damit lässt sich genau festlegen, was wir von unserem Safran erwarten. Charge für Charge.</p>
+  <p class="lead reveal">Der teuerste Posten der Formel, mit Abstand. Er ist trotzdem drin.</p>
   <dl class="spec reveal">
     <div><dt>Was</dt><dd>Crocus sativus, Blütennarben</dd></div>
     <div><dt>Form</dt><dd>Affron®, Extrakt, 28&#8239;mg</dd></div>
     <div><dt>Standardisiert</dt><dd>&gt;&nbsp;3,5&#8239;% Lepticrosalides® (ca. 0,98&#8239;mg)</dd></div>
-    <div><dt>Herkunft</dt><dd><span class="ph">[Spezifikation]</span></dd></div>
+    <div><dt>Herkunft</dt><dd>Spanien</dd></div>
     <div><dt>Extraktion</dt><dd><span class="ph">[Verfahren — Spezifikation]</span></dd></div>
     <div><dt>Geprüft auf</dt><dd><span class="ph">[Identität, Schwermetalle — Analyse]</span></dd></div>
   </dl>
-  <p class="lead reveal">28&#8239;mg Affron®, standardisiert auf mehr als 3,5 Prozent Lepticrosalides®. Das entspricht rund 0,98&#8239;mg pro Portion.</p>
-  <p class="lead reveal">Der teuerste Posten der Formel, mit Abstand. Er ist trotzdem drin.</p>
 </section>
 
 <section class="zutat narrow" id="reishi">
   <h2 class="reveal">Reishi</h2>
+  <p class="lead reveal">Reishi hat einen ziemlich eigenen Geschmack.</p>
+  <p class="lead reveal">Das wissen wir, weil wir uns erstaunlich lange damit beschäftigt haben, wie viel davon man schmecken sollte.</p>
   <dl class="spec reveal">
     <div><dt>Was</dt><dd>Ganoderma lucidum, Fruchtkörper</dd></div>
     <div><dt>Form</dt><dd>Fruchtkörperextrakt, 1.000&#8239;mg</dd></div>
@@ -935,22 +953,23 @@
     <div><dt>Anbau</dt><dd><span class="ph">[Region, Bio — Spezifikation]</span></dd></div>
     <div><dt>Geprüft auf</dt><dd><span class="ph">[Schwermetalle, Pestizide, Mikrobiologie — Analyse]</span></dd></div>
   </dl>
-  <p class="lead reveal">Ein Gramm Fruchtkörperextrakt pro Portion, standardisiert auf 30 Prozent Polysaccharide — entsprechend 300&#8239;mg.</p>
 </section>
 
 <section class="zutat narrow" id="kakao">
   <h2 class="reveal">Kakao</h2>
+  <p class="lead reveal">Ein Gramm alkalisiertes Kakaopulver pro Portion. Das ist der Ausgangspunkt für Farbe und Geschmack in der Musterentwicklung.</p>
   <dl class="spec reveal">
     <div><dt>Was</dt><dd>Theobroma cacao, Kakaopulver</dd></div>
     <div><dt>Form</dt><dd>alkalisiert, 10–12&#8239;% Fett, 1.000&#8239;mg</dd></div>
     <div><dt>Herkunft</dt><dd><span class="ph">[Land — Spezifikation]</span></dd></div>
     <div><dt>Geprüft auf</dt><dd><span class="ph">[Cadmium, Mikrobiologie — Analyse]</span></dd></div>
   </dl>
-  <p class="lead reveal">Ein Gramm alkalisiertes Kakaopulver pro Portion. Das ist der Ausgangspunkt für Farbe und Geschmack in der Musterentwicklung.</p>
 </section>
 
 <section class="zutat narrow" id="glycin">
   <h2 class="reveal">Glycin</h2>
+  <p class="lead reveal">1.401&#8239;mg des 98,5-prozentigen Rohstoffs ergeben rund 1.380&#8239;mg Glycin pro Portion.</p>
+  <p class="lead reveal">Wir wollten keinen Zucker und keine Süßstoffe — Glycin schmeckt von Natur aus leicht süß.</p>
   <dl class="spec reveal">
     <div><dt>Was</dt><dd>Glycin, Aminosäure</dd></div>
     <div><dt>Form</dt><dd>1.401&#8239;mg Rohstoff, 98,5&#8239;%</dd></div>
@@ -958,23 +977,22 @@
     <div><dt>Funktion</dt><dd>Süße</dd></div>
     <div><dt>Herkunft</dt><dd><span class="ph">[Spezifikation]</span></dd></div>
   </dl>
-  <p class="lead reveal">1.401&#8239;mg des 98,5-prozentigen Rohstoffs ergeben rund 1.380&#8239;mg Glycin pro Portion.</p>
-  <p class="lead reveal">Wir wollten keinen Zucker und keine Süßstoffe — Glycin schmeckt von Natur aus leicht süß.</p>
 </section>
 
 <section class="zutat narrow" id="kokosmilchpulver">
   <h2 class="reveal">Kokosmilchpulver</h2>
+  <p class="lead reveal">200&#8239;mg Kokosmilchpulver pro Portion. Es ist für die Textur vorgesehen; wie es sich sensorisch in der fertigen Mischung verhält, zeigt die Musterentwicklung. <span class="ph">[Spezifikation prüfen: Trägerstoffe, weitere Bestandteile.]</span></p>
   <dl class="spec reveal">
     <div><dt>Was</dt><dd>Cocos nucifera, Milchpulver</dd></div>
     <div><dt>Form</dt><dd>200&#8239;mg</dd></div>
     <div><dt>Funktion</dt><dd>Textur</dd></div>
     <div><dt>Herkunft</dt><dd><span class="ph">[Spezifikation]</span></dd></div>
   </dl>
-  <p class="lead reveal">200&#8239;mg Kokosmilchpulver pro Portion. Es ist für die Textur vorgesehen; wie es sich sensorisch in der fertigen Mischung verhält, zeigt die Musterentwicklung. <span class="ph">[Spezifikation prüfen: Trägerstoffe, weitere Bestandteile.]</span></p>
 </section>
 
 <section class="zutat narrow" id="bourbon-vanille">
   <h2 class="reveal">Bourbon-Vanille</h2>
+  <p class="lead reveal">Echte Vanille hat ein erstaunlich kompliziertes Leben hinter sich, bevor sie in einem Glas Kakao landet.</p>
   <dl class="spec reveal">
     <div><dt>Was</dt><dd>Vanilla planifolia</dd></div>
     <div><dt>Form</dt><dd>300&#8239;mg</dd></div>
@@ -982,18 +1000,29 @@
     <div><dt>Herkunft</dt><dd><span class="ph">[Spezifikation]</span></dd></div>
     <div><dt>Geprüft auf</dt><dd><span class="ph">[Mikrobiologie — Analyse]</span></dd></div>
   </dl>
-  <p class="lead reveal">300&#8239;mg Bourbon-Vanille (Vanilla planifolia) in Bio-Qualität.</p>
 </section>
 
 <section class="zutat narrow" id="salz">
   <h2 class="reveal">Salz</h2>
+  <p class="lead reveal">Kakao ohne Salz schmeckt flach.</p>
   <dl class="spec reveal">
     <div><dt>Was</dt><dd>Natriumchlorid</dd></div>
     <div><dt>Form</dt><dd>51&#8239;mg Salz, davon 20&#8239;mg Natrium.</dd></div>
     <div><dt>Funktion</dt><dd>Geschmack</dd></div>
   </dl>
-  <p class="lead reveal">51&#8239;mg Natriumchlorid pro Portion, entsprechend 20&#8239;mg Natrium. Eine kleine Menge für den Geschmack.</p>
-  <p class="lead reveal">Kakao ohne Salz schmeckt flach.</p>
+</section>
+
+<!-- T150 Entwicklungsnotizen: vier Einträge untereinander, das Stichwort als eigene Zeile, der
+     Satz darunter. Keine Karten, keine Zeitleiste, keine Zeichen, keine Linien. -->
+<section class="fs narrow" id="entwicklungsnotizen">
+  <p class="label">Entwicklungsnotizen</p>
+  <h2 class="reveal">Es hat mehr als einen Versuch gebraucht.</h2>
+  <dl class="notizen reveal">
+    <div><dt>Vanille</dt><dd>Davon war im ersten Muster ziemlich viel.</dd></div>
+    <div><dt>Süße</dt><dd>Da waren wir uns erstaunlich schnell einig. Weniger.</dd></div>
+    <div><dt>Kakao</dt><dd>Einer von uns wollte mehr. Die andere fand ihn genau richtig. Wir haben ein weiteres Muster bestellt.</dd></div>
+    <div><dt>Wasser oder Milch</dt><dd>Das überlassen wir dir.</dd></div>
+  </dl>
 </section>
 
 <section class="fs narrow" id="nicht-drin">
@@ -1042,6 +1071,7 @@
     <a href="#kokosmilchpulver">Kokosmilchpulver</a> <span class="dot">·</span>
     <a href="#bourbon-vanille">Bourbon-Vanille</a> <span class="dot">·</span>
     <a href="#salz">Salz</a> <span class="dot">·</span>
+    <a href="#entwicklungsnotizen">Entwicklungsnotizen</a> <span class="dot">·</span>
     <a href="#nicht-drin">Was nicht drin ist</a> <span class="dot">·</span>
     <a href="#herstellung">Herstellung</a>
   </nav>

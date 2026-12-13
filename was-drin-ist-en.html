@@ -542,6 +542,7 @@
   @media(max-width:767px){
     .zutaten-index:not(.seite){display:block;white-space:normal;line-height:1.8}
     .zutaten-index:not(.seite) a,.zutaten-index:not(.seite) .dot{display:none}
+    .zutaten-index:not(.seite) a[href="#entwicklungsnotizen"],
     .zutaten-index:not(.seite) a[href="#nicht-drin"],
     .zutaten-index:not(.seite) a[href="#formuliert"],
     .zutaten-index:not(.seite) a[href="#herstellung"]{display:block;border-bottom:0;padding-bottom:0}
@@ -666,6 +667,17 @@
     .zutaten-index.seite a.aktiv::before{content:"";position:absolute;left:-14px;top:50%;margin-top:-3px;
       width:6px;height:6px;border-radius:50%;background:var(--akzent)}
   }
+  /* ---------- T150: Fließtext über der Tabelle, Entwicklungsnotizen ---------- */
+  /* Seit T150 steht in jedem Zutaten-Abschnitt der Fließtext über der Detailtabelle. Die Tabelle
+     braucht darüber etwas mehr Luft als zuvor unter der Überschrift. */
+  .zutat .lead + .spec{margin-top:clamp(28px,3vw,36px)}
+  /* Entwicklungsnotizen: Stichwort als eigene Zeile in Tinte und normaler Stärke, der Satz darunter
+     gedämpft wie in „Was nicht drin ist". Abstand zwischen den Einträgen wie zwischen den Absätzen
+     des Einstiegs. Keine Karten, keine Linien, keine Zeichen. */
+  .notizen{margin:clamp(30px,4vw,48px) 0 0;font-size:clamp(16.5px,1.3vw,18.5px);line-height:1.6}
+  .notizen > div + div{margin-top:18px}
+  .notizen dt{color:var(--ink);font-weight:400}
+  .notizen dd{margin:0;color:var(--ink-soft);text-wrap:pretty}
   /* T1.2: Reicht auf 390 der Platz für Ort · Zeit nicht, wandert „Bestellen" ins Menü (steht dort in #mainnav).
      „EN ≡" bleibt. Die Ortszeit hat Vorrang. Die Klasse setzt das Script. */
   .bar.ohne-bestellen .menu > a:first-child,.bar.ohne-bestellen .menu > a:first-child + .dot{display:none}
@@ -822,6 +834,7 @@
     <a href="#kokosmilchpulver">Coconut milk powder</a> <span class="dot">·</span>
     <a href="#bourbon-vanille">Bourbon vanilla</a> <span class="dot">·</span>
     <a href="#salz">Salt</a> <span class="dot">·</span>
+    <a href="#entwicklungsnotizen">Formulation notes</a> <span class="dot">·</span>
     <a href="#nicht-drin">What’s not in it</a> <span class="dot">·</span>
     <a href="#herstellung">Manufacturing</a>
   </nav>
@@ -857,6 +870,10 @@
 
 <section class="zutat narrow" id="magnesium">
   <h2 class="reveal">Magnesium</h2>
+  <p class="lead reveal">The numbers on magnesium labels can be rather confusing.</p>
+  <p class="lead reveal">One serving contains 553&#8239;mg of magnesium bisglycinate and 900&#8239;mg of magnesium taurate. Together, they provide 150&#8239;mg of actual magnesium.</p>
+  <p class="lead reveal">That last number is the one to look at.</p>
+  <p class="lead reveal">Magnesium contributes to normal functioning of the nervous system and to normal psychological function.</p>
   <dl class="spec reveal">
     <div><dt>What</dt><dd>magnesium, two organic compounds</dd></div>
     <div><dt>Form</dt><dd>553&#8239;mg bisglycinate + 900&#8239;mg taurate</dd></div>
@@ -864,12 +881,11 @@
     <div><dt>Origin</dt><dd><span class="ph">[specification]</span></dd></div>
     <div><dt>Tested for</dt><dd><span class="ph">[heavy metals, microbiology — analysis]</span></dd></div>
   </dl>
-  <p class="lead reveal">553&#8239;mg magnesium bisglycinate and 900&#8239;mg magnesium taurate. Together 150&#8239;mg elemental magnesium, 40 per cent of the daily reference value.</p>
-  <p class="lead reveal">Magnesium contributes to normal functioning of the nervous system and to normal psychological function.</p>
 </section>
 
 <section class="zutat narrow" id="l-theanin">
   <h2 class="reveal"><span class="wort">L-Theanine</span></h2>
+  <p class="lead reveal">167&#8239;mg green tea extract, standardised to 60 per cent <span class="wort">L-theanine</span>. That gives 100&#8239;mg <span class="wort">L-theanine</span> per serving.</p>
   <dl class="spec reveal">
     <div><dt>What</dt><dd><span class="wort">L-theanine</span>, amino acid from green tea</dd></div>
     <div><dt>Form</dt><dd>green tea extract, 167&#8239;mg</dd></div>
@@ -879,11 +895,11 @@
     <div><dt>Origin</dt><dd><span class="ph">[specification]</span></dd></div>
     <div><dt>Tested for</dt><dd><span class="ph">[residual caffeine, heavy metals, pesticides — analysis]</span></dd></div>
   </dl>
-  <p class="lead reveal">167&#8239;mg green tea extract, standardised to 60 per cent <span class="wort">L-theanine</span>. That gives 100&#8239;mg <span class="wort">L-theanine</span> per serving.</p>
 </section>
 
 <section class="zutat narrow" id="phosphatidylserin">
   <h2 class="reveal">Phosphatidyl&shy;serine</h2>
+  <p class="lead reveal">SunPS®: a raw material from sunflower, standardised to 70 per cent phosphatidylserine. 100&#8239;mg of raw material provide 70&#8239;mg phosphatidylserine.</p>
   <dl class="spec reveal">
     <div><dt>What</dt><dd>phosphatidylserine, phospholipid</dd></div>
     <div><dt>Form</dt><dd>SunPS®, 100&#8239;mg</dd></div>
@@ -893,11 +909,11 @@
     <div><dt>Origin</dt><dd><span class="ph">[specification]</span></dd></div>
     <div><dt>Tested for</dt><dd><span class="ph">[allergens, heavy metals — analysis]</span></dd></div>
   </dl>
-  <p class="lead reveal">SunPS®: a raw material from sunflower, standardised to 70 per cent phosphatidylserine. 100&#8239;mg of raw material provide 70&#8239;mg phosphatidylserine.</p>
 </section>
 
 <section class="zutat narrow" id="ashwagandha">
   <h2 class="reveal">Ashwagandha</h2>
+  <p class="lead reveal">Root only. Organic.</p>
   <dl class="spec reveal">
     <div><dt>What</dt><dd>Withania somnifera, root</dd></div>
     <div><dt>Form</dt><dd>KSM-66®, organic, root extract, 300&#8239;mg</dd></div>
@@ -907,25 +923,27 @@
     <div><dt>Extraction</dt><dd><span class="ph">[process — specification]</span></dd></div>
     <div><dt>Tested for</dt><dd><span class="ph">[heavy metals, pesticides, microbiology — analysis]</span></dd></div>
   </dl>
-  <p class="lead reveal">Root only. Organic.</p>
 </section>
 
 <section class="zutat narrow" id="safran">
   <h2 class="reveal">Saffron</h2>
+  <p class="lead reveal">Our saffron comes from Spain, where it is grown, picked by hand and processed.</p>
+  <p class="lead reveal">We chose a standardised extract called Affron®. It means we can specify exactly what we expect from our saffron, batch after batch.</p>
+  <p class="lead reveal">The most expensive item in the formula, by a wide margin. It is in there anyway.</p>
   <dl class="spec reveal">
     <div><dt>What</dt><dd>Crocus sativus, stigmas</dd></div>
     <div><dt>Form</dt><dd>Affron®, extract, 28&#8239;mg</dd></div>
     <div><dt>Standardised</dt><dd>&gt;&nbsp;3.5&#8239;% Lepticrosalides® (approx. 0.98&#8239;mg)</dd></div>
-    <div><dt>Origin</dt><dd><span class="ph">[specification]</span></dd></div>
+    <div><dt>Origin</dt><dd>Spain</dd></div>
     <div><dt>Extraction</dt><dd><span class="ph">[process — specification]</span></dd></div>
     <div><dt>Tested for</dt><dd><span class="ph">[identity, heavy metals — analysis]</span></dd></div>
   </dl>
-  <p class="lead reveal">28&#8239;mg Affron®, standardised to more than 3.5 per cent Lepticrosalides®. That is around 0.98&#8239;mg per serving.</p>
-  <p class="lead reveal">The most expensive item in the formula, by a wide margin. It is in there anyway.</p>
 </section>
 
 <section class="zutat narrow" id="reishi">
   <h2 class="reveal">Reishi</h2>
+  <p class="lead reveal">Reishi has quite a distinctive taste.</p>
+  <p class="lead reveal">We know this because we’ve spent a considerable amount of time deciding how much of it we wanted to taste.</p>
   <dl class="spec reveal">
     <div><dt>What</dt><dd>Ganoderma lucidum, fruiting body</dd></div>
     <div><dt>Form</dt><dd>fruiting body extract, 1,000&#8239;mg</dd></div>
@@ -935,22 +953,23 @@
     <div><dt>Cultivation</dt><dd><span class="ph">[region, organic — specification]</span></dd></div>
     <div><dt>Tested for</dt><dd><span class="ph">[heavy metals, pesticides, microbiology — analysis]</span></dd></div>
   </dl>
-  <p class="lead reveal">One gram of fruiting body extract per serving, standardised to 30 per cent polysaccharides — equivalent to 300&#8239;mg.</p>
 </section>
 
 <section class="zutat narrow" id="kakao">
   <h2 class="reveal">Cocoa</h2>
+  <p class="lead reveal">One gram of alkalised cocoa powder per serving. That is the starting point for colour and taste in sample development.</p>
   <dl class="spec reveal">
     <div><dt>What</dt><dd>Theobroma cacao, cocoa powder</dd></div>
     <div><dt>Form</dt><dd>alkalised, 10–12&#8239;% fat, 1,000&#8239;mg</dd></div>
     <div><dt>Origin</dt><dd><span class="ph">[country — specification]</span></dd></div>
     <div><dt>Tested for</dt><dd><span class="ph">[cadmium, microbiology — analysis]</span></dd></div>
   </dl>
-  <p class="lead reveal">One gram of alkalised cocoa powder per serving. That is the starting point for colour and taste in sample development.</p>
 </section>
 
 <section class="zutat narrow" id="glycin">
   <h2 class="reveal">Glycine</h2>
+  <p class="lead reveal">1,401&#8239;mg of the 98.5 per cent raw material give around 1,380&#8239;mg glycine per serving.</p>
+  <p class="lead reveal">We did not want sugar or sweeteners — glycine tastes naturally a little sweet.</p>
   <dl class="spec reveal">
     <div><dt>What</dt><dd>glycine, amino acid</dd></div>
     <div><dt>Form</dt><dd>1,401&#8239;mg raw material, 98.5&#8239;%</dd></div>
@@ -958,23 +977,22 @@
     <div><dt>Function</dt><dd>sweetness</dd></div>
     <div><dt>Origin</dt><dd><span class="ph">[specification]</span></dd></div>
   </dl>
-  <p class="lead reveal">1,401&#8239;mg of the 98.5 per cent raw material give around 1,380&#8239;mg glycine per serving.</p>
-  <p class="lead reveal">We did not want sugar or sweeteners — glycine tastes naturally a little sweet.</p>
 </section>
 
 <section class="zutat narrow" id="kokosmilchpulver">
   <h2 class="reveal">Coconut milk powder</h2>
+  <p class="lead reveal">200&#8239;mg coconut milk powder per serving. It is intended for texture; how it behaves sensorially in the finished mix will show in sample development. <span class="ph">[check specification: carriers, further components.]</span></p>
   <dl class="spec reveal">
     <div><dt>What</dt><dd>Cocos nucifera, milk powder</dd></div>
     <div><dt>Form</dt><dd>200&#8239;mg</dd></div>
     <div><dt>Function</dt><dd>texture</dd></div>
     <div><dt>Origin</dt><dd><span class="ph">[specification]</span></dd></div>
   </dl>
-  <p class="lead reveal">200&#8239;mg coconut milk powder per serving. It is intended for texture; how it behaves sensorially in the finished mix will show in sample development. <span class="ph">[check specification: carriers, further components.]</span></p>
 </section>
 
 <section class="zutat narrow" id="bourbon-vanille">
   <h2 class="reveal">Bourbon vanilla</h2>
+  <p class="lead reveal">Real vanilla has a surprisingly complicated life before it ends up in a glass of cocoa.</p>
   <dl class="spec reveal">
     <div><dt>What</dt><dd>Vanilla planifolia</dd></div>
     <div><dt>Form</dt><dd>300&#8239;mg</dd></div>
@@ -982,18 +1000,29 @@
     <div><dt>Origin</dt><dd><span class="ph">[specification]</span></dd></div>
     <div><dt>Tested for</dt><dd><span class="ph">[microbiology — analysis]</span></dd></div>
   </dl>
-  <p class="lead reveal">300&#8239;mg Bourbon vanilla (Vanilla planifolia), organic.</p>
 </section>
 
 <section class="zutat narrow" id="salz">
   <h2 class="reveal">Salt</h2>
+  <p class="lead reveal">Cocoa without salt tastes flat.</p>
   <dl class="spec reveal">
     <div><dt>What</dt><dd>sodium chloride</dd></div>
     <div><dt>Form</dt><dd>51&#8239;mg salt, of which 20&#8239;mg sodium.</dd></div>
     <div><dt>Function</dt><dd>taste</dd></div>
   </dl>
-  <p class="lead reveal">51&#8239;mg sodium chloride per serving, equivalent to 20&#8239;mg sodium. A small amount for taste.</p>
-  <p class="lead reveal">Cocoa without salt tastes flat.</p>
+</section>
+
+<!-- T150 Entwicklungsnotizen: vier Einträge untereinander, das Stichwort als eigene Zeile, der
+     Satz darunter. Keine Karten, keine Zeitleiste, keine Zeichen, keine Linien. -->
+<section class="fs narrow" id="entwicklungsnotizen">
+  <p class="label">Formulation notes</p>
+  <h2 class="reveal">It took more than one attempt.</h2>
+  <dl class="notizen reveal">
+    <div><dt>Vanilla</dt><dd>There was rather a lot of it in the first sample.</dd></div>
+    <div><dt>Sweetness</dt><dd>We agreed on this one remarkably quickly. Less.</dd></div>
+    <div><dt>Cocoa</dt><dd>One of us wanted more. The other thought it was absolutely fine. We ordered another sample.</dd></div>
+    <div><dt>Water or milk</dt><dd>We’ve decided to leave that one to you.</dd></div>
+  </dl>
 </section>
 
 <section class="fs narrow" id="nicht-drin">
@@ -1042,6 +1071,7 @@
     <a href="#kokosmilchpulver">Coconut milk powder</a> <span class="dot">·</span>
     <a href="#bourbon-vanille">Bourbon vanilla</a> <span class="dot">·</span>
     <a href="#salz">Salt</a> <span class="dot">·</span>
+    <a href="#entwicklungsnotizen">Formulation notes</a> <span class="dot">·</span>
     <a href="#nicht-drin">What’s not in it</a> <span class="dot">·</span>
     <a href="#herstellung">Manufacturing</a>
   </nav>

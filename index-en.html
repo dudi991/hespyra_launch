@@ -586,10 +586,27 @@
      Papierton der Seite, und es gibt keine Fläche, die heller oder dunkler stehen könnte. */
   .produkt .loeffel .photo{aspect-ratio:1448/1086;background:transparent}
   .produkt .loeffel{width:60%;padding-top:48px}
+  /* T140: Unter 768px steht die Überschrift vor dem Bild. Die Reihenfolge ergibt sich aus dem
+     Quelltext, nicht aus einem order — die rechte Spalte ist dafür in .kopf und .kauf geteilt und
+     das Bild steht dazwischen. Der Preis verliert dort seinen eigenen Abstand nach oben; zwischen
+     den drei Blöcken steht der Reihenabstand der Reihe, wie zwischen Bild und Text zuvor.
+     Zwischen 768 und 860px bleibt es bei der alten Reihenfolge — dort und nur dort steht ein order. */
+  @media(max-width:859px){
+    .produkt .kauf > :first-child{margin-top:0}
+  }
+  @media(min-width:768px) and (max-width:859px){
+    .produkt .objekte{order:-1}
+  }
   @media(min-width:860px){
     /* Beide Unterkanten auf einer Linie: beide Spalten füllen die Reihenhöhe, Beutel und Löffel sitzen
        jeweils unten, die Bildunterschriften liegen damit auf einer Grundlinie. */
     .produkt .row{align-items:stretch}
+    /* T140: Das Bild steht links über beide Zeilen, Kopf und Kauf rechts untereinander. Die zweite
+       Zeile nimmt den Rest der Höhe (1fr), damit der Löffel wie bisher unten sitzt. */
+    .produkt .row{grid-template-rows:auto 1fr}
+    .produkt .objekte{grid-row:1/3}
+    .produkt .kopf{grid-row:1}
+    .produkt .kauf{grid-row:2}
     /* T131: Der Anker steht zwischen figure und ihren beiden Teilen. Die Zeilenaufteilung sitzt
        darum an ihm; die figure reicht nur noch die Reihenhöhe durch. */
     .produkt .beutel{display:grid;height:100%}
@@ -1165,12 +1182,18 @@
 <section class="produkt col" id="produkt">
   <p class="label">Order</p>
   <div class="row g12">
+    <!-- T140: Die rechte Spalte steht in zwei Teilen, dazwischen das Produktbild. Damit ist die
+         Reihenfolge im Quelltext die mobile — Überschrift, Zeile, Bild, Preis, Knopf, Hinweis,
+         Löffel — und Vorleseprogramme lesen sie so, wie sie dasteht. Ab 860px setzt das CSS die
+         beiden Teile wieder in die rechte Spalte, das Bild in die linke. -->
+    <div class="text kopf c7-12">
+      <h2>30&nbsp;evenings.<br>Tuesdays count.</h2>
+      <p class="lead">Tin <span class="dot">·</span> <span class="mono">180&#8239;g</span> <span class="dot">·</span> <span class="mono">6&#8239;g</span> per evening</p>
+    </div>
     <div class="objekte c1-5">
       <figure class="beutel reveal"><a href="kakao-en.html"><div class="photo"><img src="img/beutel-frei.webp" width="792" height="1059" alt="The tin. Black, with the wordmark." decoding="async" loading="lazy"></div><p class="cap"><span class="t">Tin <span class="dot">·</span> 180&#8239;g →</span></p></a></figure>
     </div>
-    <div class="text c7-12">
-      <h2>30&nbsp;evenings.<br>Tuesdays count.</h2>
-      <p class="lead">Tin <span class="dot">·</span> <span class="mono">180&#8239;g</span> <span class="dot">·</span> <span class="mono">6&#8239;g</span> per evening</p>
+    <div class="text kauf c7-12">
       <p class="preis">€79</p>
       <!-- Preisangaben rechtlich offen -->
       <p class="grundpreis">€2.63 per evening <span class="dot">·</span> €438.89&#8239;/&#8239;kg</p>

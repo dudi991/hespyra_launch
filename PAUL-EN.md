@@ -162,6 +162,17 @@ Neue EN-Sätze T146 (Arbeitsfassung, bitte prüfen):
   the sugar is." wird „If you like it sweeter, sweeten it." (DE „Wer es süßer mag, süßt nach.").
   Die Zeile davor bleibt: „No added sugar, no sweeteners. On purpose."
 
+Neue EN-Sätze T147 (Arbeitsfassung, bitte prüfen):
+– index-en, Hero, dritte kleine Zeile als Textlink: „Let me know when it’s ready. →" (DE „Noch
+  nicht zu haben. Eine Mail, wenn doch. →"). Wortgleich mit dem Knopf auf kakao-en.html seit T122 —
+  hier steht derselbe Satz nur als Link statt als Knopf. Neu zu prüfen ist nichts.
+– Das Feld darunter übernimmt die Zeilen von kakao-en.html unverändert: Platzhalter „Email", Knopf
+  „Let me know", „Please enter a valid email address.", „An email is on its way. Confirm it, and
+  you’ll hear from us at launch.", „We’ll write when it’s ready. After that, about once a month.
+  Unsubscribe anytime, details in the privacy policy."
+– Damit stehen diese Zeilen seit T144 wieder auf der Startseite, jetzt im Hero statt im
+  Bestellbereich.
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

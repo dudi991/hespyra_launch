@@ -355,6 +355,50 @@
   .hero .hero-what-sub{max-width:34ch;margin:.4em 0 0;font-weight:400;font-size:18px;line-height:1.45;hyphens:manual}
   .hero .cap{max-width:var(--col);margin:12px auto 0;padding:0 var(--gap)}
 
+  /* ---------- T147: Startmail im Hero ---------- */
+  /* Die dritte kleine Zeile steht im Quelltext hinter dem Fotofeld (.full) und nicht im Textraster
+     darin. Grund: Ab 768px hängt der Textblock an der Unterkante des Fotos (bottom:0) und .full
+     schneidet ab, was über seinen Rand hinausragt. Eine Zeile mehr im Block schöbe Überschrift und
+     Glas nach oben, das aufgeklappte Feld wäre abgeschnitten. Hinter .full wächst der Hero nach
+     unten: Überschrift, Glas, Lead und Resolver stehen still, der folgende Abschnitt rückt nach,
+     nichts überdeckt etwas. Die Zeile holt sich den unteren Innenabstand des Textblocks als
+     negativen Außenabstand zurück — so ist ihr Abstand nach oben derselbe wie der zwischen den
+     beiden Zeilen darüber. */
+  .hero .heromail{max-width:var(--col);margin:calc(30px - clamp(48px,6vw,80px)) auto 0;padding:0 var(--gap);
+    font-size:clamp(20px,1.9vw,24px);line-height:1.3;letter-spacing:-.01em}
+  /* Der untere Innenabstand des Textblocks steht jetzt am Hero: so liegt er unter der neuen Zeile
+     statt über ihr, und der Abstand zum folgenden Abschnitt bleibt derselbe wie zuvor. */
+  .hero{padding-bottom:clamp(48px,6vw,80px)}
+  @media(max-width:600px){.hero .heromail{font-size:20px}}
+  /* Unter 768px steht der Textblock im Fluss; der Abstand nach oben beträgt dort 12px wie zwischen
+     den beiden Zeilen darüber. Diese Regeln stehen beim T28.1-Block weiter unten, weil dessen
+     Innenabstand am Textblock sonst später käme und gewänne. */
+  /* Der Link ist ein Knopf, sieht aber aus wie die übrigen Textlinks: Unterstrich aus ::after, bei
+     Zeiger und Tastaturfokus Safran. Die Schriftgröße erbt er von .heromail. */
+  .hero .heromail .aufklapp{display:inline-block;position:relative;margin:0;padding:0 0 2px;border:0;
+    background:transparent;font:inherit;letter-spacing:inherit;color:var(--ink);text-align:left;cursor:pointer;
+    transition:color .15s ease}
+  .hero .heromail .aufklapp::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+    background:var(--ink);transition:background .3s var(--ease)}
+  .hero .heromail .aufklapp:hover,.hero .heromail .aufklapp:focus-visible{color:var(--akzent)}
+  .hero .heromail .aufklapp:hover::after,
+  .hero .heromail .aufklapp:focus-visible::after{background:currentColor}
+  .hero .heromail .aufklapp .arw{display:inline-block;transition:transform .35s var(--ease)}
+  .hero .heromail .aufklapp:hover .arw{transform:translateX(4px)}
+  /* Feld, Linie und Zeilen wie auf kakao.html (T123/T124), nur höchstens so breit wie die Textspalte
+     des Heros. */
+  .startmail{margin-top:20px;max-width:min(460px,100%)}
+  .startmail form{display:flex;gap:0;border-bottom:1px solid var(--hair);transition:border-color .3s var(--ease)}
+  .startmail form:focus-within{border-color:var(--ink)}
+  .startmail input{flex:1;border:0;background:transparent;padding:12px 0;font:inherit;font-size:16px;letter-spacing:-.005em}
+  .startmail input:focus{outline:0}
+  .startmail input::placeholder{color:#a8a69d}
+  .startmail button{border:0;background:transparent;font:inherit;font-size:16px;font-weight:500;letter-spacing:-.005em;
+    cursor:pointer;padding:12px 0 12px 18px;color:var(--ink);white-space:nowrap}
+  .startmail .sm-err{font-size:14px;line-height:1.45;color:var(--ink);margin:8px 0 0}
+  .startmail .sm-ok{font-size:15px;line-height:1.45;color:var(--ink);margin:14px 0 0}
+  .startmail .fine{font-size:13px;line-height:1.45;color:var(--ink-soft);margin:14px 0 0}
+
   /* ---------- 2 WELT: ein Streifen aus vier Quadraten ---------- */
   .welt h2{max-width:none}
   .welt .grid{display:grid;gap:var(--gap);margin-top:clamp(32px,4vw,48px)}   /* T7.5: Kachelabstand --gap in beide Richtungen */
@@ -877,7 +921,11 @@
      unten Standard-Section-Abstand. Das Navy-Band folgt ohne eigenen Abstand. */
   @media(max-width:767px){
     .hero .photo{display:none}
-    .hero .text{position:relative;min-height:auto;padding-top:calc(.579 * .70 * var(--hero-h) + 24px + var(--gap));padding-bottom:var(--raum-mit)}
+    .hero .text{position:relative;min-height:auto;padding-top:calc(.579 * .70 * var(--hero-h) + 24px + var(--gap));padding-bottom:0}
+    /* T147: Der untere Innenabstand steht jetzt am Hero statt am Textblock — so liegt er unter der
+       neuen dritten Zeile statt über ihr, und der Abstand zum Navy-Band bleibt derselbe. */
+    .hero{padding-bottom:var(--raum-mit)}
+    .hero .heromail{margin-top:12px}
     section.wahrheit{margin-top:0}
   }
   /* T29 Hero ≤640px: Luft von unten nach oben verschoben. Hero oben 64px (T36), unten 48px (statt --raum-mit am Textblock).
@@ -1102,6 +1150,22 @@
           <p class="hero-what">For the moment before.</p>
         </div>
       </div>
+    </div>
+  </div>
+  <!-- T147: Dritte kleine Zeile des Heros — ein Textlink, kein Knopf. Er klappt dasselbe Feld auf wie
+       der Knopf auf kakao-en.html: dieselbe rapidmail-Liste, dieselben Hinweise. Ausgezeichnet als <button>,
+       weil er nichts öffnet, sondern aufklappt (aria-expanded, aria-controls). Warum der Block hinter dem
+       Fotofeld steht und nicht im Textraster darin, steht im CSS bei .hero .heromail. -->
+  <div class="heromail">
+    <button type="button" class="aufklapp" id="heromailbtn" aria-expanded="false" aria-controls="startmail">Let me know when it&#8217;s ready. <span class="arw">&#8594;</span></button>
+    <div class="startmail" id="startmail" hidden>
+      <form action="https://tf125fca5.emailsys1a.net/238/9119/938578f21b/subscribe/form.html" method="post" target="rm_iframe" novalidate>
+        <input type="email" name="email" autocomplete="email" required placeholder="Email" aria-label="Email" aria-describedby="sm-err">
+        <button type="submit">Let me know</button>
+      </form>
+      <p class="sm-err" id="sm-err" role="alert" hidden>Please enter a valid email address.</p>
+      <p class="sm-ok" id="sm-done" role="status" hidden>An email is on its way. Confirm it, and you&#8217;ll hear from us at launch.</p>
+      <p class="fine">We&#8217;ll write when it&#8217;s ready. After that, about once a month. Unsubscribe anytime, details in the <a class="link" href="datenschutz-en.html">privacy policy</a>.</p>
     </div>
   </div>
   <!-- Bildunterschrift bis zum echten Foto auskommentiert (ein Render hat keinen Ort und keine Uhrzeit).
@@ -1376,7 +1440,9 @@
     },{passive:true});
   })();
 
-  // T59 Umami: genau sechs Ereignisse. Jeder Aufruf hinter if(window.umami), nichts läuft ohne das Script.
+  // T59 Umami: sechs Ereignisse. Jeder Aufruf hinter if(window.umami), nichts läuft ohne das Script.
+  // T147: Dazu kommen die beiden Ereignisse des Startmail-Felds im Hero; sie stehen in dessen
+  // eigenem Script am Fuß der Seite.
   (function(){
     function t(name,daten){try{if(window.umami)umami.track(name,daten);}catch(e){}}
     var cart=document.getElementById('cartbtn');
@@ -1499,6 +1565,33 @@ head/og:title | HESPYRA | HESPYRA — For the moment before. | HESPYRA
 Hero, momente-Liste, sc-zeit: unverändert (E2).
 -->
 <iframe name="rm_iframe" id="rm_iframe" title="rapidmail" style="position:absolute;width:0;height:0;border:0;left:-9999px" aria-hidden="true"></iframe>
+
+<!-- T147 Startmail im Hero: Technik wie auf kakao.html — Prüfung im Browser, POST ins unsichtbare
+     iframe darüber, dieselbe rapidmail-Liste. Dazu zwei eigene Umami-Ereignisse, weil hier zählt, was
+     der Hero bringt: hero-startmail-klick beim Aufklappen, hero-startmail-anmeldung nach dem Absenden. -->
+<script>
+  (function(){
+    var knopf=document.getElementById('heromailbtn'), box=document.getElementById('startmail');
+    if(!knopf||!box)return;
+    var f=box.querySelector('form'), i=f.querySelector('input[name="email"]'),
+        err=document.getElementById('sm-err'), ok=document.getElementById('sm-done');
+    var RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    function t(name){try{if(window.umami&&typeof umami.track==='function')umami.track(name,{source:'index-en'});}catch(x){}}
+    knopf.addEventListener('click',function(){
+      var auf=box.hidden;
+      box.hidden=!auf;
+      knopf.setAttribute('aria-expanded',auf?'true':'false');
+      if(auf){t('hero-startmail-klick');i.focus();}
+    });
+    f.addEventListener('submit',function(e){
+      var v=(i.value||'').trim();
+      if(!RE.test(v)){e.preventDefault();err.hidden=false;i.setAttribute('aria-invalid','true');i.focus();return;}
+      i.value=v;err.hidden=true;i.removeAttribute('aria-invalid');
+      t('hero-startmail-anmeldung');
+      setTimeout(function(){f.hidden=true;ok.hidden=false;},0);
+    });
+  })();
+</script>
 
 <!-- T124: Uhrzeit der Schlusszeile. Lokale Zeit des Besuchers, zur vollen Minute nachgestellt. Setzt
      .js-uhr — ohne JavaScript bleibt die Zeile verborgen und der Satz steht allein. Die Kopfzeile hat

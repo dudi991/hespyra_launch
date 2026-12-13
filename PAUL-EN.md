@@ -173,6 +173,14 @@ Neue EN-Sätze T147 (Arbeitsfassung, bitte prüfen):
 – Damit stehen diese Zeilen seit T144 wieder auf der Startseite, jetzt im Hero statt im
   Bestellbereich.
 
+Neue EN-Sätze T148 (Arbeitsfassung, bitte prüfen) — ersetzt die Fassung aus T147:
+– index-en, Hero, dritte Zeile: Der Satz ist jetzt geteilt. „Not available yet." steht als Text
+  (DE „Noch nicht zu haben."), nur „Let me know when it’s ready →" ist der Link (DE „Eine Mail,
+  wenn doch →"). Der Punkt am Ende des Links fällt weg, der Pfeil bleibt.
+– Der Link ist damit wortgleich mit dem Knopf auf kakao-en.html seit T122, ohne den Schlusspunkt.
+– Die Zeile steht eine Stufe kleiner und gedämpft (wie die kleinen Hinweiszeilen der
+  Verkaufsseiten). Die Zeilen des Felds darunter bleiben unverändert.
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

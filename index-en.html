@@ -364,25 +364,44 @@
      nichts überdeckt etwas. Die Zeile holt sich den unteren Innenabstand des Textblocks als
      negativen Außenabstand zurück — so ist ihr Abstand nach oben derselbe wie der zwischen den
      beiden Zeilen darüber. */
-  .hero .heromail{max-width:var(--col);margin:calc(30px - clamp(48px,6vw,80px)) auto 0;padding:0 var(--gap);
-    font-size:clamp(20px,1.9vw,24px);line-height:1.3;letter-spacing:-.01em}
+  /* T148: Die Zeile ist eine Stufe kleiner als die beiden darüber und gedämpft — Größe und Farbe der
+     kleinen Hinweiszeilen auf den Verkaufsseiten (.small .soft). Der Abstand nach oben ist doppelt so
+     groß wie der zwischen den Zeilen darüber, die linke Kante steht bündig mit ihnen. */
+  .hero{--mail-luft:60px}
+  /* position:relative, weil die Zeile mit ihrem negativen Außenabstand in das Fotofeld hineinragt:
+     .full und das Fotofeld darin sind positioniert und malen sonst mit ihrem Papier-Grund über sie. */
+  .hero .heromail{max-width:var(--col);margin:calc(var(--mail-luft) - clamp(48px,6vw,80px)) auto 0;padding:0 var(--gap);
+    position:relative}
+  .hero .heromail p{margin:0}
+  /* T148, Punkt 4: Der Hero passt mitsamt der Zeile auf einen 800px hohen Bildschirm. Dafür wird das
+     Fotofeld um genau den Betrag kürzer, den Zeile und Abstand unter ihm einnehmen: der untere
+     Innenabstand des Heros hebt sich gegen den negativen Außenabstand der Zeile auf, es bleiben
+     Abstand plus Zeilenhöhe (--mail-raum). Die Luft dafür kommt über dem Glas — Überschrift und Glas
+     rücken nach oben, das Glas behält seine Größe (die rechnet weiter mit --hero-h) und die
+     Überschrift ihre Schrift. Unter 768px ist das Fotofeld ausgeblendet, dort ändert sich nichts.
+     Erst ab 860px: zwischen 768 und 859 stehen die beiden kleinen Zeilen untereinander, der Textblock
+     ist eine Zeile höher und über dem Glas bleibt kaum Luft — dort würde das Kürzen den oberen Rand
+     des Glases abschneiden. Der Hero ist in diesem Band bei niedrigen Fenstern höher als der
+     Bildschirm; das Glas bleibt ganz. */
+  @media(min-width:860px){
+    .hero{--mail-raum:calc(var(--mail-luft) + 1.55 * 14.5px)}
+    .hero .photo{height:calc(100svh - var(--bar-h) - 1px - var(--mail-raum));
+      min-height:min(640px, calc(100svh - var(--bar-h) - var(--mail-raum)))}
+  }
   /* Der untere Innenabstand des Textblocks steht jetzt am Hero: so liegt er unter der neuen Zeile
      statt über ihr, und der Abstand zum folgenden Abschnitt bleibt derselbe wie zuvor. */
   .hero{padding-bottom:clamp(48px,6vw,80px)}
-  @media(max-width:600px){.hero .heromail{font-size:20px}}
-  /* Unter 768px steht der Textblock im Fluss; der Abstand nach oben beträgt dort 12px wie zwischen
-     den beiden Zeilen darüber. Diese Regeln stehen beim T28.1-Block weiter unten, weil dessen
-     Innenabstand am Textblock sonst später käme und gewänne. */
-  /* Der Link ist ein Knopf, sieht aber aus wie die übrigen Textlinks: Unterstrich aus ::after, bei
-     Zeiger und Tastaturfokus Safran. Die Schriftgröße erbt er von .heromail. */
-  .hero .heromail .aufklapp{display:inline-block;position:relative;margin:0;padding:0 0 2px;border:0;
-    background:transparent;font:inherit;letter-spacing:inherit;color:var(--ink);text-align:left;cursor:pointer;
+  /* Unter 768px steht der Textblock im Fluss; der Abstand nach oben beträgt dort 24px. Diese Regeln
+     stehen beim T28.1-Block weiter unten, weil dessen Innenabstand am Textblock sonst später käme
+     und gewänne. */
+  /* T148: Nur „Eine Mail, wenn doch →" ist der Link; „Noch nicht zu haben." steht als Text davor.
+     Der Knopf läuft im Satz mit: Größe und Farbe wie die Zeile, echte Unterstreichung 1px mit
+     0.2em Abstand, bei Zeiger und Tastaturfokus Safran. */
+  .hero .heromail .aufklapp{display:inline;margin:0;padding:0;border:0;background:transparent;
+    font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;
+    text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;
     transition:color .15s ease}
-  .hero .heromail .aufklapp::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
-    background:var(--ink);transition:background .3s var(--ease)}
   .hero .heromail .aufklapp:hover,.hero .heromail .aufklapp:focus-visible{color:var(--akzent)}
-  .hero .heromail .aufklapp:hover::after,
-  .hero .heromail .aufklapp:focus-visible::after{background:currentColor}
   .hero .heromail .aufklapp .arw{display:inline-block;transition:transform .35s var(--ease)}
   .hero .heromail .aufklapp:hover .arw{transform:translateX(4px)}
   /* Feld, Linie und Zeilen wie auf kakao.html (T123/T124), nur höchstens so breit wie die Textspalte
@@ -925,7 +944,7 @@
     /* T147: Der untere Innenabstand steht jetzt am Hero statt am Textblock — so liegt er unter der
        neuen dritten Zeile statt über ihr, und der Abstand zum Navy-Band bleibt derselbe. */
     .hero{padding-bottom:var(--raum-mit)}
-    .hero .heromail{margin-top:12px}
+    .hero .heromail{margin-top:24px}
     section.wahrheit{margin-top:0}
   }
   /* T29 Hero ≤640px: Luft von unten nach oben verschoben. Hero oben 64px (T36), unten 48px (statt --raum-mit am Textblock).
@@ -1157,7 +1176,7 @@
        weil er nichts öffnet, sondern aufklappt (aria-expanded, aria-controls). Warum der Block hinter dem
        Fotofeld steht und nicht im Textraster darin, steht im CSS bei .hero .heromail. -->
   <div class="heromail">
-    <button type="button" class="aufklapp" id="heromailbtn" aria-expanded="false" aria-controls="startmail">Let me know when it&#8217;s ready. <span class="arw">&#8594;</span></button>
+    <p class="small soft">Not available yet. <button type="button" class="aufklapp" id="heromailbtn" aria-expanded="false" aria-controls="startmail">Let me know when it&#8217;s ready <span class="arw">&#8594;</span></button></p>
     <div class="startmail" id="startmail" hidden>
       <form action="https://tf125fca5.emailsys1a.net/238/9119/938578f21b/subscribe/form.html" method="post" target="rm_iframe" novalidate>
         <input type="email" name="email" autocomplete="email" required placeholder="Email" aria-label="Email" aria-describedby="sm-err">

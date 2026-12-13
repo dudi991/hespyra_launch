@@ -703,16 +703,15 @@
     .zutat .kurz{display:none}
     .zutat .blattknopf{display:none}
   }
-  /* Bilder in den Zutaten: kein Rahmen, keine Bildunterschrift, Einblenden wie sonst auf der Seite. */
-  .zutat .bild{margin:clamp(36px,4vw,56px) 0 0}
-  .zutat .bild[hidden]{display:none}
-  .zutat .bild .photo{aspect-ratio:3/2}
-  /* .frei = freigestelltes Bild auf Papier, Einbindung wie im Abschnitt „Kakao und echte Vanille."
-     der Startseite. */
-  .zutat .bild.frei .photo{background:var(--paper)}
-  .zutat .bild.frei .photo img{object-fit:contain;object-position:center;mix-blend-mode:multiply}
-  /* Das Porträt steht in Schwarz-Weiß. Keine neue Datei. */
-  #formuliert .photo img{filter:grayscale(1)}
+  /* T152: Keine Zutat hat ein Bild. Das Kakao-Bild und der vorbereitete Safran-Platz samt CSS sind
+     wieder raus. */
+  /* Der Löffel im Schlussblock steht ohne eigene Fläche direkt auf dem Papier: keine Kachel, kein
+     Grund, kein Beschnitt. multiply lässt den Papierrand der Fassung scoop-6g-papier.webp im
+     Seitenhintergrund verschwinden; der Schatten unter dem Löffel bleibt. */
+  .schluss .bild .photo{aspect-ratio:auto;background:none;overflow:visible}
+  .schluss .bild .photo img{position:static;width:100%;height:auto;object-fit:fill;mix-blend-mode:multiply}
+  /* Das Porträt steht in Schwarz-Weiß und etwas heller. Keine neue Datei. */
+  #formuliert .photo img{filter:grayscale(1) brightness(1.3) contrast(.95)}
   /* T1.2: Reicht auf 390 der Platz für Ort · Zeit nicht, wandert „Bestellen" ins Menü (steht dort in #mainnav).
      „EN ≡" bleibt. Die Ortszeit hat Vorrang. Die Klasse setzt das Script. */
   .bar.ohne-bestellen .menu > a:first-child,.bar.ohne-bestellen .menu > a:first-child + .dot{display:none}
@@ -976,8 +975,6 @@
   <p class="lead reveal">Unser Safran kommt aus Spanien. Dort wird er angebaut, von Hand geerntet und verarbeitet.</p>
   <p class="lead reveal">Wir haben uns für einen standardisierten Extrakt namens Affron® entschieden. Damit lässt sich genau festlegen, was wir von unserem Safran erwarten. Charge für Charge.</p>
   <p class="lead reveal">Der teuerste Posten der Formel, mit Abstand. Er ist trotzdem drin.</p>
-  <!-- T151: hidden entfernen, sobald die Datei da ist -->
-  <figure class="bild reveal" hidden><div class="photo"><img src="img/safran-makro.webp" alt="Safranfäden in Nahaufnahme" decoding="async" loading="lazy"></div></figure>
   <p class="kurz">Affron®, Extrakt <span class="dot">·</span> 28&#8239;mg</p>
   <button type="button" class="blattknopf" aria-expanded="false" aria-controls="blatt-safran">Datenblatt <span class="plus">+</span></button>
   <dl class="spec reveal" id="blatt-safran">
@@ -1010,7 +1007,6 @@
 <section class="zutat narrow" id="kakao">
   <h2 class="reveal">Kakao</h2>
   <p class="lead reveal">Ein Gramm alkalisiertes Kakaopulver pro Portion. Das ist der Ausgangspunkt für Farbe und Geschmack in der Musterentwicklung.</p>
-  <figure class="bild frei reveal"><div class="photo"><img src="img/ZubereitungNeu.webp" width="1536" height="1024" alt="Kakaopulver, Vanilleschote und Edelstahl-Löffel mit Gravur 6 g" decoding="async" loading="lazy"></div></figure>
   <p class="kurz">alkalisiert, 10–12&#8239;% Fett <span class="dot">·</span> 1.000&#8239;mg</p>
   <button type="button" class="blattknopf" aria-expanded="false" aria-controls="blatt-kakao">Datenblatt <span class="plus">+</span></button>
   <dl class="spec reveal" id="blatt-kakao">

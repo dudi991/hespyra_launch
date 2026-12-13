@@ -115,20 +115,11 @@
 /* T126: Folgt eine zweite gedämpfte Zeile, steht sie eng unter der ersten — wie im Bestellen-Abschnitt
    der Startseite (.produkt .nb + .nb). */
 .pdp .kauf .nb + .nb{margin-top:8px}
-/* T134: Am Fuß der Kaufspalte stehen Aufbewahrung und Dazu nebeneinander. Die Haarlinie darüber
-   trägt eigene Abstände — 32px über, 24px unter der Linie — und nicht den Wert, mit dem die Linie
-   über der Mengenwahl steht. Die Kicker stehen im Stil der Site, nur enger am Satz (12px statt 20px),
-   und die Sätze selbst in der Größe des Absatzes unter der h1 (.lead). */
-.pdp .kauf .hair.vor-paar{margin:32px 0 24px}
-.pdp .kauf .paar{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gap)}
-.pdp .kauf .paar .label{margin-bottom:12px}
-.pdp .kauf .paar .lead{margin:0}
-.pdp .kauf .paar .mehr{margin:22px 0 0}
-/* Unter 480px untereinander, im selben Abstand, in dem auch die Blöcke standen. */
-@media(max-width:479px){
-  .pdp .kauf .paar{grid-template-columns:1fr;row-gap:32px}
-}
-
+/* T135: Steht in einer solchen Zeile ein Verweis, gehört er zur Zeile: dieselbe Größe, dieselbe
+   gedämpfte Farbe, und auch seine Linie läuft über currentColor mit. Beim Überfahren färbt er safran
+   wie jeder Textlink (T127). */
+.pdp .kauf .nb .link{font-size:inherit}
+.pdp .kauf .nb .link::after{background:currentColor}
 /* T116 Unterer Teil: zwei Spalten wie oben. .ritual trägt sonst den Section-Abstand, der im Raster
    nichts zu suchen hat; die beiden Kicker bekommen denselben Abstand, damit die Sätze darunter auf
    einer Linie beginnen. Die Klasse heißt .textblock, nicht .formel — .formel ist ab 1100px das

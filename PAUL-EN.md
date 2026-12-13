@@ -101,6 +101,12 @@ Neue EN-Sätze T134 (Arbeitsfassung, bitte prüfen):
   „Goes with" / „Cocoa with real vanilla." mit dem Link „To the tin". Die Mono-Zeile „Stainless steel,
   brushed · 6 g · [length] cm" bleibt.
 
+Neue EN-Sätze T135 (Arbeitsfassung, bitte prüfen):
+– loeffel-en, zweiter Absatz unter der h1: „Storage: cutlery drawer." Die beiden Blöcke aus T134
+  entfallen dafür wieder.
+– loeffel-en, gedämpfte Zeile unter dem Knopf: „Goes with: Cocoa with real vanilla." mit dem Link
+  „To the tin" in derselben Zeile.
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

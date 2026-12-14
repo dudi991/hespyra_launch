@@ -653,14 +653,12 @@
   /* Summe der Rohstoffe, direkt unter der Tabelle, in Mono wie die Mengenspalte. */
   .fs-head .summe{font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.4;letter-spacing:.02em;
     font-variant-numeric:tabular-nums;color:var(--ink-soft);margin:16px 0 0}
-  /* Schlussblock: Text und Bild, ab 860px nebeneinander. Preis und Preiszeile wie im Bestellbereich
-     der Startseite — dort hängen die Regeln an .produkt, das es hier nicht gibt. */
+  /* Schlussblock: Text und Bild, ab 860px nebeneinander. T158: Der Preis steht hier nicht mehr —
+     die Zahlen gehören auf die Verkaufsseite, hierher gehört der Satz. Die Regeln für .preis und
+     .grundpreis sind mit ihnen weg; der Abstand zum Link bleibt der, der zwischen Preiszeile und
+     Link stand. */
   .schluss h2 .s{display:block}
   .schluss .lead{max-width:34em}
-  .schluss .preis{font-family:"IBM Plex Mono",monospace;font-size:clamp(28px,3vw,40px);line-height:1;
-    font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:var(--ink);margin:clamp(28px,3vw,36px) 0 0}
-  .schluss .grundpreis{font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.4;
-    font-variant-numeric:tabular-nums;letter-spacing:.02em;color:var(--ink-soft);margin:8px 0 0}
   .schluss .mehr{margin:24px 0 0}
   .schluss .mehr .arw{display:inline-block;transition:transform .35s var(--ease)}
   .schluss .mehr a:hover .arw{transform:translateX(4px)}
@@ -1124,17 +1122,15 @@
   </div>
 </section>
 
-<!-- T149 Schlussblock: letzter Abschnitt der Formelseite, vor dem Newsletter. Preis und Preiszeile
-     in Markup und Klassen wie im Bestellbereich der Startseite; die Regeln dafür hängen dort an
-     .produkt und stehen hier eigens unter .schluss. Keine weiteren Verkaufsargumente. -->
+<!-- T149/T158 Schlussblock: letzter Abschnitt der Formelseite, vor dem Newsletter. Seit T158 ohne
+     Preis und Preiszeile — ein Satz, der Weg zur Dose, das Bild. Keine Verkaufsargumente. -->
 <section class="fs schluss" id="schluss">
   <div class="st">
     <h2 class="reveal"><span class="s">All that.</span><span class="s">One scoop.</span></h2>
-    <p class="lead reveal">Cocoa, real vanilla and 30 evenings.</p>
-    <p class="preis reveal">€79</p>
-    <p class="grundpreis reveal">€2.63 per evening <span class="dot">·</span> €438.89&#8239;/&#8239;kg</p>
+    <p class="lead reveal">One scoop is one evening. There are thirty in the tin.</p>
     <p class="mehr reveal"><a class="link" href="kakao-en.html">See the tin <span class="arw">→</span></a></p>
   </div>
+  <!-- T158: später: Foto mit gestrichenem Löffel Pulver -->
   <figure class="bild reveal"><div class="photo"><img src="img/scoop-6g-papier.webp" width="1448" height="1086" alt="Measuring scoop in brushed stainless steel, 6 g engraved on the end of the handle" decoding="async" loading="lazy"></div></figure>
 </section>
 

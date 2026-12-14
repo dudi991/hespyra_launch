@@ -35,6 +35,8 @@ Humor: höchstens ein trockener Satz pro Abschnitt. Der interessante Satz darf k
 Journal: fünf Rubriken (Beobachtungen, Abendkultur, 100 Menschen. 100 Abende., ORTSZEIT, Unternehmungen). Unternehmungen-Bilder und -Texte nur in Abendwelt und Journal, nie in Produktabschnitten.
 Artikelvorlage: Nummer, Datum und Lesezeit, Vorspann, optional ein herausgehobener Gedanke,
 Ortszeit-Stempel als Schlusszeichen, genau eine Empfehlung.
+N° zählt Artikel nach Veröffentlichungsdatum. Die Reihe „100 Menschen. 100 Abende." zählt Menschen
+und trägt nur ihre Reihennummer.
 
 Safranpunkt (T154, T155): Der Punkt in Safran #C24F16 bedeutet auf der ganzen Website „jetzt". Er
 steht zwischen Ort und Uhrzeit in der Kopfzeile und in den Bildunterschriften der Momente. In der

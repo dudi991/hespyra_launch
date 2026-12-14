@@ -243,7 +243,8 @@ Neue EN-Sätze T161 (Arbeitsfassung, bitte prüfen):
 
 Neue EN-Sätze T163 (Arbeitsfassung, bitte prüfen):
 – artikel-dienstag-en, Artikelkopf: Rubrikzeile jetzt „Observations · N° 001“ (DE „Beobachtungen ·
-  N° 001“), darunter „3 September 2026 · 2 minutes“ (DE „3. September 2026 · 2 Minuten“).
+  N° 001“), darunter „28 July 2026 · 2 minutes“ (DE „28. Juli 2026 · 2 Minuten“; seit T167 vordatiert,
+  vorher 3 September 2026).
 – Lesezeit, vom Skript gesetzt: „1 minute“ bzw. „N minutes“ (DE „1 Minute“ / „N Minuten“).
 – Herausgehobener Gedanke, aus dem Absatz gelöst und mit festem Umbruch gesetzt: „Saturday evening
   has to become something. / Tuesday evening is allowed to become something.“ Der Absatz davor endet
@@ -282,8 +283,8 @@ Neue EN-Sätze T166 (Arbeitsfassung, bitte prüfen):
   Adresse. Gewesen oder steht noch aus." wird „Dinge, für die man noch einmal die Schuhe anzieht.")
   Die anderen vier Beschreibungen bleiben.
 – Alle englischen Artikelseiten: die Rubrikzeile im Kopf trägt jetzt dieselbe Nummer wie das Journal,
-  „Rubrik · N° 00X". Kein neuer Text. Auf artikel-muenchen-1836-en steht die Folgenummer der Reihe
-  („No. 02") weiter davor — zu klären, ob beide Nummern nebeneinander bleiben sollen.
+  „Rubrik · N° 00X". Kein neuer Text. Ausgenommen die Reihe „100 People. 100 Evenings." — sie zählt
+  Menschen und trägt nur ihre Reihennummer (T167).
 
 Neue EN-Sätze T166 C (Arbeitsfassung, bitte prüfen):
 – journal-en, neben der h1: der Zufallslink „Read anything. →" (DE „Irgendwas lesen. →"). Er öffnet

@@ -46,18 +46,28 @@
 /* T117 Vorschaubilder: direkt unter der Kachel, mittig, je 64 × 64 px mit 8px Abstand, gleicher
    Kachelton, 6px Innenabstand. Keine Linien, keine Rahmen: das aktive Bild steht in voller
    Deckkraft, die anderen gedämpft, bei Hover und Tastaturfokus ebenfalls voll. Der Fokusrahmen der
-   Seite (:focus-visible) bleibt unangetastet. T129: Das aktive Bild trägt zusätzlich eine Safranlinie
-   unter sich (siehe unten). */
+   Seite (:focus-visible) bleibt unangetastet. T129/T162: Das aktive Bild trägt zusätzlich einen
+   Safranpunkt unter sich (siehe unten). */
 .pdp .mini{display:flex;justify-content:center;gap:8px;margin-top:12px}
 /* T118: Der Kachelton sitzt am Knopf, die Deckkraft am Bild darin. Vorher lag beides am Knopf —
    die Deckkraft blasste den Ton mit auf, und die drei Vorschaubilder hatten verschieden helle
    Hintergründe. Jetzt misst der Hintergrund überall #f2f1ec, gedämpft ist nur das Motiv. */
 .pdp .mini button{position:relative;flex:0 0 auto;width:64px;height:64px;padding:0;border:0;
   background:#f2f1ec;cursor:pointer;line-height:0}
-/* T129: Linie unter dem aktiven Vorschaubild — 1px in Safran, so breit wie das Bild, 4px darunter.
-   Sie liegt außerhalb des Knopfes und ändert darum weder seine Größe noch die Reihe. */
-.pdp .mini button[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;
-  top:calc(100% + 4px);height:1px;background:var(--akzent)}
+/* T162: Punkt unter dem aktiven Vorschaubild — er löst die Safranlinie aus T129 ab (1px, bildbreit,
+   4px darunter). Es ist derselbe Punkt wie der zwischen Ort und Uhrzeit in der Kopfzeile: dasselbe
+   Zeichen „·“ in IBM Plex Mono auf 11,5px, die Maße der .ortszeit — kein gezeichneter Kreis, damit
+   die Größe ohne eigene Maßangabe genau stimmt und mit der Kopfzeile mitwandert, falls sie sich
+   ändert. line-height:0 zieht die Zeilenbox auf einen Punkt zusammen, der Punkt sitzt also mittig
+   auf top, 6px unter der Bildunterkante; waagerecht zentriert ihn text-align über die volle
+   Knopfbreite. Das Pseudoelement liegt wie die Linie zuvor absolut außerhalb des Knopfes: der Platz
+   darunter gehört ihm immer, beim Wechsel springt nichts, und Größe und Reihe bleiben unberührt.
+   Inaktive Vorschaubilder tragen keinen Punkt. Der Punkt ist reine Dekoration; den aktiven Zustand
+   trägt der Knopf selbst über aria-pressed, das das Tauschskript umsetzt. Deckkraft und Hover-Farbe
+   der Vorschaubilder bleiben, wie sie sind (siehe unten). */
+.pdp .mini button[aria-pressed="true"]::after{content:"·";position:absolute;left:0;right:0;
+  top:calc(100% + 6px);line-height:0;text-align:center;
+  font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--akzent)}
 .pdp .mini .photo{display:block;width:64px;height:64px;background:transparent;opacity:.5;
   transition:opacity .3s var(--ease)}
 .pdp .mini button[aria-pressed="true"] .photo,

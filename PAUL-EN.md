@@ -232,6 +232,15 @@ Neue EN-Sätze T160 (Arbeitsfassung, bitte prüfen):
   loeffel-en.html (DE „Edelstahllöffel“ auf loeffel.html).
   Zu prüfen: „included“ und „sold separately“ sollen nüchtern bleiben, nicht werblich.
 
+Neue EN-Sätze T161 (Arbeitsfassung, bitte prüfen):
+– index-en, FAQ „Who is it for?“: „People who still have plans for the evening.“ wird „For people
+  who still have their evening ahead of them.“ (DE „Für Leute, die abends noch etwas vorhaben.“
+  wird „Für Leute, die ihren Abend noch vor sich haben.“)
+– index-en, FAQ „Where’s the discount code?“: „We thought about it. Then we didn’t.“ (T141) wird
+  „We thought about having one. We left it at that.“ Die deutsche Antwort bleibt unverändert.
+  Zu prüfen: „We left it at that.“ soll dieselbe trockene Absage tragen wie bisher, ohne
+  Entschuldigung.
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

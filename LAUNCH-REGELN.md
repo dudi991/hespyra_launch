@@ -43,6 +43,11 @@ keinen zweiten am Textende.
 
 Das Journal-Band der Startseite zeigt einen empfohlenen Artikel, nicht automatisch den neuesten.
 
+Kopfzeile (T180): links das Logo, in der Bildschirmmitte die Ortszeit mit dem Abendfoto als Vorschau
+beim Überfahren, rechts die Navigation mit „Journal", „Was drin ist", „Bestellen" und „EN". Die
+Trennlinie unter der Kopfzeile erscheint erst beim Scrollen. „Fragen" steht nur im Footer.
+„Bestellen" führt auf die Verkaufsseite (kakao.html), nicht auf einen Abschnitt der Startseite.
+
 Safranpunkt (T154, T155): Der Punkt in Safran #C24F16 bedeutet auf der ganzen Website „jetzt". Er
 steht zwischen Ort und Uhrzeit in der Kopfzeile und in den Bildunterschriften der Momente. In der
 Sprechzeit (18:00–20:59 Uhr, Europe/Berlin, nicht die Uhr des Besuchers) färbt sich der Trennpunkt

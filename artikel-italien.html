@@ -102,42 +102,51 @@
   .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
   /* ---------- Navigation: eine Zeile, auf Papier ---------- */
-  /* T2: Hairline unter der Kopfzeile, volle Breite, immer — bei Scroll 0 und über Inhalten. */
-  .bar{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--hair);transition:box-shadow .4s var(--ease);
+  /* T180: Die Trennlinie ist am Seitenanfang unsichtbar und erscheint beim Scrollen (.scrolled setzt
+     das Skript am Seitenende ab 10px). Sie wird nur durchsichtig, nicht entfernt: ihr Pixel bleibt im
+     Layout, damit die Höhenrechnung des Heros (100svh − --bar-h − 1px) unverändert stimmt. */
+  .bar{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid transparent;transition:box-shadow .4s var(--ease),border-color .4s var(--ease);
     /* T4: feste Höhe, Inhalt vertikal mittig — wandert „Bestellen" ins Menü, bleibt die Kopfzeile gleich hoch. */
     height:var(--bar-h);display:flex;align-items:center}
   /* Der frühere Scroll-Schatten (0 1px 0 --hair) entfällt: zusammen mit der Hairline ergäbe er 2 px. */
-  .bar.scrolled{box-shadow:none}
+  .bar.scrolled{box-shadow:none;border-bottom-color:var(--hair)}
   /* T4: auf ≤600 px gemessene Höhe mit „Bestellen" in der Kopfzeile: 55 px (ohne wären es 52 px). */
   @media(max-width:600px){:root{--bar-h:55px}}
   nav{display:flex;align-items:center;justify-content:space-between;gap:24px;
-    width:100%;max-width:var(--col);margin:0 auto;padding:18px var(--gap)}
+    width:100%;max-width:var(--col);margin:0 auto;padding:12px var(--gap)}   /* T180: knapper, damit die größeren Schriften in die feste Höhe passen */
   .nav-l{display:flex;align-items:center;gap:20px;min-width:0}
   @media(min-width:860px){.nav-l{gap:40px}}
   .mark{display:flex;align-items:center;color:inherit;flex:none}
-  .mark .wm{height:18px}
-  @media(max-width:859px){.mark .wm{height:15px}}
+  .mark .wm{height:16.5px}   /* T180: Logo 10% größer; ab 860px wächst es weiter, siehe unten */
   footer .mark{margin-bottom:8px}
   footer .mark .wm{height:14px}
-  .ortszeit{display:block;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.04em;
-    font-variant-numeric:tabular-nums;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ortszeit:hover{color:var(--ink)}
+  /* T180: Ort und Uhrzeit in Tinte, der Satz dahinter im bisherigen Grau. Die Größe wächst ab 768px
+     mit dem Fenster (Punkt 3). Farbe für alle vier Zustände fest gesetzt, damit nie die
+     Standard-Linkfarbe des Browsers erscheint; beim Überfahren hellt der Satz mit auf. */
+  .ortszeit{display:block;font-family:"IBM Plex Mono",monospace;font-size:13.5px;letter-spacing:.02em;
+    font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media(min-width:768px){
+    .bar .ortszeit{font-size:clamp(14.5px, calc(14.5px + (100vw - 1400px) * 1.5 / 520), 16px)}
+  }
+  .ortszeit .satz{color:var(--ink-soft)}
+  a.ortszeit,a.ortszeit:visited,a.ortszeit:hover,a.ortszeit:focus{color:var(--ink)}
+  a.ortszeit:hover .satz,a.ortszeit:focus-visible .satz{color:var(--ink)}
   .ortszeit .dot{color:var(--akzent)}
   .ortszeit .satz{display:none}
-  @media(min-width:860px){.ortszeit .satz{display:inline}}
+  /* T180: mit Satz erst ab 1150px, darunter nur Ort und Uhrzeit. Der Safranpunkt bleibt. */
+  @media(min-width:1150px){.ortszeit .satz{display:inline}}
   /* H1 (v0.43): auf 390 nur Ort · Zeit, vollständig. Kein Kürzen, kein "F…".
      Passt es bei langen Ortsnamen nicht in die Zeile, blendet das Script die Ortszeit ganz aus. */
   @media(max-width:600px){
     .ortszeit .satz,.ortszeit .dash{display:none}
-    .ortszeit{white-space:nowrap;overflow:visible;text-overflow:clip;max-width:none;
-      font-size:11px;letter-spacing:.02em}
+    .ortszeit{white-space:nowrap;overflow:visible;text-overflow:clip;max-width:none}
   }
   /* H4 (v0.43): Punkt und Zeit bleiben zusammen; bricht es, bricht es vor dem Punkt. */
   .zeit-teil{white-space:nowrap}
   /* Ein Platz in der Kopfzeile: die Ortszeit. Wechsel nur über Opacity, ohne Layoutsprung. */
   .ortszeit{transition:color .3s var(--ease),opacity .3s ease-out}
   .ortszeit.aus{opacity:0;visibility:hidden}
-  nav ul{list-style:none;margin:0;padding:0;display:none;gap:28px;font-size:15px;flex:none}
+  nav ul{list-style:none;margin:0;padding:0;display:none;gap:28px;font-size:16px;flex:none}
   nav li a{position:relative;padding-bottom:2px}
   nav li a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
     background:var(--ink);transform:scaleX(0);transform-origin:left;
@@ -147,7 +156,7 @@
   nav .shop::after{transform:scaleX(1)}
   .lang{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;color:var(--ink-soft)}
   nav li .lang{margin-left:6px}
-  .menu{font-size:15px;display:flex;align-items:baseline;gap:8px;flex:none;
+  .menu{font-size:16px;display:flex;align-items:baseline;gap:8px;flex:none;
     /* T4: rechts verankert (Startpunkt der Box ist ihre rechte Kante). Wandert „Bestellen" ins Menü, bleiben „EN ≡"
        stehen und die Gruppe gilt nicht als verschoben. row-reverse hält die Reihenfolge links → rechts wie im Markup. */
     direction:rtl;flex-direction:row-reverse}
@@ -163,15 +172,29 @@
     .bar.open nav li:first-child a{border-top:0}
     .bar.open nav li .lang{margin-left:0;font-size:14px}
   }
-  @media(min-width:860px){nav ul{display:flex}.menu{display:none}}
+  @media(min-width:860px){
+    .menu{display:none}
+    /* T180 Punkt 3: Navigation und Logo wachsen zwischen 1400 und 1920px linear mit der Fensterbreite
+       und stehen darüber still — 16 → 18px und 19.8 → 22.77px (115%, Breite proportional über
+       width:auto). Unter 1400px bleibt alles, wie es war; die Höhe der Kopfzeile ändert sich auf
+       keiner Breite, sie steht fest in --bar-h. */
+    nav ul{display:flex;font-size:clamp(16px, calc(16px + (100vw - 1400px) * 2 / 520), 18px)}
+    .bar .mark .wm{height:clamp(19.8px, calc(19.8px + (100vw - 1400px) * 2.97 / 520), 22.77px)}
+    /* T180 Punkt 1: Die Ortszeit steht in der Bildschirmmitte. left:50% rechnet auf die Bar, und die
+       ist so breit wie der Bildschirm — die Mitte ist damit die Bildschirmmitte, nicht die Mitte des
+       Inhaltsrasters. Sie verlässt dafür den Fluss der Zeile, Logo und Navigation stehen, wo sie
+       standen. overflow:visible, weil die Vorschau sonst an der Unterkante abgeschnitten würde. */
+    .bar .ortszeit{position:absolute;left:50%;transform:translateX(-50%);
+      max-width:calc(100% - 640px);overflow:visible;text-overflow:clip;text-align:center}
+  }
   /* H1 (v0.43, 2. Runde): Auf 390 ist die Zeile zu eng für Wortmarke + Ortszeit + "Menü · Bestellen · EN".
      Darum wird aus dem Wort "Menü" ein Burger-Zeichen, die Gruppe heißt nur noch "≡ Bestellen · EN",
      und die Abstände werden knapper. Damit steht "Ort · Zeit" wieder vollständig in der Kopfzeile. */
   @media(max-width:600px){
-    nav{gap:8px;padding-left:16px;padding-right:16px}
+    nav{gap:8px;padding:8px 16px}
     .nav-l{gap:8px}
-    .mark .wm{height:13px}
-    .menu{gap:5px;font-size:13.5px}
+    .mark .wm{height:14.3px}
+    .menu{gap:5px;font-size:14.5px}
     .menu #menubtn{font-size:0;width:17px;height:11px;position:relative;flex:none;align-self:center}
     .menu #menubtn::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;
       background:currentColor;box-shadow:0 5px 0 currentColor,0 10px 0 currentColor}
@@ -613,21 +636,21 @@
   /* T15: erste Section unter der Kopfzeile mit Standard-Section-Abstand oben — Kicker nie direkt an der Kopfzeilen-Hairline. */
   .journal-wrap.oben,.akopf,.legal-page,.fs-head,.inhalt .fs-head{padding-top:var(--raum-mit)}   /* .inhalt .fs-head: schlägt .inhalt .narrow{padding:0} */
   .zutaten-index.seite{margin-top:var(--raum-mit)}
-  /* Topbar: Desktop volle Seitenbreite, 2.5rem Randabstand links/rechts, 72px hoch, Logo +15 %, Nav-Schrift +1px.
-     Farben, Hintergrund, Sticky unverändert. Mobil nur Seitenabstand = Seitenraster (--gap). */
+  /* Topbar: Desktop volle Seitenbreite, 2.5rem Randabstand links/rechts, 72px hoch.
+     Farben, Hintergrund, Sticky unverändert. Mobil nur Seitenabstand = Seitenraster (--gap).
+     T180: Logo und Nav-Schrift stehen jetzt im Block darüber, weil sie dort mit der Fensterbreite
+     wachsen; die festen Werte hier wären tote Regeln gewesen. */
   @media(min-width:860px){
     :root{--bar-h:72px}
     .bar nav{max-width:none;padding-left:2.5rem;padding-right:2.5rem}
-    .bar .mark .wm{height:21px}
-    .bar nav ul{font-size:16px}
     .bar nav li .lang{font-size:13px}
   }
   @media(max-width:600px){.bar nav{padding-left:var(--gap);padding-right:var(--gap)}}
-  /* Topbar Feinschliff: Ortszeit und EN lesbarer (Mono, --ink-soft = 6,5:1 auf --paper, leiser als die Navigation in --ink).
-     T22: Bestellen wieder Textlink mit Unterstreichung. Rahmen-Knopf für den Launch unten auskommentiert. */
-  .bar .ortszeit{font-size:12.5px;color:var(--ink-soft)}
+  /* Topbar Feinschliff: EN leiser als die Navigation (Mono, --ink-soft = 6,5:1 auf --paper).
+     T22: Bestellen wieder Textlink mit Unterstreichung. Rahmen-Knopf für den Launch unten auskommentiert.
+     T180: Die Ortszeit steht jetzt in Tinte und in ihrer eigenen Größe, siehe oben. */
   .bar nav li .lang,.bar .menu .lang{font-size:12.5px;color:var(--ink-soft)}
-  @media(max-width:600px){.bar .ortszeit,.bar .menu .lang{font-size:12px}}
+  @media(max-width:600px){.bar .menu .lang{font-size:12px}}
   /* T40 Kopfzeile ≤640px: Wortmarke links, Ortszeit (Ort · Zeit, 20px Abstand), rechts nur der Menüstrich.
      „Bestellen“ und der Sprachlink stehen nur im Menü; der Sprachlink dort als letzter Eintrag mit Hairline darüber,
      ausgeschrieben aus seinem title („English“ / „Deutsch“). Ziel und T39-Hash unverändert (derselbe Link). */
@@ -675,95 +698,28 @@
   .akopf .kicker,.akopf .meta,.rubriken .rub,.rubrikkopf .kicker,.rubrikkopf .zahl,
   .ortszeit-rubrik > .kicker,.artikel .ortszeit-stempel,
   .artikel .ende .label{font-size:var(--klein)}
-  /* ---------- T178/T179: Vergleichsfassung der Kopfzeile, nur mit ?kopf=neu ---------- */
-  /* Jede Regel dieses Blocks hängt an .kopf-neu am <html>. Ohne den Zusatz in der Adresse greift
-     keine einzige davon, die bisherige Fassung bleibt also unberührt. T179: Der Schalter liegt auf
-     allen 53 Seiten, weil die Kopfzeile überall dieselbe ist. Er gilt je Aufruf — ein Klick in die
-     Navigation führt in die bisherige Fassung zurück, solange ?kopf=neu nicht wieder dransteht.
-     Gebaut zum Vergleichen, nicht als Ersatz; entschieden wird danach. */
-
-  /* 1 Aufbau ab 860px: links das Logo allein, in der Bildschirmmitte die Ortszeit, rechts die
-     Navigation. Darunter bleibt die Kopfzeile, wie sie ist (siehe Vorschau: am Handy keine).
-     left:50% rechnet auf die Bar, und die ist so breit wie der Bildschirm — die Mitte ist damit die
-     Bildschirmmitte, nicht die Mitte des Inhaltsrasters. Die Ortszeit verlässt dafür den Fluss der
-     Zeile; Logo und Navigation stehen, wo sie standen. overflow:visible, weil die Vorschau sonst an
-     der Unterkante der Zeile abgeschnitten wird. */
-  @media(min-width:860px){
-    .kopf-neu .bar .ortszeit{position:absolute;left:50%;transform:translateX(-50%);
-      max-width:calc(100% - 640px);overflow:visible;text-overflow:clip;text-align:center}
-    /* Mit Satz erst ab 1150px, darunter nur Ort und Uhrzeit. Der Safranpunkt bleibt in beiden Fällen. */
-    .kopf-neu .ortszeit .satz{display:none}
-    /* „Fragen" entfällt in der Kopfzeile und bleibt im Footer. Im Menü unter 860px steht es weiter. */
-    .kopf-neu #mainnav .nav-faq{display:none}
-    /* Navigation eine Stufe größer (T179: 1px). Nur hier, damit die 20px des aufgeklappten Menüs
-       unter 860px unberührt bleiben. */
-    .kopf-neu nav ul{font-size:16px}
-  }
-  @media(min-width:1150px){.kopf-neu .ortszeit .satz{display:inline}}
-  /* Die Trennlinie ist am Seitenanfang unsichtbar und erscheint beim Scrollen. Sie wird nur
-     durchsichtig, nicht entfernt: ihr Pixel bleibt im Layout, damit die Höhenrechnung des Heros
-     (100svh − --bar-h − 1px) unverändert stimmt. .scrolled setzt das Skript am Seitenende ab 10px. */
-  .kopf-neu .bar{border-bottom-color:transparent;
-    transition:box-shadow .4s var(--ease),border-color .4s var(--ease)}
-  .kopf-neu .bar.scrolled{border-bottom-color:var(--hair)}
-
-  /* T179 Größen und Farben. Die Kopfzeile bleibt genau so hoch wie bisher: ihre Höhe steht fest
-     (--bar-h, der Inhalt sitzt mittig). Damit die größeren Schriften darin Platz haben, werden die
-     Innenabstände der Zeile kleiner — an der Höhe der Bar und damit an der Lage der Trennlinie
-     ändert das nichts. */
-  .kopf-neu nav{padding-top:12px;padding-bottom:12px}
-  /* Ort und Uhrzeit in Tinte, der Satz dahinter im bisherigen Grau. */
-  .kopf-neu .ortszeit{font-size:14.5px;letter-spacing:.02em;color:var(--ink)}
-  .kopf-neu .ortszeit .satz{color:var(--ink-soft)}
-  /* Nie die Standard-Linkfarbe des Browsers: alle vier Zustände fest gesetzt. Hover wie bisher —
-     die ganze Zeile steht dann in Tinte, der Satz hellt mit auf. */
-  .kopf-neu a.ortszeit,
-  .kopf-neu a.ortszeit:visited,
-  .kopf-neu a.ortszeit:hover,
-  .kopf-neu a.ortszeit:focus{color:var(--ink)}
-  .kopf-neu a.ortszeit:hover .satz,
-  .kopf-neu a.ortszeit:focus-visible .satz{color:var(--ink)}
-  /* Logo 10% größer, Höhe und Breite im selben Verhältnis (width:auto). Nur in der Kopfzeile, das
-     Logo im Footer bleibt. */
-  .kopf-neu .bar .mark .wm{height:19.8px}
-  @media(max-width:859px){
-    .kopf-neu .bar .mark .wm{height:16.5px}
-    .kopf-neu .menu{font-size:16px}
-  }
-  @media(max-width:767px){.kopf-neu .ortszeit{font-size:13.5px}}
-  @media(max-width:600px){
-    .kopf-neu .bar .mark .wm{height:14.3px}
-    .kopf-neu .menu{font-size:14.5px}
-    .kopf-neu nav{padding-top:8px;padding-bottom:8px}
-  }
-
-  /* 2 Vorschau der Ortszeit: beim Überfahren und bei Tastaturfokus erscheint direkt unter der Zeile
-     das Abendfoto des angezeigten Moments, 240px breit, ohne Rahmen und ohne Schatten. Das Bild hat
-     im Markup kein src; das Skript am Seitenende setzt es beim ersten Überfahren, vorher wird nichts
-     geladen. Der Klick führt unverändert zum Eintrag auf der ORTSZEIT-Seite. */
-  .kopf-neu .ortszeit .vorschau{position:absolute;top:calc(100% + 10px);left:50%;
+  /* ---------- T180: Vorschau der Ortszeit ---------- */
+  /* Beim Überfahren und bei Tastaturfokus erscheint direkt unter der Ortszeit das Abendfoto des
+     angezeigten Moments, 240px breit, ohne Rahmen und ohne Schatten. Das Bild hat im Markup kein
+     src; das Skript am Seitenende setzt es beim ersten Überfahren, vorher wird nichts geladen. Der
+     Klick führt wie bisher zum Eintrag auf der ORTSZEIT-Seite. Gebaut in T178 als Variante, seit
+     T180 die einzige Fassung. */
+  .ortszeit .vorschau{position:absolute;top:calc(100% + 10px);left:50%;
     transform:translateX(-50%) translateY(-4px);width:240px;line-height:0;
     opacity:0;visibility:hidden;pointer-events:none;
     transition:opacity .3s var(--ease),transform .3s var(--ease),visibility .3s}
-  .kopf-neu .ortszeit .vorschau img{width:100%;height:auto;display:block;background:var(--photo)}
-  .kopf-neu .ortszeit:hover .vorschau,
-  .kopf-neu .ortszeit:focus-visible .vorschau{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+  .ortszeit .vorschau img{width:100%;height:auto;display:block;background:var(--photo)}
+  .ortszeit:hover .vorschau,
+  .ortszeit:focus-visible .vorschau{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
   /* Am Handy keine Vorschau: dort ist ein Tipp auf die Ortszeit der Weg zum Eintrag. */
-  @media(max-width:859px){.kopf-neu .ortszeit .vorschau{display:none}}
+  @media(max-width:859px){.ortszeit .vorschau{display:none}}
   @media(prefers-reduced-motion:reduce){
-    .kopf-neu .ortszeit .vorschau{transition:none;transform:translateX(-50%)}
-    .kopf-neu .ortszeit:hover .vorschau,
-    .kopf-neu .ortszeit:focus-visible .vorschau{transform:translateX(-50%)}
+    .ortszeit .vorschau{transition:none;transform:translateX(-50%)}
+    .ortszeit:hover .vorschau,
+    .ortszeit:focus-visible .vorschau{transform:translateX(-50%)}
   }
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="1ecf682b-8921-492c-9b42-71f46a9cae65"></script>
-<!-- T178/T179 Vergleichsfassung: Mit ?kopf=neu lädt die neue Kopfzeile, ohne den Zusatz bleibt alles
-     wie bisher. Die Weiche steht im Seitenkopf, damit nichts erst umspringt, nachdem gezeichnet
-     wurde. Kein regulärer Ausdruck, nur ein genauer Vergleich der Parameter. -->
-<script>
-  (function(){var p=location.search.slice(1).split('&');
-    for(var i=0;i<p.length;i++)if(p[i]==='kopf=neu'){document.documentElement.classList.add('kopf-neu');return}})();
-</script>
 </head>
 <body>
 
@@ -775,12 +731,11 @@
     </div>
     <ul id="mainnav">
       <li><a href="journal.html">Journal</a></li>
-      <li class="nav-drin"><a href="index.html#proof">Was drin ist</a></li>
-      <li class="nav-faq"><a href="index.html#faq">Fragen</a></li>
-      <li><a class="shop" href="index.html#produkt">Bestellen</a></li>
+      <li><a href="was-drin-ist.html">Was drin ist</a></li>
+      <li><a class="shop" href="kakao.html">Bestellen</a></li>
       <li><a class="lang" href="artikel-italien-en.html" hreflang="en" lang="en" data-lang="en" title="English">EN</a></li>
     </ul>
-    <div class="menu"><a href="index.html#produkt">Bestellen</a> <span class="dot">·</span> <a class="lang" href="artikel-italien-en.html" hreflang="en" lang="en" data-lang="en" title="English">EN</a> <span class="dot dot-menu">·</span> <button type="button" id="menubtn" aria-expanded="false" aria-controls="mainnav">Menü</button></div>
+    <div class="menu"><a href="kakao.html">Bestellen</a> <span class="dot">·</span> <a class="lang" href="artikel-italien-en.html" hreflang="en" lang="en" data-lang="en" title="English">EN</a> <span class="dot dot-menu">·</span> <button type="button" id="menubtn" aria-expanded="false" aria-controls="mainnav">Menü</button></div>
   </nav>
 </div>
 <script>
@@ -1099,18 +1054,15 @@
     new MutationObserver(fit).observe(oz,{childList:true,subtree:true,characterData:true});
   })();
 
-  // T178/T179 Vergleichsfassung: die beiden neuen Ziele der Navigation und die Vorschau der Ortszeit.
-  // Läuft nur mit ?kopf=neu; ohne den Zusatz passiert hier nichts.
+  // T180 Vorschau der Ortszeit: beim Überfahren und bei Tastaturfokus das Abendfoto des angezeigten
+  // Moments. Ein Foto je Eintrag der Rubrik ORTSZEIT, dieselbe Datei wie dort, dazu ihre Maße.
+  // Schlüssel ist der Anker im Link der Ortszeit: er steht in denselben Daten wie Ort und Uhrzeit und
+  // ist in beiden Sprachen derselbe. Trägt der Link keinen Anker — auf Seiten, die mit der
+  // Bildunterschrift ihres eigenen Fotos laden —, bleibt die Vorschau aus, bis der Sitzungsmoment
+  // übernimmt. Das Bild ist dekorativ (aria-hidden, alt=""): Ort und Uhrzeit stehen daneben. Die
+  // Knoten werden erst beim Überfahren gesucht, weil das Skript der Bildunterschrift die Zeile neu
+  // baut. Geladen wird erst dann, vorher steht im Markup kein src.
   (function(){
-    if(!document.documentElement.classList.contains('kopf-neu'))return;
-    var drin=document.querySelector('#mainnav .nav-drin a');if(drin)drin.setAttribute('href','was-drin-ist.html');
-    var shop=document.querySelector('#mainnav a.shop');if(shop)shop.setAttribute('href','kakao.html');
-    // Ein Foto je Eintrag der Rubrik ORTSZEIT, dieselbe Datei wie dort, dazu ihre Maße. Schlüssel ist
-    // der Anker im Link der Ortszeit: er steht in denselben Daten wie Ort und Uhrzeit und ist in
-    // beiden Sprachen derselbe. Trägt der Link keinen Anker — auf Seiten, die mit der
-    // Bildunterschrift ihres eigenen Fotos laden —, bleibt die Vorschau aus, bis der Sitzungsmoment
-    // übernimmt. Das Bild ist dekorativ (aria-hidden, alt=""): Ort und Uhrzeit stehen daneben.
-    // Knoten erst beim Überfahren suchen, weil das Skript der Bildunterschrift die Zeile neu baut.
     var fotos={'erlangen-1733':['img/konzert.webp',2000,1500],
       'nuernberg-1948':['uploads/fussball_mit_freunden.webp',2000,1500],
       'kos-1819':['uploads/griechenland.webp',2000,1500],

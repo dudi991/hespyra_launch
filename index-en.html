@@ -420,7 +420,7 @@
 
   /* ---------- 2 WELT: ein Streifen aus vier Quadraten ---------- */
   .welt h2{max-width:none}
-  .welt .grid{display:grid;gap:var(--gap);margin-top:clamp(32px,4vw,48px)}   /* T7.5: Kachelabstand --gap in beide Richtungen */
+  .welt .grid{display:grid;row-gap:48px;column-gap:var(--gap);margin-top:clamp(32px,4vw,48px)}   /* T7.5/T159: Spaltenabstand --gap, Zeilenabstand 48px */
   @media(max-width:859px){.welt .grid{grid-template-columns:1fr}}
   @media(min-width:860px){
     .welt .grid{align-items:start}
@@ -431,9 +431,11 @@
   }
   .welt .photo{aspect-ratio:4/3}   /* T7.5 */
   /* T7.5: Bildunterschrift im Kachelformat — Abendwelt 2×2, Zubereitung-Slot, ORTSZEIT-Reihe (Journal) und Rubrik ORTSZEIT.
-     Zeile 1 Mono „Ort · Zeit" 13px; Zeile 2 Satz Plex 500. Bild → Ort · Zeit 12px (margin), Ort · Zeit → Satz 6px.
+     Zeile 1 Mono „Ort · Zeit" 13px; Zeile 2 Satz Plex 500. Bild → Ort · Zeit 12px (margin, Abendwelt seit T159 8px),
+     Ort · Zeit → Satz 6px.
      Farbe: ink auf Papier; auf der Navy-Fläche des Journals bleibt der Satz hell (#c3cbd9), ink wäre dort nicht lesbar. */
-  .welt .cap,.ritual-kachel .cap,.ortszeit-eintrag .cap{font-size:13px;line-height:1.4;margin:12px 0 0}
+  .ritual-kachel .cap,.ortszeit-eintrag .cap{font-size:13px;line-height:1.4;margin:12px 0 0}
+  .welt .cap{font-size:13px;line-height:1.4;margin:8px 0 0}   /* T159: Stempel 8px unter der Bildkante, auf allen Breiten */
   .welt .cap .t + span,.ritual-kachel .cap .t + span,.ortszeit-eintrag .cap .s{display:block;margin-top:6px;
     font-family:"IBM Plex Sans",sans-serif;font-weight:500;font-size:clamp(19px,1.8vw,24px);line-height:1.25;color:var(--ink)}
   .ortszeit-eintrag .cap br{display:none}   /* Rubrik-Markup trennt mit <br>; der Satz ist ohnehin ein Block */
@@ -953,18 +955,14 @@
   /* T49: Abendwelt-Fotos 4:3, mittiger Ausschnitt — Desktop wie mobil gleich (die --focus-Werte an den Kacheln greifen nicht mehr). */
   section.welt .photo{aspect-ratio:4/3}
   section.welt .photo img{object-fit:cover;object-position:center}
-  /* T157: Abendwelt ab 768px ohne Rahmen. Die feine Linie der Kachel (.framed::after) fällt weg, der
-     Grund des Fotofelds ebenso — damit läuft das Bild über die volle Spaltenbreite, und Stempel und
-     Satz stehen bündig mit der Bildkante. Ein Innenabstand war nie da. Unter 768px bleibt alles, wie
-     es gebaut ist: helle Fläche, feine Linie, Stempel und Satz im Rahmen.
-     Der Stempel rückt auf 8px unter die Bildkante; der Abstand zwischen Stempel und Satz bleibt bei
-     6px. Zwischen den Reihen 48px, der Spaltenabstand bleibt --gap. */
-  @media(min-width:768px){
-    section.welt .framed::after{content:none}
-    section.welt .photo{background:none}
-    section.welt .cap{margin-top:8px}
-    section.welt .grid{row-gap:48px;column-gap:var(--gap)}
-  }
+  /* T157/T159: Abendwelt ohne Rahmen — seit T159 auf allen Breiten, nicht mehr nur ab 768px.
+     Die Kacheln tragen kein .framed mehr, damit ist die feine Linie (.framed::after) weg statt
+     abgeschaltet; ein Innenabstand war nie da. Der Grund des Fotofelds bleibt leer, damit das Bild
+     über die volle Inhaltsbreite läuft und Stempel und Satz bündig mit der Bildkante stehen.
+     Stempel 8px unter der Bildkante, Stempel → Satz 6px, zwischen den Gruppen 48px: diese drei
+     Abstände stehen jetzt direkt an .welt .cap und .welt .grid, ohne Media-Query. Hier bleibt nur
+     die Fotofläche, weil der Grund aus der globalen .photo-Regel kommt. */
+  section.welt .photo{background:none}
   /* T28.1 Mobil: Hero ohne feste Höhe. Das leere Foto-Feld entfällt, der Textblock steht im Fluss; oben Platz für das Glas
      (Glas-Oberkante bei 22,3 % der Bildhöhe, Unterkante bei 80,2 %: sichtbare Glashöhe .579 × Bildhöhe, plus 24 px über der h1),
      unten Standard-Section-Abstand. Das Navy-Band folgt ohne eigenen Abstand. */
@@ -1275,10 +1273,10 @@
   <p class="label">After</p>
   <h2>There are quite a few ways to spend a good evening.</h2>
   <div class="grid g12">
-    <figure class="reveal"><div class="framed"><div class="photo" style="--focus:65% 45%"><img src="img/konzert.webp" width="2000" height="1500" alt="Erlangen, 17:33 — crowd in front of the stage, everyone knows the words" decoding="async" loading="lazy"></div></div><p class="cap"><span class="t">Erlangen <span class="dot">·</span> 17:33</span><span>Everyone knows the words.</span></p></figure>
-    <figure class="reveal"><div class="framed"><div class="photo" style="--focus:45% 55%"><img src="uploads/fussball_mit_freunden.webp" width="2000" height="1500" alt="Nuremberg, packed stand in the stadium, flags and smoke above the pitch" decoding="async" loading="lazy"></div></div><p class="cap"><span class="t">Nuremberg <span class="dot">·</span> 19:48</span><span>Everyone standing, nobody sitting.</span></p></figure>
-    <figure class="reveal"><div class="framed"><div class="photo" style="--focus:50% 55%"><img src="uploads/griechenland.webp" width="2000" height="1500" alt="Kos, beach volleyball court by the sea, palm trees, the last of the light on the water" decoding="async" loading="lazy"></div></div><p class="cap"><span class="t">Kos <span class="dot">·</span> 18:19</span><span>The court is empty, the sun almost gone.</span></p></figure>
-    <figure class="reveal"><div class="framed"><div class="photo" style="--focus:50% 40%"><img src="uploads/mit_familie.webp" width="1200" height="1600" alt="Heroldsbach, car park in low sun, someone pushing a pram" decoding="async" loading="lazy"></div></div><p class="cap"><span class="t">Heroldsbach <span class="dot">·</span> 18:01</span><span>Back to the car, sun still up.</span></p></figure>
+    <figure class="reveal"><div class="photo" style="--focus:65% 45%"><img src="img/konzert.webp" width="2000" height="1500" alt="Erlangen, 17:33 — crowd in front of the stage, everyone knows the words" decoding="async" loading="lazy"></div><p class="cap"><span class="t">Erlangen <span class="dot">·</span> 17:33</span><span>Everyone knows the words.</span></p></figure>
+    <figure class="reveal"><div class="photo" style="--focus:45% 55%"><img src="uploads/fussball_mit_freunden.webp" width="2000" height="1500" alt="Nuremberg, packed stand in the stadium, flags and smoke above the pitch" decoding="async" loading="lazy"></div><p class="cap"><span class="t">Nuremberg <span class="dot">·</span> 19:48</span><span>Everyone standing, nobody sitting.</span></p></figure>
+    <figure class="reveal"><div class="photo" style="--focus:50% 55%"><img src="uploads/griechenland.webp" width="2000" height="1500" alt="Kos, beach volleyball court by the sea, palm trees, the last of the light on the water" decoding="async" loading="lazy"></div><p class="cap"><span class="t">Kos <span class="dot">·</span> 18:19</span><span>The court is empty, the sun almost gone.</span></p></figure>
+    <figure class="reveal"><div class="photo" style="--focus:50% 40%"><img src="uploads/mit_familie.webp" width="1200" height="1600" alt="Heroldsbach, car park in low sun, someone pushing a pram" decoding="async" loading="lazy"></div><p class="cap"><span class="t">Heroldsbach <span class="dot">·</span> 18:01</span><span>Back to the car, sun still up.</span></p></figure>
   </div>
 </section>
 

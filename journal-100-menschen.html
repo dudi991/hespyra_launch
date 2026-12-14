@@ -378,14 +378,20 @@
   .journal .kicker{font-size:11.5px;font-weight:500;letter-spacing:.10em;
     text-transform:uppercase;margin:16px 0 8px}
   .journal .ttl{font-family:"Newsreader",serif;font-weight:500;line-height:1.1;letter-spacing:-.01em}
-  /* T57: Kacheln als Subgrid — Bild, Kicker und Titel liegen in drei gemeinsamen Zeilen, damit die Titel
-     benachbarter Kacheln auf gleicher Höhe beginnen. Der Link um Titel und Dachzeile wird display:contents, sonst wären beide
-     ein Rasterfeld. Die Abstände innerhalb der Kachel bleiben die bisherigen Ränder (row-gap:0 im Subgrid). */
+  /* T57: Subgrid — die Felder einer Kachel liegen in gemeinsamen Zeilen, damit sie bei benachbarten
+     Kacheln auf gleicher Höhe beginnen. Der Link um mehrere Felder wird display:contents, sonst wären sie
+     ein einziges Rasterfeld. Die Abstände bleiben die Ränder der Elemente (row-gap:0 im Subgrid).
+     T169: Die Beitragskacheln sind hier heraus — nur noch .big und die ORTSZEIT-Einträge stehen im Subgrid. */
   @supports (grid-template-rows: subgrid){
     @media(min-width:860px){
       .journal .big{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0}
-      .beitraege .karte,.beitraege .ortszeit-eintrag{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:0}   /* T85: Bild und Titel */
-      .journal .big > a:last-child,.beitraege .karte > a:last-child{display:contents}
+      /* T169: Die Kacheln stehen nicht mehr im Subgrid. Drei Kinder in zwei fest zugeteilten Zeilen
+         hatten die Meta-Zeile über den Titel gelegt; im normalen Textfluss kann das nicht passieren,
+         und eine umbrechende Meta-Zeile schiebt den Titel nach unten, statt ihn zu überdecken.
+         Die Titel benachbarter Kacheln stehen trotzdem auf einer Höhe: gleiches Bildverhältnis,
+         gleiche Abstände. Die Einträge der Rubrik ORTSZEIT bleiben im Subgrid. */
+      .beitraege .ortszeit-eintrag{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:0}   /* T85 */
+      .journal .big > a:last-child{display:contents}
     }
   }
   .journal .excerpt,.beitraege .excerpt{hyphens:manual}
@@ -549,17 +555,19 @@
      „100 Menschen. 100 Abende." — Kicker, Titel Ort · Zeit, kein Anriss.
      „Beobachtungen" — Kicker, Titel als Satz, ein Anriss von genau einem Satz. */
   .beitraege .kicker{font-size:11.5px;font-weight:500;letter-spacing:.10em;
-    text-transform:uppercase;color:#93a0ba;margin:16px 0 8px}
+    text-transform:uppercase;color:#93a0ba;margin:12px 0 8px}   /* T169: 12px unter dem Bild, 8px über dem Titel */
   /* T87: Ort · Uhrzeit unter dem Namen. */
-  .beitraege .ortzeile{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:#93a0ba;margin:6px 0 0}
+  .beitraege .ortzeile{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:#93a0ba;margin:8px 0 0}
   .beitraege .ortzeile .dot{color:var(--akzent)}
   /* T168: Meta-Zeile wie auf der Übersicht — Rubrik, Position in der Reihe, Lesezeit. Auf der eigenen
      Rubrikseite steht das Rubrikwort als Text, ein Link auf die Seite, auf der man steht, wäre keiner. */
   .beitraege .meta-zeile{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
   .beitraege .meta-zeile .dot{color:inherit}
-  .beitraege .karte:has(.ortzeile) > a:last-child{display:block}   /* Titel und Ortszeile bleiben eine Rasterzeile */
   .beitraege .ttl{font-family:"Newsreader",serif;font-weight:500;font-size:clamp(24px,2.6vw,32px);
-    line-height:1.12;letter-spacing:-.01em;margin:24px 0 0}   /* T86: 24px = Bild → Kicker (16) + Kicker → Titel (8) auf journal.html */
+    line-height:1.12;letter-spacing:-.01em;margin:24px 0 0}   /* T86: so weit unter dem Bild, wie der Kicker den Titel
+       auf journal.html herunterdrückt. Gilt nur für Kacheln ohne Meta-Zeile. */
+  /* T169: Steht eine Meta-Zeile über dem Titel, bestimmen deren Abstände (12 oben, 8 unten) den Takt. */
+  .beitraege .kicker + a .ttl{margin-top:0}
   .beitraege .excerpt{font-size:16px;line-height:1.5;color:#c3cbd9;margin:10px 0 0;max-width:44ch}
   /* T84: Kartentitel ohne Unterstreichung, in keinem Zustand. Hover nur über die Opazität. */
   .beitraege a .ttl{text-decoration:none}

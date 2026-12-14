@@ -285,6 +285,12 @@ Neue EN-Sätze T166 (Arbeitsfassung, bitte prüfen):
   „Rubrik · N° 00X". Kein neuer Text. Auf artikel-muenchen-1836-en steht die Folgenummer der Reihe
   („No. 02") weiter davor — zu klären, ob beide Nummern nebeneinander bleiben sollen.
 
+Neue EN-Sätze T166 C (Arbeitsfassung, bitte prüfen):
+– journal-en, neben der h1: der Zufallslink „Read anything. →" (DE „Irgendwas lesen. →"). Er öffnet
+  einen zufälligen Artikel, ohne JavaScript den neuesten.
+  Zu prüfen: „Read anything." soll die Gleichgültigkeit des Deutschen tragen — kein Versprechen, eher
+  ein Achselzucken. Der Punkt vor dem Pfeil steht in beiden Sprachen.
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

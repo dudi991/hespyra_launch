@@ -544,6 +544,19 @@
      Serifenschrift auf dieser Größe die Luft. Diese eine Regel ist der ganze Versuch. */
   .journal-wrap.oben h1{font-family:"Newsreader",serif;letter-spacing:-.025em}
   .journal .stamp.gross{font-size:12px;margin-top:22px}
+  /* T166 C (zum Ausprobieren, eigener Commit): Der Zufallslink steht ab 768px rechts neben der h1 auf
+     deren Grundlinie — der Kopf ist schon ein Raster mit align-items:baseline, er bekommt dafür eine
+     zweite Spalte, und die Datumszeile läuft weiter über beide. Darunter steht er einfach unter der
+     h1, im Zeilenabstand des Kopfes. Diese Regeln und das Markup sind der ganze Versuch. */
+  .journal-wrap.oben .head .zufall{margin:0}
+  .journal-wrap.oben .head .zufall .arw{display:inline-block;transition:transform .35s var(--ease)}
+  .journal-wrap.oben .head .zufall a:hover .arw{transform:translateX(4px)}
+  @media(min-width:768px){
+    .journal-wrap.oben .head{grid-template-columns:minmax(0,1fr) auto}
+    .journal-wrap.oben .head h1{grid-column:1;grid-row:1}
+    .journal-wrap.oben .head .zufall{grid-column:2;grid-row:1;justify-self:end}
+    .journal-wrap.oben .head .stamp{grid-column:1/3}
+  }
   /* Beiträge: zwei je Reihe wie die Abendorte der Startseite, 3:2, auf 390 gestapelt.
      Reihenfolge nach Datum, nicht nach Rubrik. Die Rubrik steht im Kicker, sonst nirgends. */
   .beitraege{display:grid;gap:34px var(--gap);margin-top:clamp(40px,5vw,64px)}
@@ -787,6 +800,10 @@
 <section class="journal col">
   <div class="head">
     <h1>A magazine<br class="nur-mobil"> about the evening.</h1>
+    <!-- T166 C (zum Ausprobieren, eigener Commit): Zufallslink. Das href ist der neueste Artikel —
+         so führt er auch ohne JavaScript irgendwohin. Das Skript am Seitenende setzt ein zufälliges
+         Ziel aus der festen Liste. -->
+    <p class="zufall"><a class="link" href="artikel-letzte-runde-en.html">Read anything. <span class="arw">→</span></a></p>
     <p class="stamp gross">Latest · 27 September, 18:00</p>
   </div>
   <ul class="rubriken">
@@ -1038,6 +1055,17 @@
         io.observe(b);
       }
     }
+  })();
+
+  // T166 C (zum Ausprobieren, eigener Commit): Zufallslink. Bei jedem Laden und vor jedem Klick ein
+  // zufälliges Ziel aus der festen Liste — alle Artikel, ORTSZEIT ist keiner und steht nicht darin.
+  // Kein preventDefault: der Link bleibt ein Link, also auch für neuen Tab und Mittelklick. Ohne
+  // JavaScript bleibt das href aus dem Markup stehen, der neueste Artikel.
+  (function(){
+    var a=document.querySelector('.zufall a'); if(!a)return;
+    var artikel=['artikel-letzte-runde-en.html','artikel-dienstag-en.html','artikel-2114-mail-en.html','artikel-muenchen-1836-en.html','artikel-stadt-nebenan-en.html','artikel-tisch-en.html','artikel-see-en.html'];
+    function neu(){a.setAttribute('href',artikel[Math.floor(Math.random()*artikel.length)])}
+    neu(); a.addEventListener('mouseenter',neu); a.addEventListener('focus',neu);
   })();
 
   // Bilder einblenden

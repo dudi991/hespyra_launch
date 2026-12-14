@@ -593,7 +593,11 @@
     font-variant-numeric:tabular-nums;color:var(--ink-soft);margin:clamp(40px,5vw,56px) 0 0}
   .artikel .ortszeit-stempel .dot{color:var(--akzent)}
   @media(min-width:860px){.artikel .ortszeit-stempel{grid-column:4/10}}
-  .artikel .ende{margin-top:var(--raum-mit)}
+  /* T175: Die Artikel der Reihe „100 Menschen. 100 Abende." tragen ihren Ortszeit-Stempel unter dem
+     Titel (.akopf .ortzeile) und keinen zweiten am Textende. Ohne ihn steht „Weiterlesen" dort, wo
+     sonst der Stempel steht — mit demselben Abstand zum letzten Absatz, den der Stempel hätte
+     (clamp(40px,5vw,56px) statt --raum-mit). */
+  .artikel .ende{margin-top:clamp(40px,5vw,56px)}
   @media(min-width:860px){.artikel .ende{grid-column:4/10}}
   .artikel .text .zeit{font-family:"IBM Plex Mono",monospace;font-size:.74em;letter-spacing:.03em;
     font-variant-numeric:tabular-nums;color:var(--ink-soft);white-space:nowrap}
@@ -678,7 +682,7 @@
   @media(max-width:767px){:root{--klein:13px}}
   .label,.journal .kicker,.journal .stamp,.journal .stamp.gross,.beitraege .kicker,.beitraege .meta-zeile,
   .akopf .kicker,.akopf .meta,.rubriken .rub,.rubrikkopf .kicker,.rubrikkopf .zahl,
-  .ortszeit-rubrik > .kicker,.naechste .kicker,.artikel .ortszeit-stempel,
+  .ortszeit-rubrik > .kicker,.artikel .ortszeit-stempel,
   .artikel .ende .label{font-size:var(--klein)}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="1ecf682b-8921-492c-9b42-71f46a9cae65"></script>
@@ -772,9 +776,6 @@
     <p>Ob das ein guter Abend war?</p>
     <p>Er überlegt länger, als man erwartet. „Es ist nichts passiert. Aber ich hab alles selbst entschieden. Isar statt Hauptstraße, Kneipe statt Sofa, gehen statt bleiben.“ Pause. „Ich glaub, das reicht mir als Definition.“</p>
   </div>
-  <!-- T174 Schlusszeichen nach der Vorlage (T163): Ortszeit-Stempel. Ort und Uhrzeit stehen noch
-       als Platzhalter. -->
-  <p class="ortszeit-stempel"><span class="ph">[Ort]</span> <span class="dot">·</span> <span class="ph">[Uhrzeit]</span></p>
   <!-- T174 Weiterlesen nach der Vorlage (T163): Label, genau ein Titel als Textlink mit Pfeil, darunter
        der Weg zurück ins Journal. Das Ziel ist dasselbe wie das der bisherigen Bildkachel. -->
   <div class="ende">

@@ -340,9 +340,9 @@ Neue EN-Sätze T174 (Arbeitsfassung, bitte prüfen):
   / Everyone out, nobody in a hurry.", data-ort „Munich". Der Weg zurück heißt jetzt „← To the
   journal" und führt auf journal-en.html statt auf journal.html.
 – Alle englischen Artikelseiten, Ortszeit-Stempel am Textende: die eckigen Platzhalter heißen
-  „[Place]" und „[Time]" (DE „[Ort]" und „[Uhrzeit]"). Zu klären: artikel-dienstag-en.html, die
-  Vorlage, trägt dort weiterhin die deutschen Klammern — sie stand nicht im Auftrag. Bitte sagen, ob
-  sie nachgezogen werden soll.
+  „[Place]" und „[Time]" (DE „[Ort]" und „[Uhrzeit]"). T175 hat artikel-dienstag-en.html nachgezogen;
+  die Artikel der Reihe „100 People. 100 Evenings." tragen seitdem gar keinen Stempel am Textende
+  mehr, nur den unter dem Titel.
 – Keine neuen Sätze, nur neue Orte: „Read on" (Label über der Empfehlung) und „← To the journal"
   stehen jetzt auf allen englischen Artikelseiten, bisher nur auf artikel-dienstag-en.
 – Lesezeit im Artikelkopf, englische Fassung: „2 minutes" bzw. „3 minutes". Drei englische Artikel

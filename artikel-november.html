@@ -485,13 +485,12 @@
 
   /* ---------- Sprechstunde ---------- */
   footer{margin-top:var(--raum-eng);padding:0 0 70px;font-size:14.5px;line-height:1.65}
-  /* ---------- T154: Der Safranpunkt heißt „jetzt" ---------- */
-  /* Am Footer steht er in der Sprechzeit vor der Telefonnummer, sonst ist er gar nicht da —
-     kein Platzhalter, kein Leerraum. Größe und Zeichen wie der Punkt zwischen Ort und Uhrzeit
-     in der Kopfzeile. Keine Bewegung, kein zusätzlicher Text. */
-  footer .jetzt{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--akzent);
-    margin-right:.3em}
-  footer .jetzt[hidden]{display:none}
+  /* ---------- T154/T155: Der Safranpunkt heißt „jetzt" ---------- */
+  /* T155: Kein zusätzliches Zeichen mehr. Der Trennpunkt zwischen E-Mail und Nummer, der ohnehin
+     dort steht, färbt sich in der Sprechzeit safran. Größe, Platz und Abstände bleiben, wie sie
+     vor T154 waren — ein Leerzeichen davor, eines dahinter. Keine Bewegung, kein Zusatztext. */
+  footer .jetzt{color:inherit}
+  footer .jetzt.an{color:var(--akzent)}
   /* T154: Jede Anmeldebestätigung beginnt mit der Uhrzeit des Besuchers. Die Uhrzeit in Mono,
      der Rest bleibt Fließtext. */
   .stempel .uhr{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
@@ -760,7 +759,7 @@
     </div>
     <div>
       <span class="soft">Abendsprechstunde 18–21 Uhr. Wer abhebt, arbeitet hier.</span><br>
-      <a href="mailto:hallo@hespyra.com">hallo@hespyra.com</a> · <span class="jetzt" role="img" aria-label="jetzt erreichbar" hidden>·</span><a href="tel:+491727599218">0172 7599218</a><br>
+      <a href="mailto:hallo@hespyra.com">hallo@hespyra.com</a> <span class="jetzt" aria-hidden="true">·</span> <a href="tel:+491727599218">0172 7599218</a><br>
       <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a><br>
       <a href="https://www.instagram.com/hespyra/" target="_blank" rel="noopener" aria-label="HESPYRA auf Instagram">Instagram</a>
       <p class="disc">Nahrungs&shy;ergänzungs&shy;mittel sind kein Ersatz für eine ausgewogene, abwechslungsreiche Ernährung und eine gesunde Lebensweise.</p>
@@ -806,10 +805,15 @@
     };
 
     // Der Punkt an der Sprechstunde. Prüfung beim Laden und danach jede Minute.
+    // T155: Der Punkt ist der Trennpunkt selbst. In der Sprechzeit trägt er Safran und sagt
+    // Screenreadern, was er bedeutet; sonst ist er grau und für sie gar nicht da.
     window.hespyraPunkt=function(){
       var punkt=document.querySelector('footer .jetzt'); if(!punkt)return;
       var u=window.hespyraUhr(true);
-      punkt.hidden=!(TAGE.indexOf(tag())>=0 && u[0]>=VON && u[0]<BIS);
+      var an=TAGE.indexOf(tag())>=0 && u[0]>=VON && u[0]<BIS;
+      punkt.classList.toggle('an',an);
+      if(an){punkt.removeAttribute('aria-hidden');punkt.setAttribute('role','img');punkt.setAttribute('aria-label','jetzt erreichbar');}
+      else{punkt.removeAttribute('role');punkt.removeAttribute('aria-label');punkt.setAttribute('aria-hidden','true');}
     };
     window.hespyraPunkt();
     setInterval(window.hespyraPunkt,60000);

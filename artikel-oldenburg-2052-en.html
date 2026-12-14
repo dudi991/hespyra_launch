@@ -485,6 +485,16 @@
 
   /* ---------- Sprechstunde ---------- */
   footer{margin-top:var(--raum-eng);padding:0 0 70px;font-size:14.5px;line-height:1.65}
+  /* ---------- T154: Der Safranpunkt heißt „jetzt" ---------- */
+  /* Am Footer steht er in der Sprechzeit vor der Telefonnummer, sonst ist er gar nicht da —
+     kein Platzhalter, kein Leerraum. Größe und Zeichen wie der Punkt zwischen Ort und Uhrzeit
+     in der Kopfzeile. Keine Bewegung, kein zusätzlicher Text. */
+  footer .jetzt{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--akzent);
+    margin-right:.3em}
+  footer .jetzt[hidden]{display:none}
+  /* T154: Jede Anmeldebestätigung beginnt mit der Uhrzeit des Besuchers. Die Uhrzeit in Mono,
+     der Rest bleibt Fließtext. */
+  .stempel .uhr{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
   footer .col{position:relative;padding:clamp(40px,5vw,64px) var(--gap) 0;display:grid;gap:30px var(--gap)}
   footer .col::before{content:"";position:absolute;left:var(--gap);right:var(--gap);top:0;height:1px;background:var(--hair)}
   @media(min-width:860px){
@@ -735,7 +745,7 @@
     <button type="submit">Sign up</button>
   </form>
   <p class="nl-err" id="nl-err" role="alert" hidden>Please enter a valid email address.</p>
-  <p class="nl-ok" id="nl-done" role="status" hidden>An email is on its way. Confirm it, and the next one follows.</p>
+  <p class="nl-ok" id="nl-done" role="status" hidden><span class="stempel"></span>An email is on its way. Confirm it, and the next one follows.</p>
   <p class="fine">Unsubscribe anytime, details in the <a class="link" href="datenschutz-en.html">privacy policy</a>.</p>
   </div>
 </section>
@@ -750,13 +760,61 @@
     </div>
     <div>
       <span class="soft">Call us in the evening, 18:00–21:00. Whoever answers works here.</span><br>
-      <a href="mailto:hallo@hespyra.com">hallo@hespyra.com</a> · <a href="tel:+491727599218">+49 172 7599218</a><br>
+      <a href="mailto:hallo@hespyra.com">hallo@hespyra.com</a> · <span class="jetzt" role="img" aria-label="available now" hidden>·</span><a href="tel:+491727599218">+49 172 7599218</a><br>
       <a href="impressum-en.html">Legal notice</a> · <a href="datenschutz-en.html">Privacy</a><br>
       <a href="https://www.instagram.com/hespyra/" target="_blank" rel="noopener" aria-label="HESPYRA on Instagram">Instagram</a>
       <p class="disc">Food supplements should not be used as a substitute for a varied, balanced diet and a healthy lifestyle. Do not exceed the recommended daily dose. Keep out of reach of young children.</p>
     </div>
   </div>
 </footer>
+<!-- T154: Der Safranpunkt #C24F16 bedeutet auf der ganzen Website „jetzt". Hier hängt er an der
+     Abendsprechstunde. Die Zeit kommt aus Europe/Berlin, nicht von der Uhr des Besuchers — die
+     Sprechstunde richtet sich nach uns, nicht nach seiner Zeitzone. Hier stehen außerdem die
+     Hilfsfunktionen für jede Uhrzeit der Seite, damit es nur eine Stelle gibt, die ?uhr=HH:MM kennt. -->
+<script>
+  (function(){
+    var TAGE=[0,1,2,3,4,5,6];   // Wochentage der Sprechstunde, 0 = Sonntag. Voreinstellung: täglich.
+    var VON=18, BIS=21;         // ab 18:00, letzte Minute 20:59
+    var NOTIERT='Noted.';
+
+    function zahl(n){return n<10?'0'+n:''+n}
+    // ?uhr=HH:MM geht immer vor (Testhilfe). Sonst: berlin=true die deutsche Zeit, sonst die des Besuchers.
+    window.hespyraUhr=function(berlin){
+      var q=/[?&]uhr=(\d{1,2})[:.](\d{2})/.exec(location.search);
+      if(q){var h=+q[1],m=+q[2];if(h>=0&&h<24&&m>=0&&m<60)return [h,m];}
+      var d=new Date();
+      if(berlin){try{
+        var s=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit',hour12:false}).format(d).split(':');
+        return [+s[0],+s[1]];
+      }catch(e){}}
+      return [d.getHours(),d.getMinutes()];
+    };
+    window.hespyraHHMM=function(berlin){var u=window.hespyraUhr(berlin);return zahl(u[0])+':'+zahl(u[1])};
+    // Wochentag in Deutschland. Über das Datum in Berlin, nicht über die Zeitzone des Besuchers.
+    function tag(){try{
+      var s=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+      return new Date(s+'T00:00:00Z').getUTCDay();
+    }catch(e){return new Date().getDay()}}
+
+    // Zeitstempel einer Anmeldebestätigung: Uhrzeit des Besuchers in Mono, dann „Noted.".
+    window.hespyraStempel=function(el){
+      if(!el)return; var s=el.querySelector('.stempel'); if(!s)return;
+      while(s.firstChild)s.removeChild(s.firstChild);
+      var u=document.createElement('span'); u.className='uhr';
+      u.textContent=window.hespyraHHMM(false);
+      s.appendChild(u); s.appendChild(document.createTextNode('. '+NOTIERT+' '));
+    };
+
+    // Der Punkt an der Sprechstunde. Prüfung beim Laden und danach jede Minute.
+    window.hespyraPunkt=function(){
+      var punkt=document.querySelector('footer .jetzt'); if(!punkt)return;
+      var u=window.hespyraUhr(true);
+      punkt.hidden=!(TAGE.indexOf(tag())>=0 && u[0]>=VON && u[0]<BIS);
+    };
+    window.hespyraPunkt();
+    setInterval(window.hespyraPunkt,60000);
+  })();
+</script>
 
 <script>
   // Reveal beim Scrollen (nur Bilder)
@@ -846,7 +904,7 @@
       if(!RE.test(v)){e.preventDefault();err.hidden=false;i.setAttribute('aria-invalid','true');i.focus();return;}
       i.value=v;err.hidden=true;i.removeAttribute('aria-invalid');
       try{if(window.umami&&typeof umami.track==='function')umami.track('newsletter_submit',{source:'artikel-oldenburg-2052-en'});}catch(x){}
-      setTimeout(function(){f.hidden=true;ok.hidden=false;},0);   // nach dem Absenden ausblenden, damit der POST sicher startet
+      setTimeout(function(){f.hidden=true;window.hespyraStempel&&window.hespyraStempel(ok);ok.hidden=false;},0);   // nach dem Absenden ausblenden, damit der POST sicher startet
     });
   })();
 

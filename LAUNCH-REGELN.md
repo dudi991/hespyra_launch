@@ -4,7 +4,8 @@ Beim Einbau von Preis, Warenkorb und Checkout bleibt unverändert:
   Verkaufsseiten („Zum Kakao", „Zum Löffel"). 1px Rand in Tinte, transparenter Grund, sonst wie der
   gefüllte Knopf. Sonst nirgends.
 – kein Rabatt fürs Newsletter-Anmelden, kein Popup, kein Overlay
-– Farben: paper #fbfbf9, ink #14140f, hairline #dedcd4, navy #141F33, Safran #C24F16 nur als Trennpunkt
+– Farben: paper #fbfbf9, ink #14140f, hairline #dedcd4, navy #141F33, Safran #C24F16 nur als Punkt
+  (Trennpunkt und, seit T154, Jetzt-Punkt — siehe unten)
 – Ortszeit, Schlusszeile, Wahrheit-Band, Reihenfolge der Abschnitte
 – Mono nur für Zeit, Menge, Preis, Charge
 – Kauf-Knopf auf den Verkaufsseiten: „In den Warenkorb", sonst nichts
@@ -32,3 +33,14 @@ Löffel: Edelstahl, Gravur „6 g", kein Logo. Produktbilder zeigen den echten L
 Humor: höchstens ein trockener Satz pro Abschnitt. Der interessante Satz darf klein sein; danach nicht erklären.
 
 Journal: fünf Rubriken (Beobachtungen, Abendkultur, 100 Menschen. 100 Abende., ORTSZEIT, Unternehmungen). Unternehmungen-Bilder und -Texte nur in Abendwelt und Journal, nie in Produktabschnitten.
+
+Safranpunkt (T154): Der Punkt in Safran #C24F16 bedeutet auf der ganzen Website „jetzt". Er steht
+zwischen Ort und Uhrzeit in der Kopfzeile, in den Bildunterschriften der Momente — und seit T154 vor
+der Telefonnummer im Footer, solange die Abendsprechstunde läuft (18:00 bis 20:59 deutscher Zeit,
+Europe/Berlin, nicht die Uhr des Besuchers). Außerhalb dieser Zeit ist kein Punkt im Layout. Safran
+wird für nichts anderes benutzt: kein Hinweis, kein Knopf, keine Fläche.
+
+Projektpfad (T154): 404.html trägt <base href="/hespyra_launch/">. Der Server liefert die Datei unter
+jeder falschen Adresse aus, auch aus Unterordnern — relative Pfade zeigten dann ins Leere. Beim Umzug
+auf die eigene Domain wird dort aus /hespyra_launch/ ein /. Eine Stelle, eine Zeile. Alle übrigen
+Seiten bleiben bei relativen Pfaden.

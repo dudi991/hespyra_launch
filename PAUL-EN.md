@@ -212,6 +212,19 @@ Offen: Die englischen Texte der Rezepturseite aus T149 bis T152 (Einstieg, Schlu
 Entwicklungsnotizen, neue Zutatentexte, Datenblatt-Schalter) stehen noch nicht in dieser Datei. Die
 Orders haben es nicht verlangt — nachzutragen, bevor der native pass läuft.
 
+Neue EN-Sätze T154 (Arbeitsfassung, bitte prüfen):
+– Alle englischen Seiten, Footer: Der Safranpunkt vor der Telefonnummer trägt für Screenreader
+  „available now" (DE „jetzt erreichbar"). Sichtbarer Text kommt nicht dazu — der Punkt steht allein.
+– Alle englischen Anmeldebestätigungen (Newsletter und Startmail) beginnen jetzt mit der Uhrzeit des
+  Besuchers und „Noted." (DE „Notiert."), zum Beispiel „19:42. Noted. An email is on its way. Confirm
+  it, and the next one follows." Der bestehende Satz bleibt unverändert dahinter stehen.
+– Neue Fehlerseite 404.html, englische Fassung (greift, wenn die aufgerufene Adresse auf -en.html
+  endet): „It’s HH:MM. This page has finished for the day." (DE „Es ist HH:MM. Diese Seite hat schon
+  Feierabend.") und darunter der Textlink „Back to the start →" (DE „Zur Startseite →").
+  Zu prüfen: „has finished for the day" soll dasselbe trockene Feierabend-Bild tragen wie im
+  Deutschen. Falls das im Englischen nicht trägt, bitte eine Alternative vorschlagen.
+  Ohne JavaScript erscheint die deutsche Fassung ohne Uhrzeit — auch unter einer -en-Adresse.
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

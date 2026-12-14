@@ -315,6 +315,24 @@ Neue EN-Sätze T170 (Arbeitsfassung, bitte prüfen):
   länger (412 bzw. 408 Wörter gegen 382 und 377). Wenn die Übersetzung beim Durchgang kürzer wird,
   fällt die Angabe von selbst wieder auf 2 min; bitte dann Bescheid geben.
 
+Neue EN-Sätze T173 (Arbeitsfassung, bitte prüfen):
+– was-drin-ist-en, Summenzeile unter der Tabelle, zweiter Satz: „For extracts and compounds, the table
+  lists the amount contained, not the weight of the raw material." (DE „Die Tabelle nennt bei Extrakten
+  und Verbindungen die enthaltene Menge, nicht das Gewicht des Rohstoffs.") Der erste Satz bleibt, wie
+  er war; neu ist nur der zweite, und er steht in Plex Sans statt in Mono.
+– index-en, FAQ „Isn't this just a good cocoa?": der Link heißt jetzt „What's in it" statt
+  „What's inside" — derselbe Name wie in Navigation und Fußzeile.
+– kakao-en, Meta-Beschreibung: „One scoop, one minute." statt „One spoon, one minute."
+– kakao-en und loeffel-en, Alt-Texte der beiden Zubereitungsbilder: „Glass with scoop" und
+  „Cocoa, vanilla and scoop" statt „… with spoon" und „… and spoon". Die data-alt-Texte daneben
+  sagten schon vorher scoop.
+– artikel-letzte-runde-en trug als einzige englische Seite die deutsche Schlusszeile im Markup
+  („Es ist 21:40." / „Der Abend ist noch offen."). Ohne JavaScript stand dort also Deutsch. Jetzt wie
+  auf allen anderen englischen Seiten: „It's --:--." / „You've still got an evening."
+– Keine neuen Sätze, nur neue Orte: die sechs Zeitfenster der Schlusszeile (T153) gelten jetzt auf
+  allen Seiten, die die Zeile zeigen, nicht mehr nur auf der Startseite. Die englischen Sätze sind
+  unverändert; die deutschen nennen die Stunde jetzt überall mit „Uhr", wie bisher nur die Startseite.
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

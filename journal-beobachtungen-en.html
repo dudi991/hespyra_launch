@@ -90,7 +90,11 @@
   h3{font-size:clamp(22px,3vw,30px);line-height:1.1;letter-spacing:-.02em;font-weight:500;margin:0}
   .lead{font-size:clamp(17px,1.5vw,20px);line-height:1.5;letter-spacing:-.005em;margin:0}
   h1,h2,h3{text-wrap:balance;hyphens:manual}
-  .lead,.small,.answer,.excerpt,.cap{text-wrap:pretty;hyphens:auto}
+  /* T173: Kurze Wörter werden nicht getrennt — erst ab acht Buchstaben, und nie weniger als vier
+     davor oder dahinter. hyphenate-limit-chars gilt in Chrome, Edge und Safari ab 17; die beiden
+     -webkit-Zeilen decken die älteren Safari-Fassungen ab. */
+  .lead,.small,.answer,.excerpt,.cap{text-wrap:pretty;hyphens:auto;
+    hyphenate-limit-chars:8 4 4;-webkit-hyphenate-limit-before:4;-webkit-hyphenate-limit-after:4}
   .small{font-size:14.5px;line-height:1.55;letter-spacing:0}
   .soft{color:var(--ink-soft)}
   .ort{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;letter-spacing:.01em}
@@ -413,6 +417,10 @@
     max-width:34ch;margin:0;text-wrap:balance}
   .schluss-zeit #sc-zeit{font-family:"IBM Plex Mono",monospace;font-weight:400;font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:#93a0ba}
   .schluss-zeit .dp{font-family:"IBM Plex Sans",sans-serif;font-weight:500;color:inherit}
+  /* T173: Ohne JavaScript fehlt der Zeitteil und der Satz steht allein — wie auf der Startseite seit
+     T125. Die Klasse .js-uhr setzt das Skript am Seitenende. */
+  .sc-zeitteil{display:none}
+  .js-uhr .sc-zeitteil{display:inline}
 
   /* ---------- 9 PRODUKT: ein Commerce-Moment ---------- */
   .produkt h2{font-size:clamp(34px,5.6vw,64px);letter-spacing:-.035em}
@@ -666,7 +674,7 @@
   /* T28 Mobil: Schlusszeile bricht nur nach dem Punkt — Zeitteil und Satz je eine Zeile, innen kein Umbruch.
      Journal-Titel und -Anriss (Newsreader): keine automatische Silbentrennung. */
   @media(max-width:767px){
-    .schluss-zeit .sc-zeitteil,.schluss-zeit #sc-satz{display:block;white-space:nowrap}
+    .js-uhr .schluss-zeit .sc-zeitteil,.schluss-zeit #sc-satz{display:block;white-space:nowrap}
     .journal .ttl,.journal .excerpt{hyphens:manual}
   }
   /* LAUNCH: Bestellen als Rahmen-Knopf in Textfarbe, ohne Unterstreichung; Hover invertiert.
@@ -823,7 +831,7 @@
   <div class="links"><a class="link" href="journal-en.html">← To the journal</a></div>
   
   <div class="schluss">
-    <p class="schluss-zeit"><span class="sc-zeitteil">It’s <span id="sc-zeit">21<span class="dp">:</span>40</span>.</span> <span id="sc-satz">You’ve still got an evening.</span></p>
+    <p class="schluss-zeit"><span class="sc-zeitteil">It’s <span id="sc-zeit">--<span class="dp">:</span>--</span>.</span> <span id="sc-satz">You’ve still got an evening.</span></p>
   </div>
 </section>
 </div>
@@ -1059,17 +1067,63 @@
   })();
 
   // Ortszeit in der Navigation: kuratiert und statisch. Schlusszeile: lokale Gerätezeit des Besuchers.
+  // T173: Eine gemeinsame Umsetzung für alle Seiten, die die Schlusszeile zeigen — ein Skript, eine
+  // Textliste. Vorher gab es drei Fassungen: sechs Zeitfenster nur auf der Startseite (T153), zwei
+  // auf allen anderen Seiten und eine dritte mit der Dienstags-Sonderzeile (T163). Jetzt steht dieser
+  // Block auf jeder Seite gleich; was sich unterscheidet, steht in TXT und kommt aus dem
+  // lang-Attribut der Seite. Deutsch nennt die Stunde mit „Uhr", Englisch ohne.
+  // Uhrzeit und Satz stammen aus derselben Minute: window.hespyraUhr (T154), damit ?uhr=HH:MM überall
+  // gilt. Die Sonderzeile eines Artikels geht vor (T163: data-sondertag/-sonderzeit/-sondersatz am
+  // <article>, Testhilfe ?tag=0..6). Ohne JavaScript bleibt der Satz stehen, der im Markup steht, und
+  // der Zeitteil davor ist ausgeblendet — sichtbar wird er erst mit .js-uhr am <html>.
   (function(){
+    var TXT={
+      de:{vor:'Es ist ',nach:'\u00a0Uhr.',
+        saetze:['Definitionssache.','Bis heute Abend.','Dauert noch ein bisschen.','Könnte man langsam anfangen.','Der Abend ist noch jung.','Immer noch Abend.'],
+        zuletzt:'Zuletzt · ',tagpunkt:'. ',
+        monate:['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember']},
+      en:{vor:'It’s ',nach:'.',
+        saetze:['A matter of definition.','See you this evening.','A while to go yet.','One could make a start.','The evening is still young.','Still evening.'],
+        zuletzt:'Latest · ',tagpunkt:' ',
+        monate:['January','February','March','April','May','June','July','August','September','October','November','December']}
+    };
+    // T153: Sechs Zeitfenster nach der lokalen Uhrzeit des Besuchers — 0–4, 5–11, 12–16, 17–18,
+    // 19–21, 22–23 Uhr. Wechsel im Minutentakt dieser Uhr.
+    var GRENZEN=[5,12,17,19,22];
+    var T=TXT[(document.documentElement.lang||'de').slice(0,2)==='en'?'en':'de'];
     function pad(n){return String(n).padStart(2,'0')}
+    // T163: Wochentag des Besuchers, 0 = Sonntag. Testhilfe ?tag=0..6 setzt ihn.
+    function wtag(){var q=/[?&]tag=([0-6])(?!\d)/.exec(location.search);return q?+q[1]:new Date().getDay()}
+    // T163: Der Zeitteil wird neu gesetzt, der Knoten #sc-zeit bleibt derselbe — seine Mono-Ziffern
+    // und der Doppelpunkt in .dp hängen an ihm.
+    function zeitteil(vor,nach){
+      var zt=document.querySelector('.schluss-zeit .sc-zeitteil'),sc=document.getElementById('sc-zeit');
+      if(!zt||!sc)return;
+      while(zt.firstChild)zt.removeChild(zt.firstChild);
+      zt.appendChild(document.createTextNode(vor));zt.appendChild(sc);zt.appendChild(document.createTextNode(nach));
+    }
     function tick(){
-      var now=new Date();
-      var sc=document.getElementById('sc-zeit'); if(sc) sc.innerHTML=pad(now.getHours())+'<span class="dp">:</span>'+pad(now.getMinutes());
-      // Zwei Zeitfenster: 05–16:59 und 17–04:59.
-      var st=document.getElementById('sc-satz'), h=now.getHours();
-      if(st){ st.textContent = (h>=5 && h<17) ? 'The evening is still coming.' : 'You’ve still got an evening.'; }
+      var u=window.hespyraUhr?window.hespyraUhr(false):(function(){var d=new Date();return [d.getHours(),d.getMinutes()]})();
+      var h=u[0];
+      var sc=document.getElementById('sc-zeit'); if(sc) sc.innerHTML=pad(h)+'<span class="dp">:</span>'+pad(u[1]);
+      var st=document.getElementById('sc-satz');
+      // T163 Sonderzeile: Wochentag und Texte stehen am Artikel, nicht im Skript.
+      var a=document.querySelector('.artikel[data-sondertag]'), zeile=document.querySelector('.schluss-zeit');
+      var sonder=!!(a && +a.getAttribute('data-sondertag')===wtag() && a.getAttribute('data-sonderzeit'));
+      if(zeile)zeile.classList.toggle('sonder',sonder);
+      if(sonder){
+        var teil=a.getAttribute('data-sonderzeit').split('{zeit}');
+        zeitteil(teil[0],teil[1]||'');
+        if(st)st.textContent=a.getAttribute('data-sondersatz')||'';
+        return;
+      }
+      zeitteil(T.vor,T.nach);
+      var i=0; while(i<GRENZEN.length && h>=GRENZEN[i])i++;
+      if(st)st.textContent=T.saetze[i];
     }
     // Journal-Stempel aus den Artikeldaten
-    (function(){var s=document.querySelector('.journal .stamp');if(!s)return;var ds=Array.prototype.map.call(document.querySelectorAll('.journal [data-published]'),function(a){return a.getAttribute('data-published')}).sort().pop();if(!ds)return;var d=new Date(ds),M=['January','February','March','April','May','June','July','August','September','October','November','December'];s.textContent='Latest · '+d.getDate()+' '+M[d.getMonth()]+', '+pad(d.getHours())+':'+pad(d.getMinutes());})();
+    (function(){var s=document.querySelector('.journal .stamp');if(!s)return;var ds=Array.prototype.map.call(document.querySelectorAll('.journal [data-published]'),function(a){return a.getAttribute('data-published')}).sort().pop();if(!ds)return;var d=new Date(ds);s.textContent=T.zuletzt+d.getDate()+T.tagpunkt+T.monate[d.getMonth()]+', '+pad(d.getHours())+':'+pad(d.getMinutes());})();
+    document.documentElement.classList.add('js-uhr');
     window.hespyraTick=tick;
     tick();
     setTimeout(function(){tick();setInterval(tick,60000)}, 1000*(61-new Date().getSeconds()));

@@ -96,7 +96,11 @@
   h3{font-size:clamp(22px,3vw,30px);line-height:1.1;letter-spacing:-.02em;font-weight:500;margin:0}
   .lead{font-size:clamp(17px,1.5vw,20px);line-height:1.5;letter-spacing:-.005em;margin:0}
   h1,h2,h3{text-wrap:balance;hyphens:manual}
-  .lead,.small,.answer,.excerpt,.cap{text-wrap:pretty;hyphens:auto}
+  /* T173: Kurze Wörter werden nicht getrennt — erst ab acht Buchstaben, und nie weniger als vier
+     davor oder dahinter. hyphenate-limit-chars gilt in Chrome, Edge und Safari ab 17; die beiden
+     -webkit-Zeilen decken die älteren Safari-Fassungen ab. */
+  .lead,.small,.answer,.excerpt,.cap{text-wrap:pretty;hyphens:auto;
+    hyphenate-limit-chars:8 4 4;-webkit-hyphenate-limit-before:4;-webkit-hyphenate-limit-after:4}
   .small{font-size:14.5px;line-height:1.55;letter-spacing:0}
   .soft{color:var(--ink-soft)}
   .ort{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;letter-spacing:.01em}
@@ -278,6 +282,10 @@
      Rückweg: src wieder auf uploads/hero-glas-test.webp stellen und die drei Zahlen auf .7772 / .8003 / .198. */
   .hero{--hero-h:max(min(640px, 100svh - var(--bar-h)), 100svh - var(--bar-h) - 1px)}   /* T14: = tatsächliche Hero-Höhe; Glas relativ dazu */
   @media(max-width:600px){.hero{--hero-h:88svh}}
+  /* T173: Die Bildhöhe des Glases steht in --glas-h statt überall als .70 × --hero-h. Unter 768px ist
+     das derselbe Wert wie zuvor; ab 768px deckelt ihn der Block weiter unten auf den Platz, der über
+     der Überschrift wirklich frei ist. */
+  .hero{--glas-h:calc(.70 * var(--hero-h))}
   .hero .full{overflow:hidden}
   /* T136: Der Anker steht jetzt als erstes Kind in der h1 und sitzt an deren Oberkante — 0 × 0, außerhalb
      des Textflusses. Vorher war er ein Rasterfeld hinter der h1, und die Lage des Glases wurde aus der
@@ -294,16 +302,16 @@
      EN-Messung aus T95. */
   @media(max-width:767px){.hero .glas{--punkt-em:11.905}}
   @media(max-width:600px){.hero .glas{font-size:clamp(44px,12vw,50px);--punkt-em:6.105}}
-  .hero .glas img{position:absolute;display:block;width:auto;height:calc(.70 * var(--hero-h));
+  .hero .glas img{position:absolute;display:block;width:auto;height:var(--glas-h);
     /* T8.1: gespiegelt — Schatten fällt nach rechts. Rechte Glaskante (gespiegelt bei 77,7 % der Bildbreite) schließt mit dem
        Punkt hinter „vanilla.“ ab: Punkt-Ende = h1-Anfang + var(--punkt-em) em. T95: eigene EN-Messung statt des DE-Werts
        (vorher 11.905 em von DE übernommen, dadurch stand das Glas 141 px rechts vom Satzende).
        T130: Bildbreite = 1.3333 × Höhe (4:3 statt 4:5), gespiegelte Glaskante bei 71,82 % der Bildbreite. */
     transform:scaleX(-1);
-    left:calc(var(--punkt-em) * 1em - .7182 * 1.3333 * .70 * var(--hero-h));
+    left:calc(var(--punkt-em) * 1em - .7182 * 1.3333 * var(--glas-h));
     /* T17/T136: Sichtbare Glas-Unterkante 24px über der h1-Oberkante. Anker = h1-Oberkante; die sichtbare
        Unterkante liegt .1455 × Bildhöhe über der Bildunterkante. */
-    bottom:calc(24px - .1455 * .70 * var(--hero-h));
+    bottom:calc(24px - .1455 * var(--glas-h));
     /* Render-Hintergrund ist 254, nicht 255: ohne Anhebung steht die Bildfläche eine Stufe dunkler als --paper (sichtbarer Rahmen). */
     filter:brightness(1.01);
     -webkit-mask-image:linear-gradient(to right,transparent,#000 20%);mask-image:linear-gradient(to right,transparent,#000 20%)}
@@ -311,7 +319,7 @@
      Grundregel und hängt seit T136 nicht mehr an der Zeilenzahl. */
   /* Variante hero--ebene (Klasse am <section>): Glas-Unterkante auf 35 % der Versalhöhe von Zeile 1, Glas überlappt die h1 (T8.1).
      Zeile-1-Oberkante + .14em (Versallinie) + .35 × .70em = + .385em. */
-  .hero--ebene .glas img{bottom:calc(-.385em - .1455 * .70 * var(--hero-h))}
+  .hero--ebene .glas img{bottom:calc(-.385em - .1455 * var(--glas-h))}
   /* T139: Unter 768px ist die Überschrift deutlich kleiner. So braucht jeder der beiden Sätze höchstens
      zwei Zeilen — bei 360 bis 430px Breite also vier Zeilen insgesamt. Kein nowrap hier: die Sätze
      dürfen und sollen umbrechen. */
@@ -347,7 +355,7 @@
     /* Das Glas steht, wo es stand. Die h1 ist hier kleiner als ihre gewohnte Stufe; wäre der Abstand
        einfach 24px zur Oberkante, rutschte das Glas um zwei Zeilenhöhen Unterschied nach unten. Dieser
        Unterschied kommt wieder dazu — 1em ist die alte Stufe, var(--h1-fs) die neue. */
-    .hero .glas img{bottom:calc(2 * .94 * (1em - var(--h1-fs)) + 24px - .1455 * .70 * var(--hero-h))}
+    .hero .glas img{bottom:calc(2 * .94 * (1em - var(--h1-fs)) + 24px - .1455 * var(--glas-h))}
   }
   .hero .lead{max-width:34ch;hyphens:manual;font-size:clamp(20px,1.9vw,24px);line-height:1.3;letter-spacing:-.01em;margin-top:30px}
   .hero .resolver{margin-top:30px}
@@ -377,7 +385,7 @@
      Fotofeld um genau den Betrag kürzer, den Zeile und Abstand unter ihm einnehmen: der untere
      Innenabstand des Heros hebt sich gegen den negativen Außenabstand der Zeile auf, es bleiben
      Abstand plus Zeilenhöhe (--mail-raum). Die Luft dafür kommt über dem Glas — Überschrift und Glas
-     rücken nach oben, das Glas behält seine Größe (die rechnet weiter mit --hero-h) und die
+     rücken nach oben, das Glas behält seine Größe (die rechnet seit T173 mit --glas-h) und die
      Überschrift ihre Schrift. Unter 768px ist das Fotofeld ausgeblendet, dort ändert sich nichts.
      Erst ab 860px: zwischen 768 und 859 stehen die beiden kleinen Zeilen untereinander, der Textblock
      ist eine Zeile höher und über dem Glas bleibt kaum Luft — dort würde das Kürzen den oberen Rand
@@ -387,6 +395,42 @@
     .hero{--mail-raum:calc(var(--mail-luft) + 1.55 * 14.5px)}
     .hero .photo{height:calc(100svh - var(--bar-h) - 1px - var(--mail-raum));
       min-height:min(640px, calc(100svh - var(--bar-h) - var(--mail-raum)))}
+  }
+  /* T173 Punkt 1: Bei niedrigen Fenstern wuchs das Glas über die Kopfzeile hinaus und wurde oben
+     abgeschnitten (.full hat overflow:hidden) — bei 1366 × 650 war nur das untere Drittel zu sehen.
+     Grund: seine Bildhöhe hing allein an --hero-h, der Platz über der h1 aber an der Fensterhöhe
+     abzüglich Kopfzeile, Mailzeile und Textblock. Ab 768px ist die Bildhöhe jetzt das Kleinere von
+     beidem, Untergrenze 220px. Reicht auch die nicht, wächst das Fotofeld (--glas-bedarf an der
+     min-height): dann ist der Hero höher als das Fenster, das Glas bleibt aber ganz. Kein negativer
+     Abstand, kein Abschneiden; Textblock, h1 und Anmeldezeile stehen, wo sie standen.
+     Die Höhe des Textblocks ist aus seinen eigenen Regeln gerechnet, nicht gemessen:
+       --stufe    Schriftstufe des Glas-Ankers; ihre 1em rechnen die Lage des Glases aus.
+       --kopf-h   Höhe der h1: Zeilenzahl × .94em. Ab 860px steht jeder Satz in einer Zeile (T136),
+                  zwischen 768 und 859 brechen beide, also bis zu vier Zeilen.
+       --zeile-h  Lead und Resolver stehen nebeneinander in einer Rasterzeile: 30px Abstand plus
+                  Zeilenhöhe 1.3. Unter 860px mit zwei Zeilen gerechnet, weil der Lead in der
+                  schmaleren Spalte umbrechen kann.
+       --glas-hub Abstand der sichtbaren Glas-Unterkante über der h1-Oberkante: 24px, ab 860px plus
+                  den Ausgleich aus dem Block darüber (die h1 ist dort kleiner als --stufe).
+     Die sichtbare Oberkante liegt .8545 × Bildhöhe über deren Unterkante — daher der Faktor 1.1703
+     (= 1 / .8545), der freien Platz in Bildhöhe umrechnet. 8px Reserve, damit die Oberkante nicht auf
+     der Hairline der Kopfzeile sitzt. Unter 768px gilt nichts davon: dort ist das Fotofeld
+     ausgeblendet und --glas-h bleibt .70 × --hero-h. */
+  @media(min-width:768px){
+    .hero{--stufe:clamp(44px,7vw,100px);
+      --kopf-h:calc(3.76 * var(--stufe));
+      --zeile-h:calc(30px + 2 * 1.3 * clamp(20px,1.9vw,24px));
+      --glas-hub:24px;
+      --text-h:calc(var(--kopf-h) + var(--zeile-h) + clamp(48px,6vw,80px));
+      --glas-raum:calc(100svh - var(--bar-h) - 1px - var(--mail-raum, 0px) - var(--text-h) - var(--glas-hub) - 8px);
+      --glas-h:max(220px, min(calc(.70 * var(--hero-h)), calc(1.1703 * var(--glas-raum))));
+      --glas-bedarf:calc(var(--text-h) + var(--glas-hub) + .8545 * var(--glas-h) + 8px)}
+    .hero .photo{min-height:max(min(640px, calc(100svh - var(--bar-h) - var(--mail-raum, 0px))), var(--glas-bedarf))}
+  }
+  @media(min-width:860px){
+    .hero{--kopf-h:calc(1.88 * var(--h1-fs));
+      --zeile-h:calc(30px + 1.3 * clamp(20px,1.9vw,24px));
+      --glas-hub:calc(24px + 1.88 * (var(--stufe) - var(--h1-fs)))}
   }
   /* Der untere Innenabstand des Textblocks steht jetzt am Hero: so liegt er unter der neuen Zeile
      statt über ihr, und der Abstand zum folgenden Abschnitt bleibt derselbe wie zuvor. */
@@ -404,6 +448,11 @@
   .hero .heromail .aufklapp:hover,.hero .heromail .aufklapp:focus-visible{color:var(--akzent)}
   .hero .heromail .aufklapp .arw{display:inline-block;transition:transform .35s var(--ease)}
   .hero .heromail .aufklapp:hover .arw{transform:translateX(4px)}
+  /* T173: Unter 768px ist die Tippfläche des Anmeldelinks mindestens 44px hoch. Der Innenabstand
+     liegt an einem Inline-Element und vergrößert darum nur die Fläche, nicht die Zeilenhöhe:
+     Aussehen, Unterstreichung und Textposition bleiben, wo sie waren. Zeilenhöhe der Zeile ist
+     1.55 × 14.5px (.small), der Rest geht je zur Hälfte nach oben und unten. */
+  @media(max-width:767px){.hero .heromail .aufklapp{padding-block:calc((44px - 1.55 * 14.5px) / 2)}}
   /* Feld, Linie und Zeilen wie auf kakao.html (T123/T124), nur höchstens so breit wie die Textspalte
      des Heros. */
   .startmail{margin-top:20px;max-width:min(460px,100%)}
@@ -583,6 +632,9 @@
   .journal .stamp{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.02em;
     font-variant-numeric:tabular-nums;color:#93a0ba;margin:18px 0 0}
   .journal .head{display:grid;row-gap:12px;align-items:baseline;padding-bottom:20px;border-bottom:1px solid #33405c}
+  /* T173: Die h2 des Journal-Bands in Newsreader, dieselbe Regel wie der Titelkopf von journal.html
+     (T166 B). Größe und Umbruch bleiben aus der h2-Grundregel. */
+  .journal .head h2{font-family:"Newsreader",serif;letter-spacing:-.025em}
   .journal .top{display:grid;row-gap:34px;margin-top:clamp(30px,3.5vw,44px)}
   @media(min-width:860px){.journal .top{row-gap:0}}
   /* Ein Kachelformat auf allen Seiten. */
@@ -634,11 +686,13 @@
   .schluss{margin-top:clamp(90px,10vw,150px)}
   /* T125: wieder die Fassung vor T123 — eine Zeile in Plex Sans, nur die Ziffern der Uhrzeit gedämpft
      und in Mono; „Uhr" steht außerhalb von #sc-zeit und hat darum die Farbe des Satzes. Ohne JavaScript
-     fehlt der Zeitteil und der zweite Satz steht allein (.js-uhr setzt das Script am Seitenende). */
+     fehlt der Zeitteil und der zweite Satz steht allein (.js-uhr setzt das Skript am Seitenende). */
   .schluss-zeit{font-size:clamp(28px,3.4vw,42px);line-height:1.1;letter-spacing:-.03em;font-weight:500;
     max-width:34ch;margin:0;text-wrap:balance}
   .schluss-zeit #sc-zeit{font-family:"IBM Plex Mono",monospace;font-weight:400;font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:#93a0ba}
   .schluss-zeit .dp{font-family:"IBM Plex Sans",sans-serif;font-weight:500;color:inherit}
+  /* T173: Ohne JavaScript fehlt der Zeitteil und der Satz steht allein — wie auf der Startseite seit
+     T125. Die Klasse .js-uhr setzt das Skript am Seitenende. */
   .sc-zeitteil{display:none}
   .js-uhr .sc-zeitteil{display:inline}
 
@@ -968,7 +1022,7 @@
      unten Standard-Section-Abstand. Das Navy-Band folgt ohne eigenen Abstand. */
   @media(max-width:767px){
     .hero .photo{display:none}
-    .hero .text{position:relative;min-height:auto;padding-top:calc(.579 * .70 * var(--hero-h) + 24px + var(--gap));padding-bottom:0}
+    .hero .text{position:relative;min-height:auto;padding-top:calc(.579 * var(--glas-h) + 24px + var(--gap));padding-bottom:0}
     /* T147: Der untere Innenabstand steht jetzt am Hero statt am Textblock — so liegt er unter der
        neuen dritten Zeile statt über ihr, und der Abstand zum Navy-Band bleibt derselbe. */
     .hero{padding-bottom:var(--raum-mit)}
@@ -1367,7 +1421,7 @@
   <div class="list">
     <details open>
       <summary>Isn’t this just a good cocoa? <span class="plus">+</span></summary>
-      <p class="answer">Hopefully. Cocoa describes the taste, not the whole drink. <a class="link" href="#proof">What’s inside</a></p>
+      <p class="answer">Hopefully. Cocoa describes the taste, not the whole drink. <a class="link" href="#proof">What’s in it</a></p>
     </details>
     <details>
       <summary>Does it make you sleepy? <span class="plus">+</span></summary>
@@ -1401,20 +1455,22 @@
 <section class="journal col">
   <div class="head">
       <h2>A magazine about the evening.</h2>
-      <p class="stamp">Latest · 3 September, 18:00</p>
+      <p class="stamp">Latest · 27 September, 18:00</p>
   </div>
   <!-- Konvention der beiden Serien:
        „100 Menschen. 100 Abende." — der Titel ist immer Ort · Zeit, nie nur die Zeit.
        „Beobachtungen" — der Titel ist ein Satz, nie ein Zeitstempel.
-       Links die neueste Beobachtung, rechts der neueste Eintrag der Serie. -->
-  <!-- T167: Teaser links = Eine kurze Verteidigung des Dienstags, 2026-06-02 — vordatiert und damit
-       nicht mehr die neueste Beobachtung (das ist Die 21:14-Mail, 2026-09-01). Der Teaser bleibt
-       trotzdem stehen, so stand es im Auftrag. Teaser rechts = neuester Eintrag 100 Menschen: muenchen-1836, 2026-08-25. Bei neuem Artikel hier nachziehen. -->
+       Links der neueste Artikel, rechts der neueste Eintrag der Serie. -->
+  <!-- T173: Teaser links = der neueste Artikel des Journals, N° 012 Die letzte Runde, 2026-09-27
+       (Abendkultur). Vorher stand hier Eine kurze Verteidigung des Dienstags, die seit T171 auf den
+       2026-06-02 vordatiert und damit der älteste Artikel ist. Teaser rechts = neuester Eintrag
+       100 Menschen: muenchen-1836, 2026-08-25. Bei neuem Artikel hier nachziehen — und mit ihm den
+       Stempel unten, den das Skript am Seitenende aus data-published der beiden Kacheln rechnet. -->
   <div class="top g12">
-    <div class="big c1-6 reveal" data-published="2026-06-02T18:00">
-      <a href="artikel-dienstag-en.html"><div class="photo"><img src="uploads/abendwelt.webp" width="2000" height="1500" alt="Kersbach, 22:05. Nobody left on the street." decoding="async" loading="lazy"></div></a>
-      <p class="kicker"><a href="journal-beobachtungen-en.html">Observations</a></p>
-      <a href="artikel-dienstag-en.html"><h3 class="ttl">A short defence of Tuesday</h3></a>
+    <div class="big c1-6 reveal" data-published="2026-09-27T18:00">
+      <a href="artikel-letzte-runde-en.html"><div class="photo" style="--focus:60% 50%"><img src="uploads/muenchen.webp" width="2000" height="1126" alt="Munich, 20:11. Everyone out, nobody in a hurry." decoding="async" loading="lazy"></div></a>
+      <p class="kicker"><a href="journal-abendkultur-en.html">Evening Culture</a></p>
+      <a href="artikel-letzte-runde-en.html"><h3 class="ttl">Last Orders</h3></a>
     </div>
     <div class="big c7-12 reveal" data-published="2026-08-25T18:00">
       <a href="journal-ortszeit-en.html#forchheim-2113"><div class="photo"><img src="uploads/bruecke.webp" width="2000" height="1500" alt="Forchheim, 21:13. Across the bridge, not one car." decoding="async" loading="lazy"></div></a>
@@ -1424,7 +1480,7 @@
   </div>
   <div class="links"><a class="link" href="journal-en.html">To the journal</a></div>
   <div class="schluss">
-    <p class="schluss-zeit"><span class="sc-zeitteil">It’s <span class="uhr-zeit" id="sc-zeit">--<span class="dp">:</span>--</span>.</span> <span id="sc-satz">You’ve still got an evening.</span></p>
+    <p class="schluss-zeit"><span class="sc-zeitteil">It’s <span id="sc-zeit">--<span class="dp">:</span>--</span>.</span> <span id="sc-satz">You’ve still got an evening.</span></p>
   </div>
 </section>
 </div>
@@ -1659,26 +1715,63 @@
   })();
 
   // Ortszeit in der Navigation: kuratiert und statisch. Schlusszeile: lokale Gerätezeit des Besuchers.
+  // T173: Eine gemeinsame Umsetzung für alle Seiten, die die Schlusszeile zeigen — ein Skript, eine
+  // Textliste. Vorher gab es drei Fassungen: sechs Zeitfenster nur auf der Startseite (T153), zwei
+  // auf allen anderen Seiten und eine dritte mit der Dienstags-Sonderzeile (T163). Jetzt steht dieser
+  // Block auf jeder Seite gleich; was sich unterscheidet, steht in TXT und kommt aus dem
+  // lang-Attribut der Seite. Deutsch nennt die Stunde mit „Uhr", Englisch ohne.
+  // Uhrzeit und Satz stammen aus derselben Minute: window.hespyraUhr (T154), damit ?uhr=HH:MM überall
+  // gilt. Die Sonderzeile eines Artikels geht vor (T163: data-sondertag/-sonderzeit/-sondersatz am
+  // <article>, Testhilfe ?tag=0..6). Ohne JavaScript bleibt der Satz stehen, der im Markup steht, und
+  // der Zeitteil davor ist ausgeblendet — sichtbar wird er erst mit .js-uhr am <html>.
   (function(){
+    var TXT={
+      de:{vor:'Es ist ',nach:'\u00a0Uhr.',
+        saetze:['Definitionssache.','Bis heute Abend.','Dauert noch ein bisschen.','Könnte man langsam anfangen.','Der Abend ist noch jung.','Immer noch Abend.'],
+        zuletzt:'Zuletzt · ',tagpunkt:'. ',
+        monate:['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember']},
+      en:{vor:'It’s ',nach:'.',
+        saetze:['A matter of definition.','See you this evening.','A while to go yet.','One could make a start.','The evening is still young.','Still evening.'],
+        zuletzt:'Latest · ',tagpunkt:' ',
+        monate:['January','February','March','April','May','June','July','August','September','October','November','December']}
+    };
+    // T153: Sechs Zeitfenster nach der lokalen Uhrzeit des Besuchers — 0–4, 5–11, 12–16, 17–18,
+    // 19–21, 22–23 Uhr. Wechsel im Minutentakt dieser Uhr.
+    var GRENZEN=[5,12,17,19,22];
+    var T=TXT[(document.documentElement.lang||'de').slice(0,2)==='en'?'en':'de'];
     function pad(n){return String(n).padStart(2,'0')}
+    // T163: Wochentag des Besuchers, 0 = Sonntag. Testhilfe ?tag=0..6 setzt ihn.
+    function wtag(){var q=/[?&]tag=([0-6])(?!\d)/.exec(location.search);return q?+q[1]:new Date().getDay()}
+    // T163: Der Zeitteil wird neu gesetzt, der Knoten #sc-zeit bleibt derselbe — seine Mono-Ziffern
+    // und der Doppelpunkt in .dp hängen an ihm.
+    function zeitteil(vor,nach){
+      var zt=document.querySelector('.schluss-zeit .sc-zeitteil'),sc=document.getElementById('sc-zeit');
+      if(!zt||!sc)return;
+      while(zt.firstChild)zt.removeChild(zt.firstChild);
+      zt.appendChild(document.createTextNode(vor));zt.appendChild(sc);zt.appendChild(document.createTextNode(nach));
+    }
     function tick(){
-      var now=new Date();
-      // T154: Eine Uhrzeit-Hilfe für alle drei Stellen, die eine Uhrzeit zeigen — dieser Satz, der
-      // Punkt an der Sprechstunde und die Fehlerseite. ?uhr=HH:MM überschreibt sie zum Prüfen.
-      var u=window.hespyraUhr?window.hespyraUhr(false):[now.getHours(),now.getMinutes()];
-      var sc=document.getElementById('sc-zeit'); if(sc) sc.innerHTML=pad(u[0])+'<span class="dp">:</span>'+pad(u[1]);
-      // T153: Sechs Zeitfenster nach der lokalen Uhrzeit des Besuchers. Wechsel im Minutentakt dieser Uhr.
-      // Ohne JavaScript bleibt der Satz stehen, der im Markup steht; die Uhrzeit davor ist dann ausgeblendet.
-      var st=document.getElementById('sc-satz'), h=u[0];
-      if(st){ st.textContent = h<5 ? 'A matter of definition.'
-        : h<12 ? 'See you this evening.'
-        : h<17 ? 'A while to go yet.'
-        : h<19 ? 'One could make a start.'
-        : h<22 ? 'The evening is still young.'
-        : 'Still evening.'; }
+      var u=window.hespyraUhr?window.hespyraUhr(false):(function(){var d=new Date();return [d.getHours(),d.getMinutes()]})();
+      var h=u[0];
+      var sc=document.getElementById('sc-zeit'); if(sc) sc.innerHTML=pad(h)+'<span class="dp">:</span>'+pad(u[1]);
+      var st=document.getElementById('sc-satz');
+      // T163 Sonderzeile: Wochentag und Texte stehen am Artikel, nicht im Skript.
+      var a=document.querySelector('.artikel[data-sondertag]'), zeile=document.querySelector('.schluss-zeit');
+      var sonder=!!(a && +a.getAttribute('data-sondertag')===wtag() && a.getAttribute('data-sonderzeit'));
+      if(zeile)zeile.classList.toggle('sonder',sonder);
+      if(sonder){
+        var teil=a.getAttribute('data-sonderzeit').split('{zeit}');
+        zeitteil(teil[0],teil[1]||'');
+        if(st)st.textContent=a.getAttribute('data-sondersatz')||'';
+        return;
+      }
+      zeitteil(T.vor,T.nach);
+      var i=0; while(i<GRENZEN.length && h>=GRENZEN[i])i++;
+      if(st)st.textContent=T.saetze[i];
     }
     // Journal-Stempel aus den Artikeldaten
-    (function(){var s=document.querySelector('.journal .stamp');if(!s)return;var ds=Array.prototype.map.call(document.querySelectorAll('.journal [data-published]'),function(a){return a.getAttribute('data-published')}).sort().pop();if(!ds)return;var d=new Date(ds),M=['January','February','March','April','May','June','July','August','September','October','November','December'];s.textContent='Latest · '+d.getDate()+' '+M[d.getMonth()]+', '+pad(d.getHours())+':'+pad(d.getMinutes());})();
+    (function(){var s=document.querySelector('.journal .stamp');if(!s)return;var ds=Array.prototype.map.call(document.querySelectorAll('.journal [data-published]'),function(a){return a.getAttribute('data-published')}).sort().pop();if(!ds)return;var d=new Date(ds);s.textContent=T.zuletzt+d.getDate()+T.tagpunkt+T.monate[d.getMonth()]+', '+pad(d.getHours())+':'+pad(d.getMinutes());})();
+    document.documentElement.classList.add('js-uhr');
     window.hespyraTick=tick;
     tick();
     setTimeout(function(){tick();setInterval(tick,60000)}, 1000*(61-new Date().getSeconds()));
@@ -1716,24 +1809,6 @@ Hero, momente-Liste, sc-zeit: unverändert (E2).
       t('hero-startmail-anmeldung');
       setTimeout(function(){f.hidden=true;window.hespyraStempel&&window.hespyraStempel(ok);ok.hidden=false;},0);
     });
-  })();
-</script>
-
-<!-- T124: Uhrzeit der Schlusszeile. Lokale Zeit des Besuchers, zur vollen Minute nachgestellt. Setzt
-     .js-uhr — ohne JavaScript bleibt die Zeile verborgen und der Satz steht allein. Die Kopfzeile hat
-     seit T124 keine Uhr mehr. -->
-<script>
-  (function(){
-    document.documentElement.classList.add('js-uhr');
-    var felder=document.querySelectorAll('.uhr-zeit');
-    if(!felder.length)return;
-    function p(n){return String(n).padStart(2,'0')}
-    function stellen(){
-      var d=new Date(), s=p(d.getHours())+'<span class="dp">:</span>'+p(d.getMinutes());
-      for(var k=0;k<felder.length;k++)felder[k].innerHTML=s;
-    }
-    stellen();
-    setTimeout(function(){stellen();setInterval(stellen,60000)}, 1000*(61-new Date().getSeconds()));
   })();
 </script>
 

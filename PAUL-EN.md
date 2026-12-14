@@ -241,6 +241,22 @@ Neue EN-Sätze T161 (Arbeitsfassung, bitte prüfen):
   Zu prüfen: „We left it at that.“ soll dieselbe trockene Absage tragen wie bisher, ohne
   Entschuldigung.
 
+Neue EN-Sätze T163 (Arbeitsfassung, bitte prüfen):
+– artikel-dienstag-en, Artikelkopf: Rubrikzeile jetzt „Observations · N° 001“ (DE „Beobachtungen ·
+  N° 001“), darunter „3 September 2026 · 2 minutes“ (DE „3. September 2026 · 2 Minuten“).
+– Lesezeit, vom Skript gesetzt: „1 minute“ bzw. „N minutes“ (DE „1 Minute“ / „N Minuten“).
+– Herausgehobener Gedanke, aus dem Absatz gelöst und mit festem Umbruch gesetzt: „Saturday evening
+  has to become something. / Tuesday evening is allowed to become something.“ Der Absatz davor endet
+  jetzt mit „That is the real difference:“, der Rest folgt als eigener Absatz.
+– Artikelende: Label „Read on“ (DE „Weiterlesen“), darunter ein Titel „ORTSZEIT →“ auf
+  journal-ortszeit-en.html. „← To the journal“ bleibt, steht jetzt darunter.
+– Schlusszeichen über dem Weiterlesen-Block: der Ortszeit-Stempel „[Ort] · [Uhrzeit]“ steht in
+  beiden Sprachen vorerst mit deutschen Platzhaltern in eckigen Klammern. Zu klären: ob für die
+  englische Fassung „[Place] · [Time]“ gesetzt werden soll, sobald echte Werte kommen.
+– Sonderzeile der Navy-Schlusszeile, nur dienstags: „It’s Tuesday, HH:MM. We wish it well.“ (DE „Es
+  ist Dienstag, HH:MM Uhr. Wir wünschen ihm alles Gute.“) An allen anderen Tagen bleibt die normale
+  Schlusszeile. Zu prüfen: „We wish it well.“ soll dem Dienstag gelten, nicht dem Abend.
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

@@ -541,8 +541,15 @@
   .journal-wrap.oben{margin-top:0;padding-top:clamp(56px,7vw,96px)}
   .journal-wrap.oben h1{max-width:16ch}
   /* T170: Die h1 der Rubrikseiten in Newsreader, dieselbe Regel wie auf der Übersicht (T166 B).
-     Größe und Umbruch bleiben aus der globalen h1-Regel. */
-  .journal-wrap.oben h1{font-family:"Newsreader",serif;letter-spacing:-.025em}
+     Größe und Umbruch bleiben aus der globalen h1-Regel.
+     T172: Der Abstand Label → Rubrikname ist auf allen fünf Rubrikseiten derselbe — row-gap:12px aus
+     .journal .head, der Wert von journal-ortszeit und journal-100-menschen. Zu eng wirkte er nur hier,
+     weil die globale h1-Regel line-height:.94 setzt: Die Zeilenbox ist dann kleiner als die Schrift,
+     und die Zeile rutscht in den Abstand hinein. Die Zeilenhöhe steht deshalb jetzt auf dem Wert der
+     Artikeltitel (.akopf h1, line-height:1.02) — derselbe Fall, Newsreader unter einem Label, dort seit
+     jeher so gelöst. Die Zeilenbox umfasst damit Ober- und Unterlängen, keine ragt ins Label, und die
+     12px kommen in voller Höhe an. Kein neuer Wert, beide aus dem Bestand. */
+  .journal-wrap.oben h1{font-family:"Newsreader",serif;line-height:1.02;letter-spacing:-.025em}
   .journal .stamp.gross{font-size:12px;margin-top:22px}
   /* Beiträge: zwei je Reihe wie die Abendorte der Startseite, 3:2, auf 390 gestapelt.
      Reihenfolge nach Datum, nicht nach Rubrik. Die Rubrik steht im Kicker, sonst nirgends. */

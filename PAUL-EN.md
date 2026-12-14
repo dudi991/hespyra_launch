@@ -243,8 +243,8 @@ Neue EN-Sätze T161 (Arbeitsfassung, bitte prüfen):
 
 Neue EN-Sätze T163 (Arbeitsfassung, bitte prüfen):
 – artikel-dienstag-en, Artikelkopf: Rubrikzeile jetzt „Observations · N° 001“ (DE „Beobachtungen ·
-  N° 001“), darunter „28 July 2026 · 2 minutes“ (DE „28. Juli 2026 · 2 Minuten“; seit T167 vordatiert,
-  vorher 3 September 2026).
+  N° 001“), darunter „2 June 2026 · 2 minutes“ (DE „2. Juni 2026 · 2 Minuten“; zweimal vordatiert,
+  T167 und T171, vorher 3 September 2026 und 28 July 2026).
 – Lesezeit, vom Skript gesetzt: „1 minute“ bzw. „N minutes“ (DE „1 Minute“ / „N Minuten“).
 – Herausgehobener Gedanke, aus dem Absatz gelöst und mit festem Umbruch gesetzt: „Saturday evening
   has to become something. / Tuesday evening is allowed to become something.“ Der Absatz davor endet

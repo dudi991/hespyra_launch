@@ -43,6 +43,9 @@ keinen zweiten am Textende.
 
 Das Journal-Band der Startseite zeigt einen empfohlenen Artikel, nicht automatisch den neuesten.
 
+Die Kopfzeile ist ab 860 px nicht fest und hat keine Trennlinie. Unter 860 px bleibt sie fest, weil
+das Menü dort der einzige Weg durch die Seite ist.
+
 Kopfzeile (T180): links das Logo, in der Bildschirmmitte die Ortszeit mit dem Abendfoto als Vorschau
 beim Überfahren, rechts die Navigation mit „Journal", „Was drin ist", „Bestellen" und „EN". Die
 Trennlinie unter der Kopfzeile erscheint erst beim Scrollen. „Fragen" steht nur im Footer.

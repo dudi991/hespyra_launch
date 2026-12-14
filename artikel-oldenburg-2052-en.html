@@ -102,14 +102,17 @@
   .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
   /* ---------- Navigation: eine Zeile, auf Papier ---------- */
-  /* T180: Die Trennlinie ist am Seitenanfang unsichtbar und erscheint beim Scrollen (.scrolled setzt
-     das Skript am Seitenende ab 10px). Sie wird nur durchsichtig, nicht entfernt: ihr Pixel bleibt im
-     Layout, damit die Höhenrechnung des Heros (100svh − --bar-h − 1px) unverändert stimmt. */
+  /* T181: Die Trennlinie gibt es nur noch unter 860px, wo die Kopfzeile fest am oberen Rand steht:
+     dort ist sie am Seitenanfang unsichtbar und erscheint beim Scrollen (.scrolled setzt das Skript
+     am Seitenende ab 10px). Ab 860px bleibt sie aus, auch beim Scrollen. Das durchsichtige Pixel
+     bleibt in beiden Fällen im Layout — box-sizing:border-box, es liegt also innerhalb von --bar-h
+     und verschiebt nichts. */
   .bar{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid transparent;transition:box-shadow .4s var(--ease),border-color .4s var(--ease);
     /* T4: feste Höhe, Inhalt vertikal mittig — wandert „Bestellen" ins Menü, bleibt die Kopfzeile gleich hoch. */
     height:var(--bar-h);display:flex;align-items:center}
   /* Der frühere Scroll-Schatten (0 1px 0 --hair) entfällt: zusammen mit der Hairline ergäbe er 2 px. */
-  .bar.scrolled{box-shadow:none;border-bottom-color:var(--hair)}
+  .bar.scrolled{box-shadow:none}
+  @media(max-width:859px){.bar.scrolled{border-bottom-color:var(--hair)}}
   /* T4: auf ≤600 px gemessene Höhe mit „Bestellen" in der Kopfzeile: 55 px (ohne wären es 52 px). */
   @media(max-width:600px){:root{--bar-h:55px}}
   nav{display:flex;align-items:center;justify-content:space-between;gap:24px;
@@ -117,7 +120,9 @@
   .nav-l{display:flex;align-items:center;gap:20px;min-width:0}
   @media(min-width:860px){.nav-l{gap:40px}}
   .mark{display:flex;align-items:center;color:inherit;flex:none}
-  .mark .wm{height:16.5px}   /* T180: Logo 10% größer; ab 860px wächst es weiter, siehe unten */
+  /* T181: Die Höhe der Wortmarke steht an genau drei Stellen — hier für die Kopfzeile unter 860px,
+     im 600er-Block darunter und ab 860px im Block weiter unten, der dort die einzige Regel ist. */
+  .mark .wm{height:16.5px}
   footer .mark{margin-bottom:8px}
   footer .mark .wm{height:14px}
   /* T180: Ort und Uhrzeit in Tinte, der Satz dahinter im bisherigen Grau. Die Größe wächst ab 768px
@@ -173,13 +178,20 @@
     .bar.open nav li .lang{margin-left:0;font-size:14px}
   }
   @media(min-width:860px){
+    /* T181: Die Kopfzeile ist hier nicht mehr fest — sie steht am Seitenanfang im Fluss und scrollt
+       mit weg. position:relative statt sticky, weil die Ortszeit in der Mitte absolut an der Bar
+       hängt und diese dafür ein positionierter Vorfahr bleiben muss. Der Platz, den sie im Fluss
+       einnimmt, ist unverändert --bar-h. */
+    .bar{position:relative}
     .menu{display:none}
-    /* T180 Punkt 3: Navigation und Logo wachsen zwischen 1400 und 1920px linear mit der Fensterbreite
-       und stehen darüber still — 16 → 18px und 19.8 → 22.77px (115%, Breite proportional über
-       width:auto). Unter 1400px bleibt alles, wie es war; die Höhe der Kopfzeile ändert sich auf
-       keiner Breite, sie steht fest in --bar-h. */
+    /* T180/T181: Navigation und Logo wachsen zwischen 1400 und 1920px linear mit der Fensterbreite
+       und stehen darüber still — 16 → 18px und 23.1 → 26.6px (Breite proportional über width:auto).
+       Der Sockel 23.1px liegt 10% über den 21px, die hier vor T179 galten; T179/T180 hatten die 10%
+       versehentlich auf die 18px der Grundregel gerechnet. Unter 1400px bleibt es beim Sockel, unter
+       860px gilt die Grundregel. Die Höhe der Kopfzeile ändert sich auf keiner Breite, sie steht
+       fest in --bar-h. */
     nav ul{display:flex;font-size:clamp(16px, calc(16px + (100vw - 1400px) * 2 / 520), 18px)}
-    .bar .mark .wm{height:clamp(19.8px, calc(19.8px + (100vw - 1400px) * 2.97 / 520), 22.77px)}
+    .bar .mark .wm{height:clamp(23.1px, calc(23.1px + (100vw - 1400px) * 3.5 / 520), 26.6px)}
     /* T180 Punkt 1: Die Ortszeit steht in der Bildschirmmitte. left:50% rechnet auf die Bar, und die
        ist so breit wie der Bildschirm — die Mitte ist damit die Bildschirmmitte, nicht die Mitte des
        Inhaltsrasters. Sie verlässt dafür den Fluss der Zeile, Logo und Navigation stehen, wo sie
@@ -725,6 +737,18 @@
     .ortszeit:hover .vorschau,
     .ortszeit:focus-visible .vorschau{transform:translateX(-50%)}
   }
+  /* ---------- T181: Ausgleiche der festen Kopfzeile ab 860px ---------- */
+  /* Ab 860px scrollt die Kopfzeile mit weg. Damit entfallen die Abstände, die es nur wegen der
+     festen Zeile gab: Anker landen nicht mehr unter ihr, sondern mit 24px Luft am oberen Rand, und
+     die mitlaufenden Spalten stehen ebenfalls 24px darunter statt auf Höhe der Kopfzeile. Einen
+     Ausgleich am Seiteninhalt (padding-top) gab es nie — die Zeile war sticky und stand immer schon
+     im Fluss. Unter 860px bleibt alles, wie es war. Der Block steht am Ende des Stylesheets, damit
+     er die früheren Werte gleicher Gewichtung überschreibt. */
+  @media(min-width:860px){
+    html{scroll-padding-top:24px}
+    [id]{scroll-margin-top:24px}
+    .faq .kopf,.produkt .text{top:24px}
+  }
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="1ecf682b-8921-492c-9b42-71f46a9cae65"></script>
 </head>
@@ -949,14 +973,20 @@
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bar.classList.contains('open')){close();btn.focus();}});
   })();
 
-  // Sticky-Bar Schatten
+  // T181: Die Marke .scrolled, an der die Trennlinie hängt, gibt es nur unter 860px — dort steht die
+  // Kopfzeile fest am oberen Rand. Ab 860px scrollt sie mit weg und bekommt keine Linie, das Skript
+  // bleibt für diese Breiten aus und nimmt die Marke beim Wechsel der Fensterbreite wieder ab.
   (function(){
     var bar=document.getElementById('bar');
+    var schmal=window.matchMedia('(max-width:859px)');
     var on=false;
-    window.addEventListener('scroll',function(){
-      var s=window.scrollY>10;
+    function pruefe(){
+      var s=schmal.matches && window.scrollY>10;
       if(s!==on){on=s;bar.classList.toggle('scrolled',s)}
-    },{passive:true});
+    }
+    window.addEventListener('scroll',pruefe,{passive:true});
+    window.addEventListener('resize',pruefe);
+    pruefe();
   })();
 
   // T59 Umami: genau sechs Ereignisse. Jeder Aufruf hinter if(window.umami), nichts läuft ohne das Script.

@@ -1455,22 +1455,25 @@
 <section class="journal col">
   <div class="head">
       <h2>A magazine about the evening.</h2>
-      <p class="stamp">Latest · 27 September, 18:00</p>
+      <!-- T177: Der Stempel trägt das Datum des neuesten Artikels (Die letzte Runde, 2026-09-27),
+           nicht das des empfohlenen Teasers. Das gemeinsame Skript am Seitenende nimmt das späteste
+           data-published im Journal-Band; deshalb steht das Datum hier an der Stempelzeile selbst. -->
+      <p class="stamp" data-published="2026-09-27T18:00">Latest · 27 September, 18:00</p>
   </div>
   <!-- Konvention der beiden Serien:
        „100 Menschen. 100 Abende." — der Titel ist immer Ort · Zeit, nie nur die Zeit.
        „Beobachtungen" — der Titel ist ein Satz, nie ein Zeitstempel.
-       Links der neueste Artikel, rechts der neueste Eintrag der Serie. -->
-  <!-- T173: Teaser links = der neueste Artikel des Journals, N° 012 Die letzte Runde, 2026-09-27
-       (Abendkultur). Vorher stand hier Eine kurze Verteidigung des Dienstags, die seit T171 auf den
-       2026-06-02 vordatiert und damit der älteste Artikel ist. Teaser rechts = neuester Eintrag
-       100 Menschen: muenchen-1836, 2026-08-25. Bei neuem Artikel hier nachziehen — und mit ihm den
-       Stempel unten, den das Skript am Seitenende aus data-published der beiden Kacheln rechnet. -->
+       Links ein empfohlener Artikel, rechts der neueste Eintrag der Serie. -->
+  <!-- T177: Empfohlener Artikel, bewusst gewählt, nicht der neueste. Links steht fest
+       Eine kurze Verteidigung des Dienstags (N° 001, 2026-06-02, Beobachtungen); das nimmt die
+       automatische Wahl aus T173 an dieser Stelle zurück. Ein neuer Artikel ändert diesen Teaser
+       also nicht, nur den Stempel oben. Teaser rechts = neuester Eintrag der ORTSZEIT,
+       Forchheim · 21:13, 2026-08-25. -->
   <div class="top g12">
-    <div class="big c1-6 reveal" data-published="2026-09-27T18:00">
-      <a href="artikel-letzte-runde-en.html"><div class="photo" style="--focus:60% 50%"><img src="uploads/muenchen.webp" width="2000" height="1126" alt="Munich, 20:11. Everyone out, nobody in a hurry." decoding="async" loading="lazy"></div></a>
-      <p class="kicker"><a href="journal-abendkultur-en.html">Evening Culture</a></p>
-      <a href="artikel-letzte-runde-en.html"><h3 class="ttl">Last Orders</h3></a>
+    <div class="big c1-6 reveal" data-published="2026-06-02T18:00">
+      <a href="artikel-dienstag-en.html"><div class="photo" style="--focus:40% 40%"><img src="uploads/abendwelt.webp" width="2000" height="1500" alt="Kersbach, 22:05. Nobody left on the street." decoding="async" loading="lazy"></div></a>
+      <p class="kicker"><a href="journal-beobachtungen-en.html">Observations</a></p>
+      <a href="artikel-dienstag-en.html"><h3 class="ttl">A short defence of Tuesday</h3></a>
     </div>
     <div class="big c7-12 reveal" data-published="2026-08-25T18:00">
       <a href="journal-ortszeit-en.html#forchheim-2113"><div class="photo"><img src="uploads/bruecke.webp" width="2000" height="1500" alt="Forchheim, 21:13. Across the bridge, not one car." decoding="async" loading="lazy"></div></a>

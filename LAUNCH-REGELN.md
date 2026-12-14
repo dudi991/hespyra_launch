@@ -41,6 +41,8 @@ und trägt statt einer Reihennummer „X von 100" — die Position des Beitrags 
 Artikel der Reihe „100 Menschen. 100 Abende." tragen ihren Ortszeit-Stempel unter dem Titel und
 keinen zweiten am Textende.
 
+Das Journal-Band der Startseite zeigt einen empfohlenen Artikel, nicht automatisch den neuesten.
+
 Safranpunkt (T154, T155): Der Punkt in Safran #C24F16 bedeutet auf der ganzen Website „jetzt". Er
 steht zwischen Ort und Uhrzeit in der Kopfzeile und in den Bildunterschriften der Momente. In der
 Sprechzeit (18:00–20:59 Uhr, Europe/Berlin, nicht die Uhr des Besuchers) färbt sich der Trennpunkt

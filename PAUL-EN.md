@@ -257,6 +257,14 @@ Neue EN-Sätze T163 (Arbeitsfassung, bitte prüfen):
   ist Dienstag, HH:MM Uhr. Wir wünschen ihm alles Gute.“) An allen anderen Tagen bleibt die normale
   Schlusszeile. Zu prüfen: „We wish it well.“ soll dem Dienstag gelten, nicht dem Abend.
 
+Neue EN-Sätze T164 (Arbeitsfassung, bitte prüfen):
+– Alle Artikelseiten mit dem Block Weiterlesen (vorerst artikel-dienstag-en), Label: „Read on“
+  (T163) wird „Another one?“ (DE „Weiterlesen“ wird „Noch einen?“). Titel-Link und „← To the
+  journal“ bleiben.
+  Zu prüfen: Die Frage soll beiläufig klingen, wie die Frage nach dem zweiten Glas, nicht wie eine
+  Aufforderung. Falls „Another one?“ im Englischen zu sehr nach Getränk klingt, bitte eine
+  Alternative vorschlagen.
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

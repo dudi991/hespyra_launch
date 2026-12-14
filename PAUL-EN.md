@@ -181,6 +181,37 @@ Neue EN-Sätze T148 (Arbeitsfassung, bitte prüfen) — ersetzt die Fassung aus 
 – Die Zeile steht eine Stufe kleiner und gedämpft (wie die kleinen Hinweiszeilen der
   Verkaufsseiten). Die Zeilen des Felds darunter bleiben unverändert.
 
+Neue EN-Sätze T153 (Arbeitsfassung, bitte prüfen):
+– kakao-en, unterer Teil, neuer Block über „Taste": Label „Preparation" (DE „Zubereitung"). Vier
+  Schritte: „Put one scoop of HESPYRA in a glass." / „Add water or milk." / „Stir." / „From here on,
+  we have no suggestions." Darunter die Mono-Zeile „One level scoop · [ml] · [warm or cold]" (DE
+  „Ein gestrichener Löffel · [ml] · [warm oder kalt]"). Die beiden eckigen Klammern sind offen.
+  Hinweis: „Preparation" stand bis T145 als Label über den Geschmackszeilen und heißt dort seitdem
+  „Taste". Jetzt bezeichnet es wieder die Zubereitung — diesmal den neuen Block.
+– kakao-en, Zeile unter der h1: „For the evening." wird „For the start of the evening." Der Rest der
+  Zeile bleibt: „With magnesium, L-theanine and saffron." (DE „Für den Anfang des Abends.").
+– index-en, Schlusszeile im Journal-Band: „It’s HH:MM." bleibt. Der Satz dahinter richtet sich jetzt
+  nach der Uhrzeit des Besuchers, sechs Fassungen (DE in Klammern):
+  05:00–11:59 „See you this evening." („Bis heute Abend.")
+  12:00–16:59 „A while to go yet." („Dauert noch ein bisschen.")
+  17:00–18:59 „One could make a start." („Könnte man langsam anfangen.")
+  19:00–21:59 „The evening is still young." („Der Abend ist noch jung.")
+  22:00–23:59 „Still evening." („Immer noch Abend.")
+  00:00–04:59 „A matter of definition." („Definitionssache.")
+  Ohne JavaScript steht weiter „You’ve still got an evening." allein. „The evening is still coming."
+  fällt weg.
+– index-en, Abschnitt Formula, neuer Absatz zwischen Überschrift und der Zeile zu Christian Baker:
+  „We talked about two different forms of magnesium. About where the L-theanine comes from. And for
+  quite a while about the taste of reishi."
+– index-en, Abschnitt Formula, Linktext: „The full list" wird „How we arrived at these ingredients →".
+  Das Ziel bleibt was-drin-ist-en.html.
+– index-en, Bestellbereich: In „30 evenings. Tuesdays count." ist „Tuesdays" jetzt ein Link auf
+  artikel-dienstag-en.html. Kein neuer Text.
+
+Offen: Die englischen Texte der Rezepturseite aus T149 bis T152 (Einstieg, Schlussblock,
+Entwicklungsnotizen, neue Zutatentexte, Datenblatt-Schalter) stehen noch nicht in dieser Datei. Die
+Orders haben es nicht verlangt — nachzutragen, bevor der native pass läuft.
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

@@ -700,15 +700,28 @@
   // Steht direkt unter der Kopfzeile, damit Seiten ohne Foto den Sitzungsmoment zeigen, bevor der Rest geladen ist.
   // Seiten mit Foto (data-start="bild") laden mit dessen Bildunterschrift; den einen Wechsel macht F5 am Seitenende.
   (function(){
-    var momente=[['Erlangen','17:33','Alle kennen den Text.'],['Nürnberg','19:48','Alle stehen, niemand sitzt.'],['Kos','18:19','Der Platz ist leer, die Sonne fast weg.'],['Heroldsbach','18:01','Zurück zum Auto, die Sonne noch da.'],['Forchheim','21:13','Über die Brücke, kein Auto.']];
+    var momente=[['Erlangen','17:33','Alle kennen den Text.','erlangen-1733'],['Nürnberg','19:48','Alle stehen, niemand sitzt.','nuernberg-1948'],['Kos','18:19','Der Platz ist leer, die Sonne fast weg.','kos-1819'],['Heroldsbach','18:01','Zurück zum Auto, die Sonne noch da.','heroldsbach-1801'],['Forchheim','21:13','Über die Brücke, kein Auto.','forchheim-2113']];
     var i=-1;try{i=parseInt(sessionStorage.getItem('hespyra-moment'),10)}catch(e){}
     if(!(i>=0&&i<momente.length)){i=Math.floor(Math.random()*momente.length);try{sessionStorage.setItem('hespyra-moment',String(i))}catch(e){}}
     window.hespyraMoment=momente[i];
     var a=document.querySelector('.bar .ortszeit');
-    if(!a||a.getAttribute('data-start')==='bild')return;
+    if(!a)return;
+    // T153: Die Ortszeit verlinkt auf den Eintrag des gerade angezeigten Moments in der Rubrik ORTSZEIT.
+    // Der Anker steht als vierter Wert in momente, also in denselben Daten wie Ort und Uhrzeit. Er muss
+    // dort stehen, weil der Ortsname in DE und EN verschieden ist („Nürnberg" / „Nuremberg"), die ids
+    // aber dieselben sein sollen. Gebildet aus Ort und Uhrzeit: klein, Umlaute umgeschrieben,
+    // Leerzeichen als Bindestrich, Uhrzeit vierstellig ohne Doppelpunkt — „forchheim-2113".
+    var basis=a.getAttribute('href').split('#')[0];
+    // Die Bildunterschrift einer Artikelseite ist kein Eintrag der Rubrik. Dann bleibt der Link auf die
+    // Rubrikseite, ohne Anker.
+    window.hespyraZiel=function(o,z){for(var k=0;k<momente.length;k++)
+      if(momente[k][0]===o&&momente[k][1]===z)return basis+'#'+momente[k][3];
+      return basis};
+    if(a.getAttribute('data-start')==='bild')return;
     document.getElementById('tb-ort').textContent=momente[i][0];
     document.getElementById('tb-zeit').textContent=momente[i][1];
     document.getElementById('tb-satz').textContent=momente[i][2];
+    a.setAttribute('href',window.hespyraZiel(momente[i][0],momente[i][1]));
   })();
 </script>
 
@@ -951,7 +964,8 @@
     // T4: Beim Wechsel die Knoten der Ortszeit neu erzeugen statt nur Text zu tauschen. Sonst wertet Chrome das
     // Leerzeichen hinter „·" als verschoben (andere Ortsnamen-Länge) — Layout-Shift, obwohl die Zeile ausgeblendet war.
     function mal(x){var n=wrap.cloneNode(true);n.querySelector('#tb-ort').textContent=x[0];n.querySelector('#tb-zeit').textContent=x[1];n.querySelector('#tb-satz').textContent=x[2];n.querySelector('.satz').style.display=x[2]?'':'none';
-      while(wrap.firstChild)wrap.removeChild(wrap.firstChild);while(n.firstChild)wrap.appendChild(n.firstChild);o=document.getElementById('tb-ort');z=document.getElementById('tb-zeit');s=document.getElementById('tb-satz');}
+      while(wrap.firstChild)wrap.removeChild(wrap.firstChild);while(n.firstChild)wrap.appendChild(n.firstChild);o=document.getElementById('tb-ort');z=document.getElementById('tb-zeit');s=document.getElementById('tb-satz');
+      if(window.hespyraZiel)wrap.setAttribute('href',window.hespyraZiel(x[0],x[1]));}   // T153: Anker des angezeigten Moments
     mal([bild.getAttribute('data-ort'),bild.getAttribute('data-zeit'),bild.getAttribute('data-satz')||'']);
     var ein=false;
     function pruefe(){if(ein||window.scrollY<=bild.getBoundingClientRect().bottom+window.scrollY)return;ein=true;removeEventListener('scroll',pruefe);

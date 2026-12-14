@@ -142,6 +142,17 @@
   font-variant-numeric:tabular-nums;font-size:15px;color:var(--ink-soft)}
 /* T129: Gedämpfter Nachsatz unter dem Satz eines Blocks, in Textgröße. */
 .unten .textblock .nach{margin:10px 0 0;font-size:15px;line-height:1.5;color:var(--ink-soft)}
+/* T153 Zubereitung: vier Schritte untereinander. Die Nummer steht in Mono und gedämpft, der Satz in
+   Plex Sans im Textgrad dieser Blöcke. Keine Zeichen, keine Linien. Darunter eine Mono-Zeile mit dem
+   Maß und den beiden noch offenen Angaben. */
+.unten .schritte{list-style:none;margin:0;padding:0}
+.unten .schritte li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;
+  font-size:clamp(17px,1.5vw,20px);line-height:1.5;letter-spacing:-.005em}
+.unten .schritte li + li{margin-top:14px}
+.unten .schritte .nr{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;
+  letter-spacing:.01em;color:var(--ink-soft)}
+.unten .mass{margin:26px 0 0;font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.5;
+  letter-spacing:.01em;font-variant-numeric:tabular-nums;color:var(--ink-soft)}
 /* T116 Pflichthinweis: volle Inhaltsbreite, Haarlinie darüber. */
 .pflicht p{border-top:1px solid var(--hair);padding-top:26px;margin:0}
 /* T139 Zubereitung: dieselben zwei Absätze wie im Abschnitt Zubereitung der Startseite (T137) und

@@ -34,11 +34,12 @@ Humor: höchstens ein trockener Satz pro Abschnitt. Der interessante Satz darf k
 
 Journal: fünf Rubriken (Beobachtungen, Abendkultur, 100 Menschen. 100 Abende., ORTSZEIT, Unternehmungen). Unternehmungen-Bilder und -Texte nur in Abendwelt und Journal, nie in Produktabschnitten.
 
-Safranpunkt (T154): Der Punkt in Safran #C24F16 bedeutet auf der ganzen Website „jetzt". Er steht
-zwischen Ort und Uhrzeit in der Kopfzeile, in den Bildunterschriften der Momente — und seit T154 vor
-der Telefonnummer im Footer, solange die Abendsprechstunde läuft (18:00 bis 20:59 deutscher Zeit,
-Europe/Berlin, nicht die Uhr des Besuchers). Außerhalb dieser Zeit ist kein Punkt im Layout. Safran
-wird für nichts anderes benutzt: kein Hinweis, kein Knopf, keine Fläche.
+Safranpunkt (T154, T155): Der Punkt in Safran #C24F16 bedeutet auf der ganzen Website „jetzt". Er
+steht zwischen Ort und Uhrzeit in der Kopfzeile und in den Bildunterschriften der Momente. In der
+Sprechzeit (18:00–20:59 Uhr, Europe/Berlin, nicht die Uhr des Besuchers) färbt sich der Trennpunkt
+zwischen E-Mail und Telefonnummer im Footer safran. Außerhalb der Sprechzeit bleibt er grau. Es gibt
+keinen zusätzlichen Punkt. Safran wird für nichts anderes benutzt: kein Hinweis, kein Knopf, keine
+Fläche.
 
 Projektpfad (T154): 404.html trägt <base href="/hespyra_launch/">. Der Server liefert die Datei unter
 jeder falschen Adresse aus, auch aus Unterordnern — relative Pfade zeigten dann ins Leere. Beim Umzug

@@ -540,6 +540,9 @@
   /* ---------- Journal-Übersicht: ein Navy-Feld ab der Kopfzeile ---------- */
   .journal-wrap.oben{margin-top:0;padding-top:clamp(56px,7vw,96px)}
   .journal-wrap.oben h1{max-width:16ch}
+  /* T170: Die h1 der Rubrikseiten in Newsreader, dieselbe Regel wie auf der Übersicht (T166 B).
+     Größe und Umbruch bleiben aus der globalen h1-Regel. */
+  .journal-wrap.oben h1{font-family:"Newsreader",serif;letter-spacing:-.025em}
   .journal .stamp.gross{font-size:12px;margin-top:22px}
   /* Beiträge: zwei je Reihe wie die Abendorte der Startseite, 3:2, auf 390 gestapelt.
      Reihenfolge nach Datum, nicht nach Rubrik. Die Rubrik steht im Kicker, sonst nirgends. */
@@ -556,6 +559,10 @@
      „Beobachtungen" — Kicker, Titel als Satz, ein Anriss von genau einem Satz. */
   .beitraege .kicker{font-size:11.5px;font-weight:500;letter-spacing:.10em;
     text-transform:uppercase;color:#93a0ba;margin:12px 0 8px}   /* T169: 12px unter dem Bild, 8px über dem Titel */
+  /* T170: Meta-Zeile der Kacheln wie auf der Einstiegsseite, hier ohne Rubrikwort — die Rubrik steht
+     schon als Titel über der Seite. Größe und Abstände kommen aus .beitraege .kicker (T168, T169). */
+  .beitraege .meta-zeile{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+  .beitraege .meta-zeile .dot{color:inherit}
   .beitraege .ttl{font-family:"Newsreader",serif;font-weight:500;font-size:clamp(24px,2.6vw,32px);
     line-height:1.12;letter-spacing:-.01em;margin:24px 0 0}   /* T86: so weit unter dem Bild, wie der Kicker den Titel
        auf journal.html herunterdrückt. Gilt nur für Kacheln ohne Meta-Zeile. */
@@ -747,46 +754,56 @@
     <p class="rubriksatz">Essays about the evening. With a claim you can argue with.</p>
   </div>
   <div class="beitraege g12">
-    <div class="karte reveal" data-published="2026-09-01T18:00">
-      <a href="artikel-2114-mail-en.html"><div class="framed"><div class="photo" style="--focus:50% 45%"><img src="uploads/winterwelt.webp" width="2000" height="1500" alt="Forchheim, 17:20. Snow cleared, lamps on." decoding="async" loading="lazy"></div></div></a>
-      <a href="artikel-2114-mail-en.html"><h2 class="ttl">The 21:14 email</h2></a>
-    </div>
-    <div class="karte reveal" data-published="2026-08-18T18:00">
-      <a href="artikel-stadt-nebenan-en.html"><div class="framed"><div class="photo" style="--focus:60% 50%"><img src="uploads/muenchen.webp" width="2000" height="1126" alt="Munich, 20:11. Everyone out, nobody in a hurry." decoding="async" loading="lazy"></div></div></a>
-      <a href="artikel-stadt-nebenan-en.html"><h2 class="ttl">The town next door</h2></a>
-    </div>
-    <div class="karte reveal" data-published="2026-08-11T18:00">
-      <a href="artikel-tisch-en.html"><div class="framed"><div class="photo" style="--focus:40% 40%"><img src="uploads/abendwelt.webp" width="2000" height="1500" alt="Kersbach, 22:05. Nobody left on the street." decoding="async" loading="lazy"></div></div></a>
-      <a href="artikel-tisch-en.html"><h2 class="ttl">The Table Goes Outside</h2></a>
-    </div>
-    <div class="karte reveal" data-published="2026-08-04T18:00">
-      <a href="artikel-see-en.html"><div class="framed"><div class="photo" style="--focus:60% 50%"><img src="uploads/muenchen.webp" width="2000" height="1126" alt="Munich, 20:11. Everyone out, nobody in a hurry." decoding="async" loading="lazy"></div></div></a>
-      <a href="artikel-see-en.html"><h2 class="ttl">People Who Still Go Into the Water at Eight</h2></a>
-    </div>
-    <div class="karte reveal" data-published="2026-07-28T18:00">
-      <a href="artikel-dienstag-en.html"><div class="framed"><div class="photo" style="--focus:40% 40%"><img src="uploads/abendwelt.webp" width="2000" height="1500" alt="Kersbach, 22:05. Nobody left on the street." decoding="async" loading="lazy"></div></div></a>
-      <a href="artikel-dienstag-en.html"><h2 class="ttl">A short defence of Tuesday</h2></a>
-    </div>
     <div class="karte reveal" data-published="2026-07-07T18:00">
       <a href="artikel-abendkultur-01-en.html"><div class="framed"><div class="photo" style="--focus:60% 50%"><img src="uploads/muenchen.webp" width="2000" height="1126" alt="Munich, 20:11. Everyone out, nobody in a hurry." decoding="async" loading="lazy"></div></div></a>
+    <p class="kicker meta-zeile">N° 011 <span class="dot">·</span> 3 min</p>
       <a href="artikel-abendkultur-01-en.html"><h2 class="ttl">Why Do We Clink Glasses, Anyway?</h2></a>
     </div>
     <div class="karte reveal" data-published="2026-06-30T18:00">
       <a href="artikel-zweiter-abend-en.html"><div class="framed"><div class="photo" style="--focus:50% 45%"><img src="uploads/winterwelt.webp" width="2000" height="1500" alt="Forchheim, 17:20. Snow cleared, lamps on." decoding="async" loading="lazy"></div></div></a>
+    <p class="kicker meta-zeile">N° 010 <span class="dot">·</span> 3 min</p>
       <a href="artikel-zweiter-abend-en.html"><h2 class="ttl">The Second Evening</h2></a>
     </div>
     <div class="karte reveal" data-published="2026-06-23T18:00">
       <a href="artikel-balkon-en.html"><div class="framed"><div class="photo" style="--focus:45% 55%"><img src="uploads/bruecke.webp" width="2000" height="1500" alt="Forchheim, 21:13. Across the bridge, not one car." decoding="async" loading="lazy"></div></div></a>
+    <p class="kicker meta-zeile">N° 009 <span class="dot">·</span> 2 min</p>
       <a href="artikel-balkon-en.html"><h2 class="ttl">Three Square Metres</h2></a>
     </div>
     <div class="karte reveal" data-published="2026-06-16T18:00">
       <a href="artikel-november-en.html"><div class="framed"><div class="photo" style="--focus:40% 40%"><img src="uploads/abendwelt.webp" width="2000" height="1500" alt="Kersbach, 22:05. Nobody left on the street." decoding="async" loading="lazy"></div></div></a>
+    <p class="kicker meta-zeile">N° 008 <span class="dot">·</span> 2 min</p>
       <a href="artikel-november-en.html"><h2 class="ttl">November</h2></a>
     </div>
     <div class="karte reveal" data-published="2026-06-09T18:00">
       <a href="artikel-unterschaetzte-abende-01-en.html"><div class="framed"><div class="photo" style="--focus:60% 50%"><img src="uploads/muenchen.webp" width="2000" height="1126" alt="Munich, 20:11. Everyone out, nobody in a hurry." decoding="async" loading="lazy"></div></div></a>
+    <p class="kicker meta-zeile">N° 007 <span class="dot">·</span> 2 min</p>
       <a href="artikel-unterschaetzte-abende-01-en.html"><h2 class="ttl">The Dinner That Goes On Too Long</h2></a>
+    </div>    <div class="karte reveal" data-published="2026-09-01T18:00">
+      <a href="artikel-2114-mail-en.html"><div class="framed"><div class="photo" style="--focus:50% 45%"><img src="uploads/winterwelt.webp" width="2000" height="1500" alt="Forchheim, 17:20. Snow cleared, lamps on." decoding="async" loading="lazy"></div></div></a>
+    <p class="kicker meta-zeile">N° 005 <span class="dot">·</span> 2 min</p>
+      <a href="artikel-2114-mail-en.html"><h2 class="ttl">The 21:14 email</h2></a>
     </div>
+    <div class="karte reveal" data-published="2026-08-18T18:00">
+      <a href="artikel-stadt-nebenan-en.html"><div class="framed"><div class="photo" style="--focus:60% 50%"><img src="uploads/muenchen.webp" width="2000" height="1126" alt="Munich, 20:11. Everyone out, nobody in a hurry." decoding="async" loading="lazy"></div></div></a>
+    <p class="kicker meta-zeile">N° 004 <span class="dot">·</span> 2 min</p>
+      <a href="artikel-stadt-nebenan-en.html"><h2 class="ttl">The town next door</h2></a>
+    </div>
+    <div class="karte reveal" data-published="2026-08-11T18:00">
+      <a href="artikel-tisch-en.html"><div class="framed"><div class="photo" style="--focus:40% 40%"><img src="uploads/abendwelt.webp" width="2000" height="1500" alt="Kersbach, 22:05. Nobody left on the street." decoding="async" loading="lazy"></div></div></a>
+    <p class="kicker meta-zeile">N° 003 <span class="dot">·</span> 2 min</p>
+      <a href="artikel-tisch-en.html"><h2 class="ttl">The Table Goes Outside</h2></a>
+    </div>
+    <div class="karte reveal" data-published="2026-08-04T18:00">
+      <a href="artikel-see-en.html"><div class="framed"><div class="photo" style="--focus:60% 50%"><img src="uploads/muenchen.webp" width="2000" height="1126" alt="Munich, 20:11. Everyone out, nobody in a hurry." decoding="async" loading="lazy"></div></div></a>
+    <p class="kicker meta-zeile">N° 002 <span class="dot">·</span> 2 min</p>
+      <a href="artikel-see-en.html"><h2 class="ttl">People Who Still Go Into the Water at Eight</h2></a>
+    </div>
+    <div class="karte reveal" data-published="2026-07-28T18:00">
+      <a href="artikel-dienstag-en.html"><div class="framed"><div class="photo" style="--focus:40% 40%"><img src="uploads/abendwelt.webp" width="2000" height="1500" alt="Kersbach, 22:05. Nobody left on the street." decoding="async" loading="lazy"></div></div></a>
+    <p class="kicker meta-zeile">N° 001 <span class="dot">·</span> 2 min</p>
+      <a href="artikel-dienstag-en.html"><h2 class="ttl">A short defence of Tuesday</h2></a>
+    </div>
+
   </div>
   <!-- Reihenfolge chronologisch, neueste zuerst. Keine Filter, keine Tags, keine Suche.
        Ein „Ältere Beiträge"-Link in Mono steht hier erst, wenn es mehr als acht Beiträge gibt. -->
@@ -796,7 +813,7 @@
        steht — Startseite, Artikel-Aufmacher, ORTSZEIT-Rubrik, Kopfzeile.
        F3: Das Raster zeigt immer eine gerade Zahl von Kacheln (4, 6, 8 …), sonst bleibt die letzte allein.
        Kommt ein fünfter Eintrag, bleibt der älteste weg, bis ein sechster da ist. -->
-  <div class="links"><a class="link" href="journal-en.html">To the journal</a></div>
+  <div class="links"><a class="link" href="journal-en.html">← To the journal</a></div>
   
   <div class="schluss">
     <p class="schluss-zeit"><span class="sc-zeitteil">It’s <span id="sc-zeit">21<span class="dp">:</span>40</span>.</span> <span id="sc-satz">You’ve still got an evening.</span></p>

@@ -540,6 +540,9 @@
   /* ---------- Journal-Übersicht: ein Navy-Feld ab der Kopfzeile ---------- */
   .journal-wrap.oben{margin-top:0;padding-top:clamp(56px,7vw,96px)}
   .journal-wrap.oben h1{max-width:16ch}
+  /* T170: Die h1 der Rubrikseiten in Newsreader, dieselbe Regel wie auf der Übersicht (T166 B).
+     Größe und Umbruch bleiben aus der globalen h1-Regel. */
+  .journal-wrap.oben h1{font-family:"Newsreader",serif;letter-spacing:-.025em}
   .journal .stamp.gross{font-size:12px;margin-top:22px}
   /* Beiträge: zwei je Reihe wie die Abendorte der Startseite, 3:2, auf 390 gestapelt.
      Reihenfolge nach Datum, nicht nach Rubrik. Die Rubrik steht im Kicker, sonst nirgends. */
@@ -556,6 +559,10 @@
      „Beobachtungen" — Kicker, Titel als Satz, ein Anriss von genau einem Satz. */
   .beitraege .kicker{font-size:11.5px;font-weight:500;letter-spacing:.10em;
     text-transform:uppercase;color:#93a0ba;margin:12px 0 8px}   /* T169: 12px unter dem Bild, 8px über dem Titel */
+  /* T170: Meta-Zeile der Kacheln wie auf der Einstiegsseite, hier ohne Rubrikwort — die Rubrik steht
+     schon als Titel über der Seite. Größe und Abstände kommen aus .beitraege .kicker (T168, T169). */
+  .beitraege .meta-zeile{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+  .beitraege .meta-zeile .dot{color:inherit}
   .beitraege .ttl{font-family:"Newsreader",serif;font-weight:500;font-size:clamp(24px,2.6vw,32px);
     line-height:1.12;letter-spacing:-.01em;margin:24px 0 0}   /* T86: so weit unter dem Bild, wie der Kicker den Titel
        auf journal.html herunterdrückt. Gilt nur für Kacheln ohne Meta-Zeile. */
@@ -747,14 +754,16 @@
     <p class="rubriksatz">How other countries and other times keep the evening. Research, and it shows.</p>
   </div>
   <div class="beitraege g12">
-    <div class="karte reveal" data-published="2026-09-27T18:00">
-      <a href="artikel-letzte-runde-en.html"><div class="framed"><div class="photo" style="--focus:60% 50%"><img src="uploads/muenchen.webp" width="2000" height="1126" alt="Munich, 20:11. Everyone out, nobody in a hurry." decoding="async" loading="lazy"></div></div></a>
-      <a href="artikel-letzte-runde-en.html"><h2 class="ttl">Last Orders</h2></a>
-    </div>
     <div class="karte reveal" data-published="2026-07-14T18:00">
       <a href="artikel-italien-en.html"><div class="framed"><div class="photo" style="--focus:40% 40%"><img src="uploads/abendwelt.webp" width="2000" height="1500" alt="Kersbach, 22:05. Nobody left on the street." decoding="async" loading="lazy"></div></div></a>
+    <p class="kicker meta-zeile">N° 012 <span class="dot">·</span> 2 min</p>
       <a href="artikel-italien-en.html"><h2 class="ttl">Half Past Six in Italy</h2></a>
+    </div>    <div class="karte reveal" data-published="2026-09-27T18:00">
+      <a href="artikel-letzte-runde-en.html"><div class="framed"><div class="photo" style="--focus:60% 50%"><img src="uploads/muenchen.webp" width="2000" height="1126" alt="Munich, 20:11. Everyone out, nobody in a hurry." decoding="async" loading="lazy"></div></div></a>
+    <p class="kicker meta-zeile">N° 006 <span class="dot">·</span> 2 min</p>
+      <a href="artikel-letzte-runde-en.html"><h2 class="ttl">Last Orders</h2></a>
     </div>
+
   </div>
   <!-- Reihenfolge chronologisch, neueste zuerst. Keine Filter, keine Tags, keine Suche.
        Ein „Ältere Beiträge"-Link in Mono steht hier erst, wenn es mehr als acht Beiträge gibt. -->
@@ -764,7 +773,7 @@
        steht — Startseite, Artikel-Aufmacher, ORTSZEIT-Rubrik, Kopfzeile.
        F3: Das Raster zeigt immer eine gerade Zahl von Kacheln (4, 6, 8 …), sonst bleibt die letzte allein.
        Kommt ein fünfter Eintrag, bleibt der älteste weg, bis ein sechster da ist. -->
-  <div class="links"><a class="link" href="journal-en.html">To the journal</a></div>
+  <div class="links"><a class="link" href="journal-en.html">← To the journal</a></div>
   
   <div class="schluss">
     <p class="schluss-zeit"><span class="sc-zeitteil">It’s <span id="sc-zeit">21<span class="dp">:</span>40</span>.</span> <span id="sc-satz">You’ve still got an evening.</span></p>

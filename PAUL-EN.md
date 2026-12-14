@@ -302,6 +302,19 @@ Neue EN-Sätze T168 (Arbeitsfassung, bitte prüfen):
   Zu klären bleibt außerdem die Schreibweise des Rubriknamens: im Kopf der Artikelseiten steht
   „100 people. 100 evenings.", im Journal „100 People. 100 Evenings.".
 
+Neue EN-Sätze T170 (Arbeitsfassung, bitte prüfen):
+– Rubrikseiten, Link am Seitenende: „← To the journal" — derselbe Satz wie auf den Artikelseiten,
+  neu ist nur der Pfeil davor.
+– journal-unternehmungen-en, Beschreibung: „Things worth putting your shoes back on for."
+  (DE „Dinge, für die man noch einmal die Schuhe anzieht."). Derselbe Satz steht seit T166 schon im
+  Rubrikverzeichnis der Einstiegsseite; die Rubrikseite trug bis jetzt noch den alten.
+– Rubrikseiten, Meta-Zeile der Kacheln: „N° 007 · 2 min" — Nummer und Lesezeit, ohne Rubrikwort.
+  Zu prüfen: Bei zwei Artikeln steht in der englischen Fassung eine Minute mehr als in der deutschen
+  („The Second Evening" und „Why Do We Clink Glasses, Anyway?": 3 min gegen 2 Min.). Gerechnet ist
+  beides mit derselben Regel, 200 Wörter je Minute, aufgerundet — die englischen Texte sind schlicht
+  länger (412 bzw. 408 Wörter gegen 382 und 377). Wenn die Übersetzung beim Durchgang kürzer wird,
+  fällt die Angabe von selbst wieder auf 2 min; bitte dann Bescheid geben.
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

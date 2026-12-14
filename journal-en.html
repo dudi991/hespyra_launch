@@ -538,6 +538,11 @@
   /* ---------- Journal-Übersicht: ein Navy-Feld ab der Kopfzeile ---------- */
   .journal-wrap.oben{margin-top:0;padding-top:clamp(56px,7vw,96px)}
   .journal-wrap.oben h1{max-width:16ch}
+  /* T166 B (zum Ausprobieren, eigener Commit): Die h1 der Übersicht in Newsreader, im Stil der
+     Artikeltitel. Größe und Umbruch bleiben — clamp(44px,7vw,100px) aus der globalen h1-Regel und der
+     Umbruch über .nur-mobil. Nur das Tracking geht auf das der Artikeltitel zurück: -.04em nimmt einer
+     Serifenschrift auf dieser Größe die Luft. Diese eine Regel ist der ganze Versuch. */
+  .journal-wrap.oben h1{font-family:"Newsreader",serif;letter-spacing:-.025em}
   .journal .stamp.gross{font-size:12px;margin-top:22px}
   /* Beiträge: zwei je Reihe wie die Abendorte der Startseite, 3:2, auf 390 gestapelt.
      Reihenfolge nach Datum, nicht nach Rubrik. Die Rubrik steht im Kicker, sonst nirgends. */

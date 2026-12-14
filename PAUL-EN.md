@@ -333,6 +333,23 @@ Neue EN-Sätze T173 (Arbeitsfassung, bitte prüfen):
   allen Seiten, die die Zeile zeigen, nicht mehr nur auf der Startseite. Die englischen Sätze sind
   unverändert; die deutschen nennen die Stunde jetzt überall mit „Uhr", wie bisher nur die Startseite.
 
+Neue EN-Sätze T174 (Arbeitsfassung, bitte prüfen):
+– artikel-letzte-runde-en, Aufmacher: Die Seite trug noch die deutsche Bildunterschrift und den
+  deutschen Alt-Text. Jetzt wie auf den anderen englischen Seiten mit demselben Foto: Alt-Text
+  „Munich in the evening, Karlstor, string lights above the street", Bildunterschrift „Munich · 20:11
+  / Everyone out, nobody in a hurry.", data-ort „Munich". Der Weg zurück heißt jetzt „← To the
+  journal" und führt auf journal-en.html statt auf journal.html.
+– Alle englischen Artikelseiten, Ortszeit-Stempel am Textende: die eckigen Platzhalter heißen
+  „[Place]" und „[Time]" (DE „[Ort]" und „[Uhrzeit]"). Zu klären: artikel-dienstag-en.html, die
+  Vorlage, trägt dort weiterhin die deutschen Klammern — sie stand nicht im Auftrag. Bitte sagen, ob
+  sie nachgezogen werden soll.
+– Keine neuen Sätze, nur neue Orte: „Read on" (Label über der Empfehlung) und „← To the journal"
+  stehen jetzt auf allen englischen Artikelseiten, bisher nur auf artikel-dienstag-en.
+– Lesezeit im Artikelkopf, englische Fassung: „2 minutes" bzw. „3 minutes". Drei englische Artikel
+  stehen eine Minute über der deutschen Fassung („Why Do We Clink Glasses, Anyway?" und „The Second
+  Evening": 3 minutes gegen 2 Minuten) — dieselbe Abweichung, die schon in der Meta-Zeile des
+  Journals steht (T170). Die Reihe „100 People. 100 Evenings." steht in beiden Sprachen auf 3.
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

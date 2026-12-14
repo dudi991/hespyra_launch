@@ -549,6 +549,9 @@
   @media(max-width:600px){.akopf h1{font-size:clamp(36px,11vw,48px)}}
   .akopf .meta{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.03em;
     font-variant-numeric:tabular-nums;color:#93a0ba;margin:26px 0 0}
+  /* T163 Artikelvorlage: Die Trennpunkte in Rubrik- und Datumszeile tragen die Farbe ihrer Zeile.
+     Safran bleibt im Artikel dem Ortszeit-Stempel am Ende vorbehalten. */
+  .akopf .kicker .dot,.akopf .meta .dot{color:inherit}
   .aufmacher{margin:0}
   .aufmacher .photo{aspect-ratio:2/1}
   @media(max-width:600px){.aufmacher .photo{aspect-ratio:4/5}}
@@ -560,20 +563,48 @@
   @media(min-width:860px){.artikel .text{grid-column:4/10;max-width:none}}
   .artikel .text p{margin:0 0 1.15em}
   .artikel .text p:last-child{margin-bottom:0}
-  .artikel .text .lede{font-size:24px;line-height:1.35;letter-spacing:-.01em}
+  /* T163 Vorspann: der erste Satz als eigener Absatz. 25px, ab 768px 32px, 40px bis zum Fließtext. */
+  .artikel .text .vorspann{font-size:25px;line-height:1.25;letter-spacing:-.01em;margin-bottom:40px}
+  @media(min-width:768px){.artikel .text .vorspann{font-size:32px}}
+  /* T163 Herausgehobener Gedanke, optional je Artikel: ein eigenes Element zwischen zwei Textblöcken,
+     als <p class="gedanke">, kein blockquote. Keine Anführungszeichen, kein Kasten, keine Fläche, kein
+     Safran. Newsreader Regular in Navy auf Papier, fester Umbruch zwischen den Sätzen (<br> im Markup).
+     Breiter als der Fließtext, aber an dessen linker Kante: ab 860px Spalte 4 bis zum rechten Rand des
+     Rasters, gedeckelt auf 860px. Darunter gibt es kein Raster — dort steht er auf voller
+     Inhaltsbreite, die unter 860px ohnehin schmaler als 860px ist. */
+  .gedanke{font-family:"Newsreader",serif;font-weight:400;font-size:30px;line-height:1.15;
+    color:var(--dark);max-width:860px;margin:48px 0}
+  @media(min-width:768px){.gedanke{font-size:44px;margin:72px 0}}
+  @media(min-width:860px){.gedanke{grid-column:4/13}}
   .artikel .text h2{font-family:"Newsreader",serif;font-size:clamp(26px,2.8vw,34px);line-height:1.15;
     letter-spacing:-.015em;margin:1.6em 0 .5em}
   .artikel figure{margin:clamp(40px,5vw,64px) 0}
-  @media(min-width:860px){.artikel figure.spalte{grid-column:4/10}}
+  /* T163: Bilder im Text beginnen an der linken Kante der Textspalte und laufen höchstens bis zum
+     rechten Rand des Rasters, gedeckelt auf 980px. Unter 860px volle Inhaltsbreite. */
+  .artikel figure.spalte{max-width:980px}
+  @media(min-width:860px){.artikel figure.spalte{grid-column:4/13}}
   .artikel figure .photo{aspect-ratio:3/2}
+  /* T163 Schlusszeichen: Ortszeit-Stempel in Mono, in der Textspalte, mit Safranpunkt wie alle
+     Ortszeit-Stempel. Die eckigen Klammern bleiben als Platzhalter sichtbar (.ph). */
+  .artikel .ortszeit-stempel{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.03em;
+    font-variant-numeric:tabular-nums;color:var(--ink-soft);margin:clamp(40px,5vw,56px) 0 0}
+  .artikel .ortszeit-stempel .dot{color:var(--akzent)}
+  @media(min-width:860px){.artikel .ortszeit-stempel{grid-column:4/10}}
   .artikel .ende{margin-top:var(--raum-mit)}
   @media(min-width:860px){.artikel .ende{grid-column:4/10}}
-  .artikel .zurueck{font-size:15px;letter-spacing:0}
-  .naechste{margin-top:clamp(40px,5vw,60px);display:block;max-width:420px}
-  .naechste .photo{aspect-ratio:3/2}
-  .naechste .kicker{font-size:11.5px;font-weight:500;letter-spacing:.10em;
-    text-transform:uppercase;color:var(--ink-soft);margin:16px 0 8px}
-  .naechste .ttl{font-family:"Newsreader",serif;font-weight:500;font-size:24px;line-height:1.15;margin:0}
+  /* T163 Weiterlesen: Label in Mono, genau ein Titel in Newsreader als Link mit Pfeil, darunter der
+     Weg zurück ins Journal (T164, T165: Label wieder „Weiterlesen“). Mehr als eine Empfehlung gibt es nicht; die Bildkachel .naechste und ihre
+     Regeln sind damit weg. */
+  .artikel .ende .label{font-family:"IBM Plex Mono",monospace;margin:0 0 14px}
+  .artikel .ende .ttl{font-family:"Newsreader",serif;font-weight:500;font-size:clamp(26px,2.8vw,34px);
+    line-height:1.15;letter-spacing:-.015em;margin:0}
+  .artikel .ende .ttl .arw{display:inline-block;transition:transform .35s var(--ease)}
+  .artikel .ende .ttl a:hover .arw{transform:translateX(4px)}
+  .artikel .zurueck{font-size:15px;letter-spacing:0;margin:28px 0 0}
+  /* T163: Vom Weiterlesen-Block 140px bis zur Navy-Schlussfläche, statt --raum-weit plus der Höhe
+     der alten Bildempfehlung. Auf ≤640px bleiben die 64px aus T58 stehen — dort wären 140px mehr
+     als bisher, nicht weniger. */
+  @media(min-width:641px){.artikel + .journal-wrap{margin-top:140px}}
   /* T1.2: Reicht auf 390 der Platz für Ort · Zeit nicht, wandert „Bestellen" ins Menü (steht dort in #mainnav).
      „EN ≡" bleibt. Die Ortszeit hat Vorrang. Die Klasse setzt das Script. */
   .bar.ohne-bestellen .menu > a:first-child,.bar.ohne-bestellen .menu > a:first-child + .dot{display:none}
@@ -702,9 +733,12 @@
      Die Motive hier sind dasselbe Testmaterial wie auf der Startseite. -->
 <div class="journal-wrap akopf">
   <div class="col">
+    <!-- T174 Artikelkopf nach der Vorlage (T163): Rubrik mit der Nummer aus der Meta-Zeile des
+         Journals, darunter Datum und Lesezeit. Die Lesezeit setzt das Skript am Seitenende aus der
+         Wortzahl; der Wert hier ist der Rückfall ohne JavaScript. -->
     <p class="kicker"><a href="journal-beobachtungen.html">Beobachtungen</a> <span class="dot">·</span> <span class="nr">N° 002</span></p>
     <h1>Das Essen, das zu lange dauert</h1>
-    <p class="meta">9. Juni 2026</p>
+    <p class="meta">9. Juni 2026 <span class="dot">·</span> <span class="lesezeit">2 Minuten</span></p>
   </div>
 </div>
 
@@ -715,7 +749,7 @@
 
 <article class="artikel col g12">
   <div class="text">
-    <p class="lede">Es gibt Abendessen, die um halb acht beginnen und um zehn zu Ende sind. Und es gibt Abendessen, die um halb acht beginnen.</p>
+    <p class="vorspann">Es gibt Abendessen, die um halb acht beginnen und um zehn zu Ende sind. Und es gibt Abendessen, die um halb acht beginnen.</p>
     <p>Man erkennt die zweite Sorte nicht am Anfang. Am Anfang sieht alles normal aus: Vorspeise, Hauptgang, jemand lobt die Soße. Der Moment, in dem es kippt, ist unauffällig. Der Hauptgang ist vorbei, die Teller stehen noch, und niemand steht auf, um sie wegzuräumen. Nicht aus Faulheit. Aus einem stillen Einvernehmen, dass Wegräumen ein Signal wäre und gerade niemand ein Signal geben möchte.</p>
     <p>Ab hier gelten andere Regeln.</p>
     <p>Der Nachtisch, der für halb zehn gedacht war, kommt um elf, und alle tun, als sei das der Plan gewesen. Jemand holt noch Brot, obwohl das Essen vorbei ist, weil Brot zu den wenigen Dingen gehört, die man auf einen vollen Magen essen kann. Der Käse, der als Notreserve im Kühlschrank lag, hat seinen Auftritt. Jemand findet eine Flasche, die niemand vermisst hat. Die Kerze ist noch einen Zentimeter hoch, und keiner ersetzt sie, weil sie inzwischen die einzige Uhr im Raum ist.</p>
@@ -730,13 +764,15 @@
     <p>Irgendwann steht der Erste doch auf, und dann alle, und der Aufbruch dauert länger als die Vorspeise. In der Tür fällt jemandem noch etwas ein. Es ist nicht wichtig. Es dauert zehn Minuten.</p>
     <p>Man merkt an so einem Abend nicht, dass er gut war. Man merkt es am nächsten Morgen an den Tellern.</p>
   </div>
+  <!-- T174 Schlusszeichen nach der Vorlage (T163): Ortszeit-Stempel. Ort und Uhrzeit stehen noch
+       als Platzhalter. -->
+  <p class="ortszeit-stempel"><span class="ph">[Ort]</span> <span class="dot">·</span> <span class="ph">[Uhrzeit]</span></p>
+  <!-- T174 Weiterlesen nach der Vorlage (T163): Label, genau ein Titel als Textlink mit Pfeil, darunter
+       der Weg zurück ins Journal. Das Ziel ist dasselbe wie das der bisherigen Bildkachel. -->
   <div class="ende">
+    <p class="label">Weiterlesen</p>
+    <p class="ttl"><a href="artikel-dienstag.html">Eine kurze Verteidigung des Dienstags <span class="arw">→</span></a></p>
     <p class="zurueck"><a class="link" href="journal.html">← Ins Journal</a></p>
-    <a class="naechste reveal" href="artikel-dienstag.html">
-      <div class="framed"><div class="photo" style="--focus:40% 40%"><img src="uploads/abendwelt.webp" width="2000" height="1500" alt="Kersbach, 22:05. Niemand mehr auf der Straße." decoding="async" loading="lazy"></div></div>
-      <p class="kicker">Beobachtungen</p>
-      <p class="ttl">Eine kurze Verteidigung des Dienstags</p>
-    </a>
   </div>
 </article>
 

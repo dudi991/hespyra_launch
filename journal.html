@@ -386,8 +386,10 @@
      ein Rasterfeld. Die Abstände innerhalb der Kachel bleiben die bisherigen Ränder (row-gap:0 im Subgrid). */
   @supports (grid-template-rows: subgrid){
     @media(min-width:860px){
-      .journal .big,.beitraege .karte,.beitraege .ortszeit-eintrag{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0}
-      .journal .big > a:last-child,.beitraege .karte > a:last-child{display:contents}
+      /* T166: Der Leitartikel bleibt außen vor — er steht allein in seiner Reihe, hat mit dem
+         Satz darunter vier Felder statt drei und braucht keine Ausrichtung an einer Nachbarkachel. */
+      .journal .big,.beitraege .karte:not(.leit),.beitraege .ortszeit-eintrag{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0}
+      .journal .big > a:last-child,.beitraege .karte:not(.leit) > a:last-child{display:contents}
     }
   }
   .journal .excerpt,.beitraege .excerpt{hyphens:manual}
@@ -545,6 +547,10 @@
     .beitraege{align-items:start;row-gap:clamp(48px,5.5vw,72px)}
     .beitraege > :nth-child(odd){grid-column:1/7}
     .beitraege > :nth-child(even){grid-column:7/13}
+    /* T166: Steht ein Leitartikel am Anfang, nimmt er die ganze Reihe und das Paarraster rückt um eins. */
+    .beitraege:has(.leit) > :nth-child(even){grid-column:1/7}
+    .beitraege:has(.leit) > :nth-child(odd){grid-column:7/13}
+    .beitraege:has(.leit) > .leit{grid-column:1/13}
   }
   .beitraege .photo{aspect-ratio:3/2}
   /* Zwei Kachel-Konventionen. Eine Kachel hat nie beides:
@@ -562,10 +568,40 @@
   /* T84: Kartentitel ohne Unterstreichung, in keinem Zustand. Hover nur über die Opazität. */
   .beitraege a .ttl{text-decoration:none}
   .beitraege a:hover .ttl,.beitraege a:hover .photo{opacity:.72;transition:opacity .3s var(--ease)}
+  /* T166 Leitartikel: eine Reihe für sich. .flaeche::after legt die Trefferfläche über die ganze
+     Kachel; das Rubrikwort liegt mit z-index darüber und bleibt klickbar. Weil das Bild nicht mehr in
+     einem Link steckt, hängt der Hover an der Kachel — er kommt jetzt von überall. */
+  .beitraege .leit{position:relative}
+  .beitraege .leit .photo{aspect-ratio:2/1}
+  .beitraege .leit .ttl{font-size:44px}
+  .beitraege .leit .excerpt{font-family:"Newsreader",serif;font-size:20px;line-height:1.4;max-width:52ch}
+  .beitraege .leit .flaeche::after{content:"";position:absolute;inset:0;z-index:1}
+  .beitraege .leit .meta-zeile a{position:relative;z-index:2}
+  .beitraege .leit:hover .ttl,.beitraege .leit:hover .photo{opacity:.72;transition:opacity .3s var(--ease)}
+  .beitraege .leit:hover .framed::after{box-shadow:inset 0 0 0 1px #eef1f6}
+  @media(max-width:767px){
+    .beitraege .leit .photo{aspect-ratio:3/2}
+    .beitraege .leit .ttl{font-size:32px}
+    .beitraege .leit .excerpt{font-size:18px}
+  }
+  /* T166 Meta-Zeile unter jedem Bild: Rubrik · Nummer · Lesezeit in Mono. Versalien, Farbe und
+     Abstände bleiben die des Kickers, die Ziffern laufen auf fester Breite. Die Trennpunkte tragen die
+     Farbe der Zeile — Safran bleibt den Ortszeit-Stempeln vorbehalten. Die Nummern stehen fest im
+     Markup, ebenso die Lesezeit (einmal aus der Wortzahl gerechnet, 200 Wörter je Minute). */
+  .beitraege .meta-zeile{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+  .beitraege .meta-zeile .dot{color:inherit}
   /* Rubrik Ortszeit: dieselbe Kachel wie „Der Abend ist noch offen" der Startseite. */
-  .ortszeit-rubrik{margin-top:clamp(72px,8vw,116px)}
+  /* T166: ORTSZEIT ist ein eigener Bereich. Darüber der Abstand eines Abschnittswechsels, dann die
+     feine Linie des Inhaltsverzeichnisses, dann Label und h2 in Newsreader. Unter den vier Bildern
+     der Weg in die Rubrik. */
+  .ortszeit-rubrik{margin-top:var(--raum-mit);border-top:1px solid var(--hair);padding-top:clamp(28px,3.5vw,40px)}
   .ortszeit-rubrik > .kicker{font-size:11.5px;font-weight:500;letter-spacing:.10em;
-    text-transform:uppercase;color:#93a0ba;margin:0 0 clamp(24px,3vw,32px)}
+    text-transform:uppercase;color:#93a0ba;margin:0 0 12px}
+  .ortszeit-rubrik h2{font-family:"Newsreader",serif;font-weight:500;font-size:clamp(26px,2.8vw,34px);
+    line-height:1.15;letter-spacing:-.02em;margin:0 0 clamp(24px,3vw,32px)}
+  .ortszeit-rubrik .mehr{margin:clamp(32px,4vw,44px) 0 0}
+  .ortszeit-rubrik .mehr .arw{display:inline-block;transition:transform .35s var(--ease)}
+  .ortszeit-rubrik .mehr a:hover .arw{transform:translateX(4px)}
   .ortszeit-raster{display:grid;gap:34px var(--gap)}
   @media(max-width:859px){.ortszeit-raster{grid-template-columns:1fr}}
   @media(min-width:860px){
@@ -599,13 +635,17 @@
   /* T79: Rubrikverzeichnis — fünf Zeilen, Name im Kicker-Stil, dahinter der Satz. Haarlinie zwischen den Zeilen,
      keine Mittelpunkte. Ab 768px stehen Name und Satz nebeneinander, darunter nur die Namen (Zeilenhöhe 44px). */
   .rubriken{list-style:none;margin:22px 0 0;padding:0}
-  .rubriken li{display:grid;gap:2px 24px;align-items:baseline;padding:12px 0;border-top:1px solid var(--hair);min-height:44px}
+  /* T166: Die ganze Zeile ist der Link zur Rubrikseite. Rasterzeile und Innenabstand liegen deshalb am
+     <a> statt am <li>; der Name steht in .rub, damit die Versalien nicht auf den Satz übergreifen.
+     Beim Überfahren hellen Name und Satz gemeinsam auf, wie die übrigen Journal-Links. Kein Safran. */
+  .rubriken li{border-top:1px solid var(--hair)}
   .rubriken li:last-child{border-bottom:1px solid var(--hair)}
-  .rubriken a{font-size:11.5px;font-weight:500;letter-spacing:.10em;text-transform:uppercase;color:#93a0ba;white-space:nowrap}
-  .rubriken a:hover{color:#eef1f6}
+  .rubriken li > a{display:grid;gap:2px 24px;align-items:baseline;align-content:center;padding:12px 0;min-height:44px}
+  .rubriken .rub{font-size:11.5px;font-weight:500;letter-spacing:.10em;text-transform:uppercase;color:#93a0ba;white-space:nowrap}
   .rubriken .satz{font-size:15px;line-height:1.5;color:#c3cbd9}
-  @media(min-width:768px){.rubriken li{grid-template-columns:minmax(14rem,auto) 1fr;align-items:baseline}}
-  @media(max-width:767px){.rubriken .satz{display:none}.rubriken li{align-content:center}}
+  .rubriken li > a:hover .rub,.rubriken li > a:hover .satz{color:#eef1f6}
+  @media(min-width:768px){.rubriken li > a{grid-template-columns:minmax(14rem,auto) 1fr;align-items:baseline}}
+  @media(max-width:767px){.rubriken .satz{display:none}}
   /* Rubrikseite: Kicker, Rubrikname, rechts die Anzahl. */
   .rubrikkopf .kicker{font-size:11.5px;font-weight:500;letter-spacing:.10em;text-transform:uppercase;
     color:#93a0ba;margin:0}
@@ -745,47 +785,52 @@
     <p class="stamp gross">Zuletzt · 27. September, 18:00</p>
   </div>
   <ul class="rubriken">
-    <li><a href="journal-beobachtungen.html">Beobachtungen</a><span class="satz">Essays über den Abend. Mit einer These, der man widersprechen kann.</span></li>
-    <li><a href="journal-abendkultur.html">Abendkultur</a><span class="satz">Wie andere Länder und Zeiten den Abend halten. Recherche, als solche erkennbar.</span></li>
-    <li><a href="journal-100-menschen.html">100 Menschen. 100 Abende.</a><span class="satz">Echte Leute, echte Abende. Name, Ort, Foto.</span></li>
-    <li><a href="journal-ortszeit.html">ORTSZEIT</a><span class="satz">Ort · Uhrzeit · Foto · ein Satz.</span></li>
-    <li><a href="journal-unternehmungen.html">Unternehmungen</a><span class="satz">Konkrete Abenteuer, mit Adresse. Gewesen oder steht noch aus.</span></li>
+    <li><a href="journal-beobachtungen.html"><span class="rub">Beobachtungen</span><span class="satz">Essays über den Abend. Mit einer These, der man widersprechen kann.</span></a></li>
+    <li><a href="journal-abendkultur.html"><span class="rub">Abendkultur</span><span class="satz">Wie andere Länder und Zeiten den Abend halten. Recherche, als solche erkennbar.</span></a></li>
+    <li><a href="journal-100-menschen.html"><span class="rub">100 Menschen. 100 Abende.</span><span class="satz">Echte Leute, echte Abende. Name, Ort, Foto.</span></a></li>
+    <li><a href="journal-ortszeit.html"><span class="rub">ORTSZEIT</span><span class="satz">Ort · Uhrzeit · Foto · ein Satz.</span></a></li>
+    <li><a href="journal-unternehmungen.html"><span class="rub">Unternehmungen</span><span class="satz">Dinge, für die man noch einmal die Schuhe anzieht.</span></a></li>
   </ul>
   <div class="beitraege g12">
-    <div class="karte reveal" data-published="2026-09-27T18:00">
-      <a href="artikel-letzte-runde.html"><div class="framed"><div class="photo" style="--focus:60% 50%"><img src="uploads/muenchen.webp" width="2000" height="1126" alt="München, 20:11. Alles unterwegs, niemand eilig." decoding="async" loading="lazy"></div></div></a>
-      <p class="kicker"><a href="journal-abendkultur.html">Abendkultur</a></p>
-      <a href="artikel-letzte-runde.html"><h2 class="ttl">Die letzte Runde</h2></a>
+    <!-- T166 Leitartikel: der neueste Beitrag über beide Spalten. Bild in voller Rasterbreite (2/1,
+         unter 768px 3/2), darunter Meta-Zeile, Titel und der erste Satz des Artikels. Der ganze Block
+         ist ein Link: die Trefferfläche kommt aus .flaeche::after, damit das Rubrikwort in der
+         Meta-Zeile ein eigener Link bleiben kann — verschachtelte a sind ungültig. -->
+    <div class="karte leit reveal" data-published="2026-09-27T18:00">
+      <div class="framed"><div class="photo" style="--focus:60% 50%"><img src="uploads/muenchen.webp" width="2000" height="1126" alt="München, 20:11. Alles unterwegs, niemand eilig." decoding="async" loading="lazy"></div></div>
+      <p class="kicker meta-zeile"><a href="journal-abendkultur.html">Abendkultur</a> <span class="dot">·</span> N° 007 <span class="dot">·</span> 2 Min.</p>
+      <a class="flaeche" href="artikel-letzte-runde.html"><h2 class="ttl">Die letzte Runde</h2>
+      <p class="excerpt">In England läutet jemand eine Glocke.</p></a>
     </div>
     <div class="karte reveal" data-published="2026-09-03T18:00">
       <a href="artikel-dienstag.html"><div class="framed"><div class="photo" style="--focus:40% 40%"><img src="uploads/abendwelt.webp" width="2000" height="1500" alt="Kersbach, 22:05. Niemand mehr auf der Straße." decoding="async" loading="lazy"></div></div></a>
-      <p class="kicker"><a href="journal-beobachtungen.html">Beobachtungen</a></p>
+      <p class="kicker meta-zeile"><a href="journal-beobachtungen.html">Beobachtungen</a> <span class="dot">·</span> N° 001 <span class="dot">·</span> 2 Min.</p>
       <a href="artikel-dienstag.html"><h2 class="ttl">Eine kurze Verteidigung des Dienstags</h2></a>
     </div>
     <div class="karte reveal" data-published="2026-09-01T18:00">
       <a href="artikel-2114-mail.html"><div class="framed"><div class="photo" style="--focus:50% 45%"><img src="uploads/winterwelt.webp" width="2000" height="1500" alt="Forchheim, 17:20. Schnee geräumt, Laternen an." decoding="async" loading="lazy"></div></div></a>
-      <p class="kicker"><a href="journal-beobachtungen.html">Beobachtungen</a></p>
+      <p class="kicker meta-zeile"><a href="journal-beobachtungen.html">Beobachtungen</a> <span class="dot">·</span> N° 006 <span class="dot">·</span> 2 Min.</p>
       <a href="artikel-2114-mail.html"><h2 class="ttl">Die 21:14-Mail</h2></a>
     </div>
     <div class="karte reveal" data-published="2026-08-25T18:00">
       <a href="artikel-muenchen-1836.html"><div class="framed"><div class="photo" style="--focus:45% 55%"><img src="uploads/bruecke.webp" width="2000" height="1500" alt="Forchheim, 21:13. Über die Brücke, kein Auto." decoding="async" loading="lazy"></div></div></a>
-      <p class="kicker"><a href="journal-100-menschen.html">100 Menschen. 100 Abende.</a></p>
+      <p class="kicker meta-zeile"><a href="journal-100-menschen.html">100 Menschen. 100 Abende.</a> <span class="dot">·</span> N° 005 <span class="dot">·</span> 3 Min.</p>
       <a href="artikel-muenchen-1836.html"><h2 class="ttl">Katharina Wiesner</h2>
       <p class="ortzeile">München <span class="dot">·</span> 18:36</p></a>
     </div>
     <div class="karte reveal" data-published="2026-08-18T18:00">
       <a href="artikel-stadt-nebenan.html"><div class="framed"><div class="photo" style="--focus:60% 50%"><img src="uploads/muenchen.webp" width="2000" height="1126" alt="München, 20:11. Alles unterwegs, niemand eilig." decoding="async" loading="lazy"></div></div></a>
-      <p class="kicker"><a href="journal-beobachtungen.html">Beobachtungen</a></p>
+      <p class="kicker meta-zeile"><a href="journal-beobachtungen.html">Beobachtungen</a> <span class="dot">·</span> N° 004 <span class="dot">·</span> 2 Min.</p>
       <a href="artikel-stadt-nebenan.html"><h2 class="ttl">Die Stadt nebenan</h2></a>
     </div>
     <div class="karte reveal" data-published="2026-08-11T18:00">
       <a href="artikel-tisch.html"><div class="framed"><div class="photo" style="--focus:40% 40%"><img src="uploads/abendwelt.webp" width="2000" height="1500" alt="Kersbach, 22:05. Niemand mehr auf der Straße." decoding="async" loading="lazy"></div></div></a>
-      <p class="kicker"><a href="journal-beobachtungen.html">Beobachtungen</a></p>
+      <p class="kicker meta-zeile"><a href="journal-beobachtungen.html">Beobachtungen</a> <span class="dot">·</span> N° 003 <span class="dot">·</span> 2 Min.</p>
       <a href="artikel-tisch.html"><h2 class="ttl">Der Tisch wird rausgetragen</h2></a>
     </div>
     <div class="karte reveal" data-published="2026-08-04T18:00">
       <a href="artikel-see.html"><div class="framed"><div class="photo" style="--focus:60% 50%"><img src="uploads/muenchen.webp" width="2000" height="1126" alt="München, 20:11. Alles unterwegs, niemand eilig." decoding="async" loading="lazy"></div></div></a>
-      <p class="kicker"><a href="journal-beobachtungen.html">Beobachtungen</a></p>
+      <p class="kicker meta-zeile"><a href="journal-beobachtungen.html">Beobachtungen</a> <span class="dot">·</span> N° 002 <span class="dot">·</span> 2 Min.</p>
       <a href="artikel-see.html"><h2 class="ttl">Leute, die um acht noch ins Wasser gehen</h2></a>
     </div>
   </div>
@@ -799,6 +844,7 @@
        Kommt ein fünfter Eintrag, bleibt der älteste weg, bis ein sechster da ist. -->
   <div class="ortszeit-rubrik">
     <p class="kicker">ORTSZEIT</p>
+    <h2>Anderswo ist auch Abend.</h2>
     <div class="ortszeit-raster g12">
     <figure class="ortszeit-eintrag reveal">
       <div class="framed"><div class="photo" style="--focus:65% 45%"><img src="img/konzert.webp" width="2000" height="1500" alt="Erlangen, 17:33 — Publikum vor der Bühne, alle kennen den Text" decoding="async" loading="lazy"></div></div>
@@ -817,6 +863,7 @@
       <p class="cap"><span class="t">Heroldsbach <span class="dot">·</span> 18:01</span><br><span class="s">Zurück zum Auto, die Sonne noch da.</span></p>
     </figure>
     </div>
+    <p class="mehr"><a class="link" href="journal-ortszeit.html">Weitere Abende <span class="arw">→</span></a></p>
   </div>
   <div class="schluss">
     <p class="schluss-zeit"><span class="sc-zeitteil">Es ist <span id="sc-zeit">21<span class="dp">:</span>40</span>.</span> <span id="sc-satz">Der Abend ist noch offen.</span></p>

@@ -269,6 +269,22 @@ Neue EN-Sätze T165 (Arbeitsfassung, bitte prüfen):
 – Das Label am Artikelende steht wieder auf „Read on“ (DE „Weiterlesen“). „Another one?“ aus T164
   ist damit zurückgenommen, die Prüffrage dazu erledigt sich.
 
+Neue EN-Sätze T166 (Arbeitsfassung, bitte prüfen):
+– journal-en, Meta-Zeile unter jedem Bild: „Rubrik · N° 00X · N min" (DE „… · N Min."). Versalien wie
+  der bisherige Kicker, in Mono. Nur das Rubrikwort ist ein Link.
+– journal-en, Leitartikel: unter dem Titel steht der erste Satz des Artikels, „In England, someone
+  rings a bell." — wörtlich aus artikel-letzte-runde-en.
+– journal-en, ORTSZEIT als eigener Bereich: h2 „It’s evening elsewhere too." (DE „Anderswo ist auch
+  Abend."), darunter der Link „More evenings →" (DE „Weitere Abende →") auf journal-ortszeit-en.html.
+  Zu prüfen: „It’s evening elsewhere too." soll die beiläufige Feststellung des Deutschen tragen.
+– journal-en, Inhaltsverzeichnis, Beschreibung der Rubrik Ventures: „Real adventures, with an address.
+  Been, or not yet." wird „Things worth putting your shoes back on for." (DE „Konkrete Abenteuer, mit
+  Adresse. Gewesen oder steht noch aus." wird „Dinge, für die man noch einmal die Schuhe anzieht.")
+  Die anderen vier Beschreibungen bleiben.
+– Alle englischen Artikelseiten: die Rubrikzeile im Kopf trägt jetzt dieselbe Nummer wie das Journal,
+  „Rubrik · N° 00X". Kein neuer Text. Auf artikel-muenchen-1836-en steht die Folgenummer der Reihe
+  („No. 02") weiter davor — zu klären, ob beide Nummern nebeneinander bleiben sollen.
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

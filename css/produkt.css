@@ -78,6 +78,13 @@
 .pdp .kauf h1 + .lead + .lead{margin-top:10px}
 .pdp .kauf .spez{font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.5;
   letter-spacing:.01em;font-variant-numeric:tabular-nums;color:var(--ink-soft);margin:16px 0 0}
+/* T160: Folgt eine zweite Spez-Zeile, steht sie eng unter der ersten — dasselbe Zeilenpaar wie bei
+   zwei .nb-Zeilen (T126). Der Verweis in ihr gehört zur Zeile: dieselbe Größe, dieselbe gedämpfte
+   Farbe, seine Linie läuft über currentColor mit; safran bei Hover und Tastaturfokus (T127, T135).
+   Auf den Löffelseiten steht nur eine Spez-Zeile, dort greift die Regel nicht. */
+.pdp .kauf .spez + .spez{margin-top:8px}
+.pdp .kauf .spez .link{font-size:inherit}
+.pdp .kauf .spez .link::after{background:currentColor}
 .pdp .kauf .hair{border:0;border-top:1px solid var(--hair);margin:clamp(28px,3vw,36px) 0 0}
 /* Mengenwahl: Beschriftung links, − Zahl + rechts. Die Zahl steht in einem <input name="menge">,
    damit ein Warenkorb sie später unverändert auslesen kann. */

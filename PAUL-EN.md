@@ -225,6 +225,13 @@ Neue EN-Sätze T154 (Arbeitsfassung, bitte prüfen):
   Deutschen. Falls das im Englischen nicht trägt, bitte eine Alternative vorschlagen.
   Ohne JavaScript erscheint die deutsche Fassung ohne Uhrzeit — auch unter einer -en-Adresse.
 
+Neue EN-Sätze T160 (Arbeitsfassung, bitte prüfen):
+– kakao-en, Kaufspalte, zweite Mono-Zeile direkt unter „Tin · 180 g · 30 evenings, 6 g each“:
+  „Plastic measuring scoop included · stainless steel scoop sold separately“ (DE „Messlöffel aus
+  Kunststoff liegt bei · Edelstahllöffel extra“). Nur „stainless steel scoop“ ist ein Link auf
+  loeffel-en.html (DE „Edelstahllöffel“ auf loeffel.html).
+  Zu prüfen: „included“ und „sold separately“ sollen nüchtern bleiben, nicht werblich.
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

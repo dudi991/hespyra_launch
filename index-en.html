@@ -953,6 +953,18 @@
   /* T49: Abendwelt-Fotos 4:3, mittiger Ausschnitt — Desktop wie mobil gleich (die --focus-Werte an den Kacheln greifen nicht mehr). */
   section.welt .photo{aspect-ratio:4/3}
   section.welt .photo img{object-fit:cover;object-position:center}
+  /* T157: Abendwelt ab 768px ohne Rahmen. Die feine Linie der Kachel (.framed::after) fällt weg, der
+     Grund des Fotofelds ebenso — damit läuft das Bild über die volle Spaltenbreite, und Stempel und
+     Satz stehen bündig mit der Bildkante. Ein Innenabstand war nie da. Unter 768px bleibt alles, wie
+     es gebaut ist: helle Fläche, feine Linie, Stempel und Satz im Rahmen.
+     Der Stempel rückt auf 8px unter die Bildkante; der Abstand zwischen Stempel und Satz bleibt bei
+     6px. Zwischen den Reihen 48px, der Spaltenabstand bleibt --gap. */
+  @media(min-width:768px){
+    section.welt .framed::after{content:none}
+    section.welt .photo{background:none}
+    section.welt .cap{margin-top:8px}
+    section.welt .grid{row-gap:48px;column-gap:var(--gap)}
+  }
   /* T28.1 Mobil: Hero ohne feste Höhe. Das leere Foto-Feld entfällt, der Textblock steht im Fluss; oben Platz für das Glas
      (Glas-Oberkante bei 22,3 % der Bildhöhe, Unterkante bei 80,2 %: sichtbare Glashöhe .579 × Bildhöhe, plus 24 px über der h1),
      unten Standard-Section-Abstand. Das Navy-Band folgt ohne eigenen Abstand. */

@@ -1162,22 +1162,19 @@
   .journal-wrap a.link:hover::after,.journal-wrap a.link:focus-visible::after{background:var(--ink-soft)}
 /* T143: Wörter, die nicht umbrechen dürfen. „L-Theanin“ bräche sonst am Bindestrich. */
 .wort{white-space:nowrap}
-  /* ---------- T178: Vergleichsfassung, nur mit ?kopf=neu ---------- */
+  /* ---------- T178/T179: Vergleichsfassung der Kopfzeile, nur mit ?kopf=neu ---------- */
   /* Jede Regel dieses Blocks hängt an .kopf-neu am <html>. Ohne den Zusatz in der Adresse greift
-     keine einzige davon, die bisherige Fassung bleibt also unberührt. Gebaut zum Vergleichen, nicht
-     als Ersatz; entschieden wird danach. Die Weiche steht im Kopf der Seite und gilt nur für diese
-     eine Seite — ein Klick in die Navigation führt zurück in die bisherige Fassung.
-     Umschaltbare Texte stehen doppelt im Markup, .nur-alt und .nur-neu. */
-  .nur-neu{display:none}
-  .kopf-neu .nur-neu{display:inline}
-  .kopf-neu .nur-alt{display:none}
+     keine einzige davon, die bisherige Fassung bleibt also unberührt. T179: Der Schalter liegt auf
+     allen 53 Seiten, weil die Kopfzeile überall dieselbe ist. Er gilt je Aufruf — ein Klick in die
+     Navigation führt in die bisherige Fassung zurück, solange ?kopf=neu nicht wieder dransteht.
+     Gebaut zum Vergleichen, nicht als Ersatz; entschieden wird danach. */
 
-  /* 1 Kopfzeile: links das Logo allein, in der Bildschirmmitte die Ortszeit, rechts die Navigation.
-     Erst ab 860px — darunter bleibt die Kopfzeile, wie sie ist (siehe Punkt 2: am Handy keine
-     Vorschau). Die Höhe ändert sich nicht: die Ortszeit verlässt den Fluss der Zeile, Logo und
-     Navigation stehen, wo sie standen. left:50% rechnet auf die Bar, und die ist so breit wie der
-     Bildschirm — die Mitte ist damit die Bildschirmmitte, nicht die Mitte des Inhaltsrasters.
-     overflow:visible, weil die Vorschau sonst an der Unterkante der Zeile abgeschnitten wird. */
+  /* 1 Aufbau ab 860px: links das Logo allein, in der Bildschirmmitte die Ortszeit, rechts die
+     Navigation. Darunter bleibt die Kopfzeile, wie sie ist (siehe Vorschau: am Handy keine).
+     left:50% rechnet auf die Bar, und die ist so breit wie der Bildschirm — die Mitte ist damit die
+     Bildschirmmitte, nicht die Mitte des Inhaltsrasters. Die Ortszeit verlässt dafür den Fluss der
+     Zeile; Logo und Navigation stehen, wo sie standen. overflow:visible, weil die Vorschau sonst an
+     der Unterkante der Zeile abgeschnitten wird. */
   @media(min-width:860px){
     .kopf-neu .bar .ortszeit{position:absolute;left:50%;transform:translateX(-50%);
       max-width:calc(100% - 640px);overflow:visible;text-overflow:clip;text-align:center}
@@ -1185,6 +1182,9 @@
     .kopf-neu .ortszeit .satz{display:none}
     /* „Fragen" entfällt in der Kopfzeile und bleibt im Footer. Im Menü unter 860px steht es weiter. */
     .kopf-neu #mainnav .nav-faq{display:none}
+    /* Navigation eine Stufe größer (T179: 1px). Nur hier, damit die 20px des aufgeklappten Menüs
+       unter 860px unberührt bleiben. */
+    .kopf-neu nav ul{font-size:16px}
   }
   @media(min-width:1150px){.kopf-neu .ortszeit .satz{display:inline}}
   /* Die Trennlinie ist am Seitenanfang unsichtbar und erscheint beim Scrollen. Sie wird nur
@@ -1193,6 +1193,36 @@
   .kopf-neu .bar{border-bottom-color:transparent;
     transition:box-shadow .4s var(--ease),border-color .4s var(--ease)}
   .kopf-neu .bar.scrolled{border-bottom-color:var(--hair)}
+
+  /* T179 Größen und Farben. Die Kopfzeile bleibt genau so hoch wie bisher: ihre Höhe steht fest
+     (--bar-h, der Inhalt sitzt mittig). Damit die größeren Schriften darin Platz haben, werden die
+     Innenabstände der Zeile kleiner — an der Höhe der Bar und damit an der Lage der Trennlinie
+     ändert das nichts. */
+  .kopf-neu nav{padding-top:12px;padding-bottom:12px}
+  /* Ort und Uhrzeit in Tinte, der Satz dahinter im bisherigen Grau. */
+  .kopf-neu .ortszeit{font-size:14.5px;letter-spacing:.02em;color:var(--ink)}
+  .kopf-neu .ortszeit .satz{color:var(--ink-soft)}
+  /* Nie die Standard-Linkfarbe des Browsers: alle vier Zustände fest gesetzt. Hover wie bisher —
+     die ganze Zeile steht dann in Tinte, der Satz hellt mit auf. */
+  .kopf-neu a.ortszeit,
+  .kopf-neu a.ortszeit:visited,
+  .kopf-neu a.ortszeit:hover,
+  .kopf-neu a.ortszeit:focus{color:var(--ink)}
+  .kopf-neu a.ortszeit:hover .satz,
+  .kopf-neu a.ortszeit:focus-visible .satz{color:var(--ink)}
+  /* Logo 10% größer, Höhe und Breite im selben Verhältnis (width:auto). Nur in der Kopfzeile, das
+     Logo im Footer bleibt. */
+  .kopf-neu .bar .mark .wm{height:19.8px}
+  @media(max-width:859px){
+    .kopf-neu .bar .mark .wm{height:16.5px}
+    .kopf-neu .menu{font-size:16px}
+  }
+  @media(max-width:767px){.kopf-neu .ortszeit{font-size:13.5px}}
+  @media(max-width:600px){
+    .kopf-neu .bar .mark .wm{height:14.3px}
+    .kopf-neu .menu{font-size:14.5px}
+    .kopf-neu nav{padding-top:8px;padding-bottom:8px}
+  }
 
   /* 2 Vorschau der Ortszeit: beim Überfahren und bei Tastaturfokus erscheint direkt unter der Zeile
      das Abendfoto des angezeigten Moments, 240px breit, ohne Rahmen und ohne Schatten. Das Bild hat
@@ -1213,25 +1243,21 @@
     .kopf-neu .ortszeit:focus-visible .vorschau{transform:translateX(-50%)}
   }
 
-  /* 3 Hero-Text: ein linksbündiger Block direkt unter der Überschrift statt zweier Spalten.
-     Reihenfolge über order, damit das Markup und damit die bisherige Fassung unverändert bleiben:
-     Überschrift (0), „Für den Moment davor." (2), die Stoffzeile (3). Die Anmeldezeile steht wie
-     bisher hinter dem Fotofeld und folgt damit von selbst als vierte Zeile desselben Blocks.
-     Überschrift, Glas und Anmeldefunktion bleiben unverändert. */
+  /* ---------- T179: Hero-Text der Vergleichsfassung ---------- */
+  /* Alle Zeilen unter der Überschrift in IBM Plex Sans, kein Newsreader und kein Mono (T178 hatte
+     beides und ist damit zurückgenommen). Reihenfolge wie im Markup: erst „Magnesium, L-Theanin und
+     Safran.", darunter „Für den Moment davor." — beide in Größe und Farbe der bisherigen Fassung,
+     linksbündig direkt untereinander im Abstand eines Absatzes (margin-top:0, es trägt die
+     Zeilenhöhe). Die Anmeldezeile behält ihren größeren Abstand und steht wie bisher hinter dem
+     Fotofeld. Überschrift, Glas und Anmeldefunktion sind unverändert. Die Rasterklassen c1-6 und
+     c7-12 wirken im Flussblock nicht mehr; sie bleiben im Markup für die bisherige Fassung. */
   .kopf-neu .hero .text .g12{display:flex;flex-direction:column;align-items:flex-start;gap:0}
-  /* Ohne eigenen Abstand: der Abstand unter der Überschrift bleibt der bisherige und folgt
-     weiter den Stufen der Breite (30px ab 860, 22px darunter, 12px ab 767 abwärts). */
-  .kopf-neu .hero .resolver{order:2}
-  .kopf-neu .hero .hero-what{font-family:"Newsreader",serif;font-style:normal;letter-spacing:0;max-width:32ch}
-  .kopf-neu .hero .lead{order:3;max-width:none;margin-top:10px;
-    font-family:"IBM Plex Mono",monospace;font-size:15px;line-height:1.5;letter-spacing:.01em}
-  @media(max-width:767px){.kopf-neu .hero .lead{font-size:13.5px;margin-top:8px}}
-  /* Die Glasrechnung aus T173 geht von einer kleinen Zeile unter der Überschrift aus. Hier sind es
-     zwei; --zeile-h bekommt die zweite dazu (10px Abstand, 15px Mono in 1.5), sonst rutschte das
-     Glas bei niedrigen Fenstern unter die Anmeldezeile. Gilt ab 768px für beide Bänder, weil der
-     Block dort wie hier aus denselben zwei Zeilen besteht. */
-  @media(min-width:768px){
-    .kopf-neu .hero{--zeile-h:calc(30px + 1.3 * clamp(20px,1.9vw,24px) + 10px + 1.5 * 15px)}
+  .kopf-neu .hero .resolver{margin-top:0}
+  /* Die Glasrechnung aus T173 geht ab 860px von einer kleinen Zeile unter der Überschrift aus, hier
+     sind es zwei. --zeile-h bekommt die zweite dazu — dieselbe Formel, die zwischen 768 und 859
+     ohnehin gilt. Sonst rutschte das Glas bei niedrigen Fenstern unter die Anmeldezeile. */
+  @media(min-width:860px){
+    .kopf-neu .hero{--zeile-h:calc(30px + 2 * 1.3 * clamp(20px,1.9vw,24px))}
   }
 </style>
 <!-- JSON-LD: Preis/Verfügbarkeit (offers) ergänzen, wenn der Shop steht -->
@@ -1263,9 +1289,9 @@
 }
 </script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="1ecf682b-8921-492c-9b42-71f46a9cae65"></script>
-<!-- T178 Vergleichsfassung: Mit ?kopf=neu lädt die neue Kopfzeile samt neuem Hero-Textblock, ohne
-     den Zusatz bleibt alles wie bisher. Die Weiche steht im Seitenkopf, damit nichts erst umspringt,
-     nachdem gezeichnet wurde. Kein Reguläres Ausdrücken, nur ein exakter Vergleich der Parameter. -->
+<!-- T178/T179 Vergleichsfassung: Mit ?kopf=neu lädt die neue Kopfzeile, ohne den Zusatz bleibt alles
+     wie bisher. Die Weiche steht im Seitenkopf, damit nichts erst umspringt, nachdem gezeichnet
+     wurde. Kein regulärer Ausdruck, nur ein genauer Vergleich der Parameter. -->
 <script>
   (function(){var p=location.search.slice(1).split('&');
     for(var i=0;i<p.length;i++)if(p[i]==='kopf=neu'){document.documentElement.classList.add('kopf-neu');return}})();
@@ -1337,7 +1363,7 @@
              filter:brightness(1.01) gleicht nur den Render aus (Hintergrund 254 statt 255). Beim echten Foto wird die DATEI
              korrigiert (Hintergrund auf reines Weiß), nicht das CSS — die filter-Regel fällt dann weg.
            T8: Das Glas steht im Textblock direkt hinter der h1 und ist an deren Zeilen ausgerichtet (siehe CSS .hero .glas). -->
-        <p class="lead c1-6"><span class="nur-alt">Magnesium, <span class="wort">L-theanine</span> and saffron.</span><span class="nur-neu">With magnesium, <span class="wort">L-theanine</span> and saffron.</span></p>
+        <p class="lead c1-6">Magnesium, <span class="wort">L-theanine</span> and saffron.</p>
         <div class="resolver c7-12" id="hero-sub">
           <p class="hero-what">For the moment before.</p>
         </div>
@@ -1795,7 +1821,7 @@
     new MutationObserver(fit).observe(oz,{childList:true,subtree:true,characterData:true});
   })();
 
-  // T178 Vergleichsfassung: die beiden neuen Ziele der Navigation und die Vorschau der Ortszeit.
+  // T178/T179 Vergleichsfassung: die beiden neuen Ziele der Navigation und die Vorschau der Ortszeit.
   // Läuft nur mit ?kopf=neu; ohne den Zusatz passiert hier nichts.
   (function(){
     if(!document.documentElement.classList.contains('kopf-neu'))return;
@@ -1803,17 +1829,19 @@
     var shop=document.querySelector('#mainnav a.shop');if(shop)shop.setAttribute('href','kakao-en.html');
     // Ein Foto je Eintrag der Rubrik ORTSZEIT, dieselbe Datei wie dort, dazu ihre Maße. Schlüssel ist
     // der Anker im Link der Ortszeit: er steht in denselben Daten wie Ort und Uhrzeit und ist in
-    // beiden Sprachen derselbe. Die Vorschau ist dekorativ (aria-hidden, alt=""), der Linktext
-    // daneben nennt Ort und Uhrzeit bereits.
+    // beiden Sprachen derselbe. Trägt der Link keinen Anker — auf Seiten, die mit der
+    // Bildunterschrift ihres eigenen Fotos laden —, bleibt die Vorschau aus, bis der Sitzungsmoment
+    // übernimmt. Das Bild ist dekorativ (aria-hidden, alt=""): Ort und Uhrzeit stehen daneben.
+    // Knoten erst beim Überfahren suchen, weil das Skript der Bildunterschrift die Zeile neu baut.
     var fotos={'erlangen-1733':['img/konzert.webp',2000,1500],
       'nuernberg-1948':['uploads/fussball_mit_freunden.webp',2000,1500],
       'kos-1819':['uploads/griechenland.webp',2000,1500],
       'heroldsbach-1801':['uploads/mit_familie.webp',1200,1600],
       'forchheim-2113':['uploads/bruecke.webp',2000,1500]};
     var a=document.querySelector('.bar .ortszeit');if(!a)return;
-    var box=a.querySelector('.vorschau'),bild=box&&box.querySelector('img');
-    if(!bild)return;
     function laden(){
+      var box=a.querySelector('.vorschau'),bild=box&&box.querySelector('img');
+      if(!bild)return;
       var h=a.getAttribute('href')||'',i=h.indexOf('#');
       var ft=i<0?null:fotos[h.slice(i+1)];
       if(!ft){box.style.display='none';return}

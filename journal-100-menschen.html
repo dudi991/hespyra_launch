@@ -696,8 +696,95 @@
   .akopf .kicker,.akopf .meta,.rubriken .rub,.rubrikkopf .kicker,.rubrikkopf .zahl,
   .ortszeit-rubrik > .kicker,.artikel .ortszeit-stempel,
   .artikel .ende .label{font-size:var(--klein)}
+  /* ---------- T178/T179: Vergleichsfassung der Kopfzeile, nur mit ?kopf=neu ---------- */
+  /* Jede Regel dieses Blocks hängt an .kopf-neu am <html>. Ohne den Zusatz in der Adresse greift
+     keine einzige davon, die bisherige Fassung bleibt also unberührt. T179: Der Schalter liegt auf
+     allen 53 Seiten, weil die Kopfzeile überall dieselbe ist. Er gilt je Aufruf — ein Klick in die
+     Navigation führt in die bisherige Fassung zurück, solange ?kopf=neu nicht wieder dransteht.
+     Gebaut zum Vergleichen, nicht als Ersatz; entschieden wird danach. */
+
+  /* 1 Aufbau ab 860px: links das Logo allein, in der Bildschirmmitte die Ortszeit, rechts die
+     Navigation. Darunter bleibt die Kopfzeile, wie sie ist (siehe Vorschau: am Handy keine).
+     left:50% rechnet auf die Bar, und die ist so breit wie der Bildschirm — die Mitte ist damit die
+     Bildschirmmitte, nicht die Mitte des Inhaltsrasters. Die Ortszeit verlässt dafür den Fluss der
+     Zeile; Logo und Navigation stehen, wo sie standen. overflow:visible, weil die Vorschau sonst an
+     der Unterkante der Zeile abgeschnitten wird. */
+  @media(min-width:860px){
+    .kopf-neu .bar .ortszeit{position:absolute;left:50%;transform:translateX(-50%);
+      max-width:calc(100% - 640px);overflow:visible;text-overflow:clip;text-align:center}
+    /* Mit Satz erst ab 1150px, darunter nur Ort und Uhrzeit. Der Safranpunkt bleibt in beiden Fällen. */
+    .kopf-neu .ortszeit .satz{display:none}
+    /* „Fragen" entfällt in der Kopfzeile und bleibt im Footer. Im Menü unter 860px steht es weiter. */
+    .kopf-neu #mainnav .nav-faq{display:none}
+    /* Navigation eine Stufe größer (T179: 1px). Nur hier, damit die 20px des aufgeklappten Menüs
+       unter 860px unberührt bleiben. */
+    .kopf-neu nav ul{font-size:16px}
+  }
+  @media(min-width:1150px){.kopf-neu .ortszeit .satz{display:inline}}
+  /* Die Trennlinie ist am Seitenanfang unsichtbar und erscheint beim Scrollen. Sie wird nur
+     durchsichtig, nicht entfernt: ihr Pixel bleibt im Layout, damit die Höhenrechnung des Heros
+     (100svh − --bar-h − 1px) unverändert stimmt. .scrolled setzt das Skript am Seitenende ab 10px. */
+  .kopf-neu .bar{border-bottom-color:transparent;
+    transition:box-shadow .4s var(--ease),border-color .4s var(--ease)}
+  .kopf-neu .bar.scrolled{border-bottom-color:var(--hair)}
+
+  /* T179 Größen und Farben. Die Kopfzeile bleibt genau so hoch wie bisher: ihre Höhe steht fest
+     (--bar-h, der Inhalt sitzt mittig). Damit die größeren Schriften darin Platz haben, werden die
+     Innenabstände der Zeile kleiner — an der Höhe der Bar und damit an der Lage der Trennlinie
+     ändert das nichts. */
+  .kopf-neu nav{padding-top:12px;padding-bottom:12px}
+  /* Ort und Uhrzeit in Tinte, der Satz dahinter im bisherigen Grau. */
+  .kopf-neu .ortszeit{font-size:14.5px;letter-spacing:.02em;color:var(--ink)}
+  .kopf-neu .ortszeit .satz{color:var(--ink-soft)}
+  /* Nie die Standard-Linkfarbe des Browsers: alle vier Zustände fest gesetzt. Hover wie bisher —
+     die ganze Zeile steht dann in Tinte, der Satz hellt mit auf. */
+  .kopf-neu a.ortszeit,
+  .kopf-neu a.ortszeit:visited,
+  .kopf-neu a.ortszeit:hover,
+  .kopf-neu a.ortszeit:focus{color:var(--ink)}
+  .kopf-neu a.ortszeit:hover .satz,
+  .kopf-neu a.ortszeit:focus-visible .satz{color:var(--ink)}
+  /* Logo 10% größer, Höhe und Breite im selben Verhältnis (width:auto). Nur in der Kopfzeile, das
+     Logo im Footer bleibt. */
+  .kopf-neu .bar .mark .wm{height:19.8px}
+  @media(max-width:859px){
+    .kopf-neu .bar .mark .wm{height:16.5px}
+    .kopf-neu .menu{font-size:16px}
+  }
+  @media(max-width:767px){.kopf-neu .ortszeit{font-size:13.5px}}
+  @media(max-width:600px){
+    .kopf-neu .bar .mark .wm{height:14.3px}
+    .kopf-neu .menu{font-size:14.5px}
+    .kopf-neu nav{padding-top:8px;padding-bottom:8px}
+  }
+
+  /* 2 Vorschau der Ortszeit: beim Überfahren und bei Tastaturfokus erscheint direkt unter der Zeile
+     das Abendfoto des angezeigten Moments, 240px breit, ohne Rahmen und ohne Schatten. Das Bild hat
+     im Markup kein src; das Skript am Seitenende setzt es beim ersten Überfahren, vorher wird nichts
+     geladen. Der Klick führt unverändert zum Eintrag auf der ORTSZEIT-Seite. */
+  .kopf-neu .ortszeit .vorschau{position:absolute;top:calc(100% + 10px);left:50%;
+    transform:translateX(-50%) translateY(-4px);width:240px;line-height:0;
+    opacity:0;visibility:hidden;pointer-events:none;
+    transition:opacity .3s var(--ease),transform .3s var(--ease),visibility .3s}
+  .kopf-neu .ortszeit .vorschau img{width:100%;height:auto;display:block;background:var(--photo)}
+  .kopf-neu .ortszeit:hover .vorschau,
+  .kopf-neu .ortszeit:focus-visible .vorschau{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+  /* Am Handy keine Vorschau: dort ist ein Tipp auf die Ortszeit der Weg zum Eintrag. */
+  @media(max-width:859px){.kopf-neu .ortszeit .vorschau{display:none}}
+  @media(prefers-reduced-motion:reduce){
+    .kopf-neu .ortszeit .vorschau{transition:none;transform:translateX(-50%)}
+    .kopf-neu .ortszeit:hover .vorschau,
+    .kopf-neu .ortszeit:focus-visible .vorschau{transform:translateX(-50%)}
+  }
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="1ecf682b-8921-492c-9b42-71f46a9cae65"></script>
+<!-- T178/T179 Vergleichsfassung: Mit ?kopf=neu lädt die neue Kopfzeile, ohne den Zusatz bleibt alles
+     wie bisher. Die Weiche steht im Seitenkopf, damit nichts erst umspringt, nachdem gezeichnet
+     wurde. Kein regulärer Ausdruck, nur ein genauer Vergleich der Parameter. -->
+<script>
+  (function(){var p=location.search.slice(1).split('&');
+    for(var i=0;i<p.length;i++)if(p[i]==='kopf=neu'){document.documentElement.classList.add('kopf-neu');return}})();
+</script>
 </head>
 <body>
 
@@ -705,12 +792,12 @@
   <nav>
     <div class="nav-l">
       <a class="mark" href="index.html" aria-label="HESPYRA"><svg class="wm" role="img" aria-label="HESPYRA" style="width:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5900 716"><title>HESPYRA</title><path fill="currentColor" d="M602 708L502 708L502 396L100 396L100 708L0 708L0 8L100 8L100 309L502 309L502 8L602 8L602 708ZM1500 708L992 708L992 8L1486 8L1486 95L1092 95L1092 310L1443 310L1443 395L1092 395L1092 621L1500 621L1500 708ZM2046 716Q1966 716 1893 691.5Q1820 667 1778 628L1815 550Q1854 585 1916.5 608Q1979 631 2046 631Q2136 631 2177.5 600Q2219 569 2219 523Q2219 487 2196 465Q2173 443 2135 429.5Q2097 416 2052 406Q2007 396 1961.5 383Q1916 370 1878.5 348.5Q1841 327 1818 291.5Q1795 256 1795 200Q1795 146 1823.5 100.5Q1852 55 1911.5 27.5Q1971 0 2063 0Q2125 0 2184.5 16Q2244 32 2288 62L2255 142Q2210 113 2159.5 99Q2109 85 2063 85Q1974 85 1933.5 117.5Q1893 150 1893 196Q1893 233 1916 255Q1939 277 1977 290Q2015 303 2060 313.5Q2105 324 2150.5 337Q2196 350 2233.5 371Q2271 392 2294 427Q2317 462 2317 517Q2317 570 2288 615.5Q2259 661 2198.5 688.5Q2138 716 2046 716ZM2743 708L2643 708L2643 8L2916 8Q3052 8 3130 73Q3208 138 3208 252Q3208 366 3130 431Q3052 496 2916 496L2743 496L2743 708ZM2743 95L2743 409L2913 409Q3009 409 3058.5 368Q3108 327 3108 252Q3108 177 3058.5 136Q3009 95 2913 95L2743 95ZM3480 8L3584.4 8L3742 276.3L3778 276.3L3935.6 8L4040 8L3805 408L3805 708L3715 708L3715 408ZM4465 708L4365 708L4365 8L4638 8Q4774 8 4852 73Q4930 138 4930 252Q4930 334 4890 390.5Q4850 447 4776 473L4942 708L4833 708L4682 493Q4661 495 4638 495L4465 495L4465 708ZM4465 95L4465 410L4635 410Q4731 410 4780.5 368.5Q4830 327 4830 252Q4830 177 4780.5 136Q4731 95 4635 95L4465 95ZM5269 708L5166 708L5483 8L5582 8L5900 708L5795 708L5718 533L5346 533L5269 708ZM5532 110L5381 453L5683 453L5532 110Z"></path></svg></a>
-      <a class="ortszeit" href="journal-ortszeit.html"><span id="tb-ort">Erlangen</span> <span class="dot">·</span> <span id="tb-zeit">17:33</span><span class="satz"> – <span id="tb-satz">Alle kennen den Text.</span></span></a>
+      <a class="ortszeit" href="journal-ortszeit.html"><span id="tb-ort">Erlangen</span> <span class="dot">·</span> <span id="tb-zeit">17:33</span><span class="satz"> – <span id="tb-satz">Alle kennen den Text.</span></span><span class="vorschau" aria-hidden="true"><img alt="" decoding="async"></span></a>
     </div>
     <ul id="mainnav">
       <li><a href="journal.html">Journal</a></li>
-      <li><a href="index.html#proof">Was drin ist</a></li>
-      <li><a href="index.html#faq">Fragen</a></li>
+      <li class="nav-drin"><a href="index.html#proof">Was drin ist</a></li>
+      <li class="nav-faq"><a href="index.html#faq">Fragen</a></li>
       <li><a class="shop" href="index.html#produkt">Bestellen</a></li>
       <li><a class="lang" href="journal-100-menschen-en.html" hreflang="en" lang="en" data-lang="en" title="English">EN</a></li>
     </ul>
@@ -1018,6 +1105,38 @@
     // Erst nach dem Laden von IBM Plex Mono stimmt die Breite; vorher misst fit() die breitere Ersatzschrift.
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
     new MutationObserver(fit).observe(oz,{childList:true,subtree:true,characterData:true});
+  })();
+
+  // T178/T179 Vergleichsfassung: die beiden neuen Ziele der Navigation und die Vorschau der Ortszeit.
+  // Läuft nur mit ?kopf=neu; ohne den Zusatz passiert hier nichts.
+  (function(){
+    if(!document.documentElement.classList.contains('kopf-neu'))return;
+    var drin=document.querySelector('#mainnav .nav-drin a');if(drin)drin.setAttribute('href','was-drin-ist.html');
+    var shop=document.querySelector('#mainnav a.shop');if(shop)shop.setAttribute('href','kakao.html');
+    // Ein Foto je Eintrag der Rubrik ORTSZEIT, dieselbe Datei wie dort, dazu ihre Maße. Schlüssel ist
+    // der Anker im Link der Ortszeit: er steht in denselben Daten wie Ort und Uhrzeit und ist in
+    // beiden Sprachen derselbe. Trägt der Link keinen Anker — auf Seiten, die mit der
+    // Bildunterschrift ihres eigenen Fotos laden —, bleibt die Vorschau aus, bis der Sitzungsmoment
+    // übernimmt. Das Bild ist dekorativ (aria-hidden, alt=""): Ort und Uhrzeit stehen daneben.
+    // Knoten erst beim Überfahren suchen, weil das Skript der Bildunterschrift die Zeile neu baut.
+    var fotos={'erlangen-1733':['img/konzert.webp',2000,1500],
+      'nuernberg-1948':['uploads/fussball_mit_freunden.webp',2000,1500],
+      'kos-1819':['uploads/griechenland.webp',2000,1500],
+      'heroldsbach-1801':['uploads/mit_familie.webp',1200,1600],
+      'forchheim-2113':['uploads/bruecke.webp',2000,1500]};
+    var a=document.querySelector('.bar .ortszeit');if(!a)return;
+    function laden(){
+      var box=a.querySelector('.vorschau'),bild=box&&box.querySelector('img');
+      if(!bild)return;
+      var h=a.getAttribute('href')||'',i=h.indexOf('#');
+      var ft=i<0?null:fotos[h.slice(i+1)];
+      if(!ft){box.style.display='none';return}
+      box.style.display='';
+      if(bild.getAttribute('src')!==ft[0]){
+        bild.setAttribute('width',ft[1]);bild.setAttribute('height',ft[2]);bild.setAttribute('src',ft[0]);}
+    }
+    a.addEventListener('pointerenter',laden);
+    a.addEventListener('focus',laden);
   })();
 
   // Ortszeit in der Navigation: kuratiert und statisch. Schlusszeile: lokale Gerätezeit des Besuchers.

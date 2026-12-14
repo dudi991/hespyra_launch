@@ -265,6 +265,10 @@ Neue EN-Sätze T164 (Arbeitsfassung, bitte prüfen):
   Aufforderung. Falls „Another one?“ im Englischen zu sehr nach Getränk klingt, bitte eine
   Alternative vorschlagen.
 
+Neue EN-Sätze T165 (Arbeitsfassung, bitte prüfen):
+– Das Label am Artikelende steht wieder auf „Read on“ (DE „Weiterlesen“). „Another one?“ aus T164
+  ist damit zurückgenommen, die Prüffrage dazu erledigt sich.
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

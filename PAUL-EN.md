@@ -292,6 +292,16 @@ Neue EN-Sätze T166 C (Arbeitsfassung, bitte prüfen):
   Zu prüfen: „Read anything." soll die Gleichgültigkeit des Deutschen tragen — kein Versprechen, eher
   ein Achselzucken. Der Punkt vor dem Pfeil steht in beiden Sprachen.
 
+Neue EN-Sätze T168 (Arbeitsfassung, bitte prüfen):
+– journal-en und journal-100-menschen-en, Meta-Zeile der Reihe: „100 People · 2 of 100 · 3 min"
+  (DE „100 Menschen · 2 von 100 · 3 Min."). Löst „No. 02" ab. Die Zahl ist die Position in der Reihe,
+  ohne führende Null.
+– artikel-muenchen-1836-en und artikel-oldenburg-2052-en, Rubrikzeile im Kopf: „100 people. 100
+  evenings. · 2 of 100" bzw. „· 1 of 100" (DE „100 Menschen. 100 Abende. · 2 von 100").
+  Zu prüfen: „2 of 100" soll den Stand einer Sammlung angeben, nicht einen Fortschrittsbalken.
+  Zu klären bleibt außerdem die Schreibweise des Rubriknamens: im Kopf der Artikelseiten steht
+  „100 people. 100 evenings.", im Journal „100 People. 100 Evenings.".
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

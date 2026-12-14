@@ -669,6 +669,19 @@
   /* T112: Newsletter-Überschrift ab 768px ein Satz je Zeile, fester Umbruch nach jedem Satz.
      Unter 768px fließt sie weiter frei. */
   @media(min-width:768px){.nl .kopf h2 .s{display:block}}
+  /* T168: Untergrenze für kleine Schrift auf den Journal-Seiten. Ein Wert, eine Regel: --klein ist ab
+     768px 12,5px und darunter 13px. Der Block steht am Ende des Stylesheets, damit er die einzelnen
+     Größen der Labels, Meta- und Mono-Zeilen überschreibt, ohne dass jede dieser Regeln angefasst wird.
+     Alle aufgeführten Elemente lagen zwischen 11,5 und 12,5px — die Regel hebt also nur an, sie
+     verkleinert nichts. Bildunterschriften (.cap) und Ortzeilen stehen schon auf 13px und bleiben außen
+     vor, ebenso die Kopfzeile: die ist auf jeder Seite dieselbe, auch auf denen ohne Journal.
+     Farbe, Versalien und Buchstabenabstand bleiben, wo sie stehen; nowrap kommt keines dazu. */
+  :root{--klein:12.5px}
+  @media(max-width:767px){:root{--klein:13px}}
+  .label,.journal .kicker,.journal .stamp,.journal .stamp.gross,.beitraege .kicker,.beitraege .meta-zeile,
+  .akopf .kicker,.akopf .meta,.rubriken .rub,.rubrikkopf .kicker,.rubrikkopf .zahl,
+  .ortszeit-rubrik > .kicker,.naechste .kicker,.artikel .ortszeit-stempel,
+  .artikel .ende .label{font-size:var(--klein)}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="1ecf682b-8921-492c-9b42-71f46a9cae65"></script>
 </head>

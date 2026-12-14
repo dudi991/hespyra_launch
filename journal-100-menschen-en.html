@@ -553,6 +553,10 @@
   /* T87: Ort · Uhrzeit unter dem Namen. */
   .beitraege .ortzeile{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:#93a0ba;margin:6px 0 0}
   .beitraege .ortzeile .dot{color:var(--akzent)}
+  /* T168: Meta-Zeile wie auf der Übersicht — Rubrik, Position in der Reihe, Lesezeit. Auf der eigenen
+     Rubrikseite steht das Rubrikwort als Text, ein Link auf die Seite, auf der man steht, wäre keiner. */
+  .beitraege .meta-zeile{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+  .beitraege .meta-zeile .dot{color:inherit}
   .beitraege .karte:has(.ortzeile) > a:last-child{display:block}   /* Titel und Ortszeile bleiben eine Rasterzeile */
   .beitraege .ttl{font-family:"Newsreader",serif;font-weight:500;font-size:clamp(24px,2.6vw,32px);
     line-height:1.12;letter-spacing:-.01em;margin:24px 0 0}   /* T86: 24px = Bild → Kicker (16) + Kicker → Titel (8) auf journal.html */
@@ -664,6 +668,19 @@
   /* T112: Newsletter-Überschrift ab 768px ein Satz je Zeile, fester Umbruch nach jedem Satz.
      Unter 768px fließt sie weiter frei. */
   @media(min-width:768px){.nl .kopf h2 .s{display:block}}
+  /* T168: Untergrenze für kleine Schrift auf den Journal-Seiten. Ein Wert, eine Regel: --klein ist ab
+     768px 12,5px und darunter 13px. Der Block steht am Ende des Stylesheets, damit er die einzelnen
+     Größen der Labels, Meta- und Mono-Zeilen überschreibt, ohne dass jede dieser Regeln angefasst wird.
+     Alle aufgeführten Elemente lagen zwischen 11,5 und 12,5px — die Regel hebt also nur an, sie
+     verkleinert nichts. Bildunterschriften (.cap) und Ortzeilen stehen schon auf 13px und bleiben außen
+     vor, ebenso die Kopfzeile: die ist auf jeder Seite dieselbe, auch auf denen ohne Journal.
+     Farbe, Versalien und Buchstabenabstand bleiben, wo sie stehen; nowrap kommt keines dazu. */
+  :root{--klein:12.5px}
+  @media(max-width:767px){:root{--klein:13px}}
+  .label,.journal .kicker,.journal .stamp,.journal .stamp.gross,.beitraege .kicker,.beitraege .meta-zeile,
+  .akopf .kicker,.akopf .meta,.rubriken .rub,.rubrikkopf .kicker,.rubrikkopf .zahl,
+  .ortszeit-rubrik > .kicker,.naechste .kicker,.artikel .ortszeit-stempel,
+  .artikel .ende .label{font-size:var(--klein)}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="1ecf682b-8921-492c-9b42-71f46a9cae65"></script>
 </head>
@@ -731,11 +748,13 @@
   <div class="beitraege g12">
     <div class="karte reveal" data-published="2026-08-25T18:00">
       <a href="artikel-muenchen-1836-en.html"><div class="framed"><div class="photo" style="--focus:45% 55%"><img src="uploads/bruecke.webp" width="2000" height="1500" alt="Forchheim, 21:13. Across the bridge, not one car." decoding="async" loading="lazy"></div></div></a>
+      <p class="kicker meta-zeile">100 People <span class="dot">·</span> 2 of 100 <span class="dot">·</span> 3 min</p>
       <a href="artikel-muenchen-1836-en.html"><h2 class="ttl">Katharina Wiesner</h2>
       <p class="ortzeile">Munich <span class="dot">·</span> 18:36</p></a>
     </div>
     <div class="karte reveal" data-published="2026-07-28T18:00">
       <a href="artikel-oldenburg-2052-en.html"><div class="framed"><div class="photo" style="--focus:50% 45%"><img src="uploads/winterwelt.webp" width="2000" height="1500" alt="Forchheim, 17:20. Snow cleared, lamps on." decoding="async" loading="lazy"></div></div></a>
+      <p class="kicker meta-zeile">100 People <span class="dot">·</span> 1 of 100 <span class="dot">·</span> 3 min</p>
       <a href="artikel-oldenburg-2052-en.html"><h2 class="ttl">Hendrik Sasse</h2>
       <p class="ortzeile">Oldenburg <span class="dot">·</span> 20:52</p></a>
     </div>
@@ -1007,8 +1026,8 @@
 <!-- QA v0.46 · 2026-09-13 · Rubrikseite 100 people. 100 evenings.
      Quelle der Karten: die Markdown-Dateien der Rubrik; Reihenfolge nach Datum absteigend.
      Testbilder aus dem Bestand der vier Motive — in keiner Quelle war ein Foto angegeben.
-     K2 (v0.47): Reihenfolge der Nummern = Reihenfolge der Veröffentlichung, älteste No. 01.
-       Oldenburg No. 01, München No. 02. -->
+     K2 (v0.47), T168: Reihenfolge der Zählung = Reihenfolge der Veröffentlichung, ältester Beitrag
+       „1 von 100". Oldenburg 1 von 100, München 2 von 100. -->
 <!-- QA v0.50 — EN auf DE-Stand
 Section | DE | EN vorher | EN nachher
 head/description | Ein Magazin über den Abend. Beobachtungen und die Serie 100 Menschen. 100 Abende. | A magazine about the evening. | A magazine about the evening. Observations and the series 100 people. 100 evenings.

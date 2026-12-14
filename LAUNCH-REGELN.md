@@ -36,7 +36,7 @@ Journal: fünf Rubriken (Beobachtungen, Abendkultur, 100 Menschen. 100 Abende., 
 Artikelvorlage: Nummer, Datum und Lesezeit, Vorspann, optional ein herausgehobener Gedanke,
 Ortszeit-Stempel als Schlusszeichen, genau eine Empfehlung.
 N° zählt Artikel nach Veröffentlichungsdatum. Die Reihe „100 Menschen. 100 Abende." zählt Menschen
-und trägt nur ihre Reihennummer.
+und trägt statt einer Reihennummer „X von 100" — die Position des Beitrags in der Reihe.
 
 Safranpunkt (T154, T155): Der Punkt in Safran #C24F16 bedeutet auf der ganzen Website „jetzt". Er
 steht zwischen Ort und Uhrzeit in der Kopfzeile und in den Bildunterschriften der Momente. In der

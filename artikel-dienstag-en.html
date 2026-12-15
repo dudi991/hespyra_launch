@@ -685,6 +685,17 @@
     .js-uhr .schluss-zeit .sc-zeitteil,.schluss-zeit #sc-satz{display:block;white-space:nowrap}
     .journal .ttl,.journal .excerpt{hyphens:manual}
   }
+  /* T191 Mobil: Unter 600px steht der Satz unter der Zeitzeile und bricht dort frei um. Mit nowrap
+     (T28) machten die langen Sätze die Seite breiter als das Handy — „Könnte man langsam anfangen."
+     und die Dienstags-Sonderzeile „Wir wünschen ihm alles Gute." passen bei 320px in keine Zeile.
+     „Es ist HH:MM Uhr." bleibt in einer Zeile: dort gilt das nowrap aus T28 weiter. Die längere
+     Sonderzeile eines Artikels bricht nur am Komma um (T163 erlaubt ihr den Umbruch, die übrigen
+     Wortzwischenräume stehen als geschützte Leerzeichen in data-sonderzeit). Die Zeile selbst gibt
+     ihre Textbreite auf und hält sich an den Bildschirm, damit kein Elternelement sie breiter hält. */
+  @media(max-width:599px){
+    .schluss-zeit{max-width:100%;min-width:0;white-space:normal}
+    .schluss-zeit #sc-satz{display:block;white-space:normal;text-wrap:balance}
+  }
   /* T163: Die Sonderzeile eines Artikels ist länger als die normale Zeitzeile und darf mobil umbrechen. */
   @media(max-width:767px){.schluss-zeit.sonder .sc-zeitteil{white-space:normal}}
   /* LAUNCH: Bestellen als Rahmen-Knopf in Textfarbe, ohne Unterstreichung; Hover invertiert.
@@ -842,7 +853,7 @@
      data-sonderzeit ist der Zeitteil der Navy-Schlusszeile, {zeit} steht für die Uhrzeit des
      Besuchers; data-sondersatz der Satz dahinter. Fehlen die Attribute oder trifft der Tag nicht zu,
      läuft die normale Schlusszeile. Testhilfe: ?tag=2 setzt Dienstag, ?uhr=HH:MM die Uhrzeit. -->
-<article class="artikel col g12" data-sondertag="2" data-sonderzeit="It’s Tuesday, {zeit}." data-sondersatz="We wish it well.">
+<article class="artikel col g12" data-sondertag="2" data-sonderzeit="It’s&nbsp;Tuesday, {zeit}." data-sondersatz="We wish it well.">
   <div class="text">
     <p class="vorspann">Tuesday has the worst marketing of any day of the week.</p>
     <p>Monday at least has a reputation, miserable though it is. Wednesday has made it to the middle of the week, which sounds like a minor administrative post but is better than nothing. Friday is a promise. Saturday is a stage. Even Sunday evening has its own internationally recognised brand of melancholy.</p>

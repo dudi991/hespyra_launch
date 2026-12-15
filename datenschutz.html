@@ -695,6 +695,17 @@
     .schluss-zeit .sc-zeitteil,.schluss-zeit #sc-satz{display:block;white-space:nowrap}
     .journal .ttl,.journal .excerpt{hyphens:manual}
   }
+  /* T191 Mobil: Unter 600px steht der Satz unter der Zeitzeile und bricht dort frei um. Mit nowrap
+     (T28) machten die langen Sätze die Seite breiter als das Handy — „Könnte man langsam anfangen."
+     und die Dienstags-Sonderzeile „Wir wünschen ihm alles Gute." passen bei 320px in keine Zeile.
+     „Es ist HH:MM Uhr." bleibt in einer Zeile: dort gilt das nowrap aus T28 weiter. Die längere
+     Sonderzeile eines Artikels bricht nur am Komma um (T163 erlaubt ihr den Umbruch, die übrigen
+     Wortzwischenräume stehen als geschützte Leerzeichen in data-sonderzeit). Die Zeile selbst gibt
+     ihre Textbreite auf und hält sich an den Bildschirm, damit kein Elternelement sie breiter hält. */
+  @media(max-width:599px){
+    .schluss-zeit{max-width:100%;min-width:0;white-space:normal}
+    .schluss-zeit #sc-satz{display:block;white-space:normal;text-wrap:balance}
+  }
   /* LAUNCH: Bestellen als Rahmen-Knopf in Textfarbe, ohne Unterstreichung; Hover invertiert.
   @media(min-width:860px){
     .bar nav ul .shop{display:inline-block;border:1px solid var(--ink);padding:.4rem .9rem;transition:background-color .25s var(--ease),color .25s var(--ease)}

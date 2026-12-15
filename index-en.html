@@ -1180,9 +1180,8 @@
      ab 768px ersetzt diese Regel das padding-right aus T37. Unter 768px volle Spaltenbreite. */
   .ritual .text .lead .z{display:block}
   .ritual .text .mischung,.ritual .text .zusatz{margin-top:1.8em}
-  /* T194 Punkt 1: In diesem Absatz wird nichts getrennt — .lead trägt sonst hyphens:auto, und bei
-     schmalen Fenstern stand dort „Absicht-lich.". Das Wort selbst steht zusätzlich in .wort und
-     bricht damit nur als Ganzes in die nächste Zeile. */
+  /* T194/T196: In diesem Absatz wird nichts getrennt — .lead trägt sonst hyphens:auto. Seit T196
+     steht hier nur noch ein Satz. */
   .ritual .text .zusatz{hyphens:manual}
   @media(min-width:768px){
     section.ritual .text{--zeile-breit:calc(23.4 * clamp(20px, 1.6vw, 24px));
@@ -1464,7 +1463,7 @@
       <p class="lead minute"><span class="s">Takes a minute.</span> <span class="s">We haven’t timed ourselves.</span></p>
       <p class="lead mischung"><span class="z">With water, light and earthy.</span><span class="z">With milk or oat drink, round and soft.</span><span class="z">Opinion in the house is divided.</span></p>
       <!-- Wortlaut rechtlich offen (Glycin) -->
-      <p class="lead zusatz"><span class="z">No added sugar, no sweeteners. <span class="wort">On purpose.</span></span><span class="z">If you like it sweeter, add your own.</span></p>
+      <p class="lead zusatz">No added sugar, no sweeteners.</p>
     </div>
     <figure class="ritual-kachel reveal">
       <div class="photo" style="--focus:50% 55%"><img src="img/zubereitungHESPYRA.webp" width="1448" height="1086" alt="Full glass of cocoa with the stainless steel scoop engraved 6 g" decoding="async" loading="lazy"></div>
@@ -1531,7 +1530,7 @@
     <tr><td colspan="2">and eight more ingredients</td></tr>
   </table>
   <p class="charge"><span class="ph">Batch [no.]</span> <span class="dot">·</span> <span class="ph">Analysis dated [date]</span></p>
-  <p class="more"><a class="link" href="was-drin-ist-en.html">How we arrived at these ingredients <span class="arw">&#8594;</span></a></p>
+  <p class="more"><a class="link" href="was-drin-ist-en.html">All eleven ingredients <span class="arw">&#8594;</span></a></p>
   </div>
 </section>
 
@@ -1578,7 +1577,7 @@
   <div class="list">
     <details open>
       <summary>Isn’t this just a good cocoa? <span class="plus">+</span></summary>
-      <p class="answer">Hopefully. Cocoa describes the taste, not the whole drink. <a class="link" href="was-drin-ist-en.html">What’s in it</a></p>
+      <p class="answer">We hope so. There’s also magnesium, <span class="wort">L-theanine</span> and saffron. <a class="link" href="was-drin-ist-en.html">What’s in it</a></p>
     </details>
     <details>
       <summary>Does it make you sleepy? <span class="plus">+</span></summary>

@@ -402,6 +402,44 @@ Neue EN-Sätze T193 (Arbeitsfassung, bitte prüfen):
   (DE unverändert: „Abendsprechstunde 18–21 Uhr. Wer abhebt, arbeitet hier.", ohne Zeitzone — die
   deutsche Seite wird aus derselben gelesen, die englische nicht).
 
+Neue EN-Sätze T196 (aus dem Design-Audit, Arbeitsfassung, bitte prüfen):
+Diese drei sind neu und standen nicht im Audit — zuerst prüfen:
+– index-en.html, Zubereitung: „No added sugar, no sweeteners." Der Rest des Absatzes entfällt dort
+  („On purpose." und „If you like it sweeter, add your own."). Auf kakao-en.html bleibt der ganze
+  Satz stehen, also auch die T186-Fassung „If you like it sweeter, add your own.".
+– was-drin-ist-en.html, Glycine: „We didn’t want sugar or sweeteners. Glycine has a slight
+  sweetness of its own." Vorher: „We did not want sugar or sweeteners — glycine tastes naturally a
+  little sweet." Der Rechensatz davor entfällt.
+– was-drin-ist-en.html, What’s not in it: Das Label „A “blend”." wird „Hidden amounts.". Der Satz
+  dahinter bleibt.
+
+Die übrigen neuen Zeilen:
+– index-en.html und kakao-en.html, Link im Formel-Abschnitt: „All eleven ingredients →". Vorher
+  „How we arrived at these ingredients →" (Startseite) und „Six grams. Rather a lot of work. →"
+  (Kakaoseite). Ziel unverändert.
+– index-en.html, erste FAQ-Antwort: „We hope so. There’s also magnesium, L-theanine and saffron."
+  Vorher „Hopefully. Cocoa describes the taste, not the whole drink." Der Link „What’s in it"
+  dahinter bleibt.
+– was-drin-ist-en.html, h1: „Eleven ingredients, six grams per serving." Der Satz stand vorher als
+  eigene Zeile über der Tabelle; „What goes into six grams." entfällt.
+– was-drin-ist-en.html, Magnesium: „The two compounds give you 150 mg of magnesium per serving.
+  That’s the figure to look for." Ersetzt die drei Sätze zwischen dem ersten Satz und dem Satz zum
+  Nervensystem.
+– was-drin-ist-en.html, L-theanine: „Each serving contains 100 mg of L-theanine from 167 mg of green
+  tea extract."
+– was-drin-ist-en.html, Phosphatidylserine: „The phosphatidylserine comes from sunflower. Each
+  serving contains 70 mg." SunPS® steht weiter in der Mono-Zeile und im Datenblatt.
+– was-drin-ist-en.html, Reishi: „Reishi has a taste of its own. We spent a while deciding how much
+  of it should come through."
+– was-drin-ist-en.html, Cocoa: nur noch „One gram of alkalised cocoa powder per serving."; der zweite
+  Satz entfällt.
+– was-drin-ist-en.html, Schlussblock: „30 evenings per tin." Vorher „One scoop is one evening. There
+  are thirty in the tin."
+– was-drin-ist-en.html, Entwicklungsnotizen: Der Eintrag „Water or milk / We’ve decided to leave
+  that one to you." entfällt.
+– journal-en.html und journal-abendkultur-en.html, Rubrikzeile: „Research, and it shows." entfällt an
+  beiden Stellen. Es bleibt „How other countries and other times keep the evening."
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

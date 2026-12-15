@@ -89,21 +89,15 @@
    Abstand zum Abo-Satz, dann eng untereinander. */
 .pdp .kauf .mischung .z{display:block}
 @media(max-width:767px){.pdp .kauf .mischung .z + .z{margin-top:.5em}}
-/* T187: „Für den Anfang des Abends." steht ab 768px als dritte Zeile unter den beiden
-   Geschmackszeilen: gleiche Schrift, und gleicher Abstand wie zwischen ihnen, also keiner.
-   Unter 768px bleibt der Satz dort, wo er vorher stand — unter den kleinen Hinweisen, mit seinen
-   28px Abstand, und vor der Mono-Zeile zum Löffel, die die letzte Zeile des Blocks bleibt. Dafür
-   ist die Kaufspalte dort eine Flexspalte und zwei order-Werte hängen die beiden Absätze hinten an;
-   alle Abstände der Spalte sind reine margin-top-Werte, der Umstieg ändert daran nichts. Die Regel
-   .lead + .lead (T183) entfällt: die beiden Absätze, die sie trennte, stehen nicht mehr nebeneinander. */
-/* T189: Der Satz läuft durch, 16px, in der Tinte der Geschmackszeilen, 10px darunter. Unter 768px
-   steht er weiter unter den kleinen Hinweisen und nimmt dort deren Schrift an (.small, 14,5px). */
+/* T187/T189/T195: „Für den Anfang des Abends." steht als dritte Zeile unter den beiden
+   Geschmackszeilen und über der Mono-Zeile zur Dose — auf jeder Breite dieselbe Stelle, dieselbe
+   Schrift (16px, Tinte geerbt) und derselbe Abstand (10px). Die Sonderreihenfolge aus T187 ist weg:
+   unter 768px war die Kaufspalte dafür eine Flexspalte, und zwei order-Werte hängten den Satz und
+   die Mono-Zeile zum Löffel hinter die kleinen Hinweise. Jetzt gilt überall die Quellreihenfolge.
+   Unter dem Knopf bleiben die kleinen Hinweise und, als letzte Zeile, die Mono-Zeile zum Messlöffel.
+   Die Regel .lead + .lead (T183) ist seit T187 fort: die beiden Absätze, die sie trennte, stehen
+   nicht mehr nebeneinander. */
 .pdp .kauf .nachkauf{margin-top:10px;font-size:16px}
-@media(max-width:767px){
-  .pdp .kauf{display:flex;flex-direction:column}
-  .pdp .kauf .nachkauf{order:1;margin-top:28px;font-size:14.5px;line-height:1.55;letter-spacing:0}
-  .pdp .kauf > .spez:last-child{order:2}
-}
 .pdp .kauf .spez{font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.5;
   letter-spacing:.01em;font-variant-numeric:tabular-nums;color:var(--ink-soft);margin:16px 0 0}
 /* T160: Folgt eine zweite Spez-Zeile, steht sie eng unter der ersten — dasselbe Zeilenpaar wie bei

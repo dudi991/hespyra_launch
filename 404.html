@@ -101,6 +101,16 @@
   .ort{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;letter-spacing:.01em}
   .ph{color:#a8a69d}
   .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  /* T193 Punkt 7: Sprunglink zum Hauptinhalt. Er steht als erstes Element im <body> und liegt
+     außerhalb des Bildes, bis er den Tastaturfokus bekommt — dann oben links, auf Papier, Text in
+     Tinte, 1px Rand in Tinte. Mit der Maus ist er nicht zu treffen, weil er bis dahin nicht an
+     seinem Platz steht. Das Ziel #inhalt trägt tabindex="-1", sonst springt zwar die Seite, aber
+     der Fokus bliebe am Sprunglink. */
+  .skip{position:absolute;left:-9999px;top:0;z-index:100;
+    background:var(--paper);color:var(--ink);border:1px solid var(--ink);
+    padding:10px 14px;font-size:14.5px;line-height:1.55}
+  .skip:focus{left:var(--gap);top:8px}
+  main:focus{outline:0}
 
   /* ---------- Navigation: eine Zeile, auf Papier ---------- */
   /* T181: Die Trennlinie gibt es nur noch unter 860px, wo die Kopfzeile fest am oberen Rand steht:
@@ -183,6 +193,17 @@
     .bar.open nav li a::after{display:none}
     .bar.open nav li:first-child a{border-top:0}
     .bar.open nav li .lang{margin-left:0;font-size:14px}
+  }
+  /* T193 Punkt 8: Ohne JavaScript klappt der Schalter nichts auf — dann stehen die Menülinks offen
+     unter der Kopfzeile, und die Gruppe mit dem Schalter ist weg (ihre beiden Links stehen auch in
+     der Liste). Die Kopfzeile wächst dafür um eine Zeile. Mit JavaScript ändert sich nichts: die
+     Klasse js steht schon im <head> am <html>, vor dem ersten Bild der Seite. */
+  @media(max-width:859px){
+    html:not(.js) .bar{height:auto}
+    html:not(.js) .bar nav{flex-wrap:wrap;row-gap:10px}
+    html:not(.js) .bar nav ul{display:flex;flex-wrap:wrap;gap:8px 20px;width:100%;font-size:16px;
+      border-top:1px solid var(--hair);padding-top:10px}
+    html:not(.js) .bar .menu{display:none}
   }
   @media(min-width:860px){
     /* T181: Die Kopfzeile ist hier nicht mehr fest — sie steht am Seitenanfang im Fluss und scrollt
@@ -518,7 +539,8 @@
   .nl form:focus-within{border-color:var(--ink)}
   .nl input{flex:1;border:0;background:transparent;padding:12px 0;font:inherit;font-size:16px;letter-spacing:-.005em}
   .nl input:focus{outline:0}
-  .nl input::placeholder{color:#a8a69d}
+  /* T193 Punkt 5: Platzhalter in --ink-soft (#5c5c55) statt #a8a69d, volle Deckkraft. */
+  .nl input::placeholder{color:var(--ink-soft);opacity:1}
   .nl button{border:0;background:transparent;font:inherit;font-size:16px;font-weight:500;letter-spacing:-.005em;
     cursor:pointer;padding:12px 0 12px 18px;display:inline-flex;align-items:baseline;gap:10px;color:var(--ink)}
   .nl button .arw{transition:transform .35s var(--ease)}
@@ -744,8 +766,11 @@
   section.wahrheit{max-width:none;margin:0;background:var(--dark);color:var(--paper);
     min-height:55vh;display:flex;flex-direction:column;justify-content:center;
     padding-inline:max(var(--gap), calc((100% - var(--col)) / 2 + var(--gap)))}
-  section.wahrheit h2{font-family:"Newsreader",serif;font-weight:400;line-height:1.06;letter-spacing:0;
+  /* T193 Punkt 10: Der Fehlersatz ist die Überschrift dieser Seite und steht als h1 im Markup.
+     Damit er aussieht wie vorher, nimmt er hier die Stufe der h2. */
+  section.wahrheit h1,section.wahrheit h2{font-family:"Newsreader",serif;font-weight:400;line-height:1.06;letter-spacing:0;
     color:var(--paper)}
+  section.wahrheit h1{font-size:clamp(30px,4.2vw,52px)}
   @media(max-width:767px){section.wahrheit{min-height:47vh}}
   /* Die Uhrzeit im Satz steht in Mono, wie jede Uhrzeit der Site. */
   section.wahrheit .uhr{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;
@@ -767,6 +792,9 @@
   .ortszeit .vorschau img{width:100%;height:auto;display:block;background:var(--photo)}
   .ortszeit:hover .vorschau,
   .ortszeit:focus-visible .vorschau{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+  /* T193 Punkt 2: Escape schließt die Vorschau. Der Fokus bleibt auf der Ortszeit; die Marke nimmt
+     das Skript am Seitenende wieder ab, sobald Zeiger oder Fokus sie verlassen. */
+  .ortszeit.zu .vorschau{opacity:0;visibility:hidden}
   /* Am Handy keine Vorschau: dort ist ein Tipp auf die Ortszeit der Weg zum Eintrag. */
   @media(max-width:859px){.ortszeit .vorschau{display:none}}
   @media(prefers-reduced-motion:reduce){
@@ -807,6 +835,7 @@
 <script defer src="https://cloud.umami.is/script.js" data-website-id="1ecf682b-8921-492c-9b42-71f46a9cae65"></script>
 </head>
 <body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
 
 <div class="bar" id="bar">
   <nav>
@@ -890,11 +919,11 @@
   })();
 </script>
 
-<main id="top">
+<main id="inhalt" tabindex="-1">
   <!-- T154: Navy-Band wie der erste Navy-Abschnitt der Startseite (section.wahrheit), ein Satz in
        Newsreader. Ohne JavaScript steht der Satz ohne Uhrzeit, auf Deutsch. -->
   <section class="wahrheit col" id="wahrheit">
-    <h2 id="fehlersatz">Diese Seite hat schon Feierabend.</h2>
+    <h1 id="fehlersatz">Diese Seite hat schon Feierabend.</h1>
     <p class="mehr"><a class="link" id="fehlerlink" href="index.html">Zur Startseite <span class="arw">&#8594;</span></a></p>
   </section>
 </main>
@@ -979,7 +1008,7 @@
   <a href="index-en.html#produkt">Order</a>
       </div>
       <div>
-        <span class="soft">Call us in the evening, 18:00–21:00. Whoever answers works here.</span><br>
+        <span class="soft">Call us in the evening, 18:00–21:00, Berlin time. Whoever answers works here.</span><br>
         <a href="mailto:hallo@hespyra.com">hallo@hespyra.com</a> <span class="jetzt" aria-hidden="true">·</span> <a href="tel:+491727599218">+49 172 7599218</a><br>
         <a href="index-en.html">Legal notice</a> · <a href="datenschutz-en.html">Privacy</a><br>
         <a href="https://www.instagram.com/hespyra/" target="_blank" rel="noopener" aria-label="HESPYRA on Instagram">Instagram</a>
@@ -995,6 +1024,9 @@
     if(window.hespyraEN){
       var alt=document.querySelector('footer'), neu=document.getElementById('footer-en');
       if(alt&&neu)alt.parentNode.replaceChild(neu.content.firstElementChild.cloneNode(true),alt);
+      // T193: Der Sprunglink steht auf dieser Seite auf Deutsch im Markup; im englischen Zustand
+      // bekommt er seinen englischen Text.
+      var sk=document.querySelector('.skip'); if(sk)sk.textContent='Skip to content';
       var l=document.getElementById('fehlerlink');
       // Der Punkt an der Sprechstunde hing am deutschen Footer; der englische ist neu im Baum.
       if(window.hespyraPunkt)window.hespyraPunkt();
@@ -1209,6 +1241,11 @@
     }
     a.addEventListener('pointerenter',laden);
     a.addEventListener('focus',laden);
+    // T193: Escape schließt die Vorschau. Der Fokus bleibt auf dem Link — nur das Bild geht weg,
+    // bis Zeiger oder Fokus die Ortszeit verlassen.
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')a.classList.add('zu');});
+    a.addEventListener('pointerleave',function(){a.classList.remove('zu');});
+    a.addEventListener('blur',function(){a.classList.remove('zu');});
   })();
 
   // Ortszeit in der Navigation: kuratiert und statisch. Schlusszeile: lokale Gerätezeit des Besuchers.

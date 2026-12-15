@@ -106,6 +106,16 @@
   .ort{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;letter-spacing:.01em}
   .ph{color:#a8a69d}
   .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  /* T193 Punkt 7: Sprunglink zum Hauptinhalt. Er steht als erstes Element im <body> und liegt
+     außerhalb des Bildes, bis er den Tastaturfokus bekommt — dann oben links, auf Papier, Text in
+     Tinte, 1px Rand in Tinte. Mit der Maus ist er nicht zu treffen, weil er bis dahin nicht an
+     seinem Platz steht. Das Ziel #inhalt trägt tabindex="-1", sonst springt zwar die Seite, aber
+     der Fokus bliebe am Sprunglink. */
+  .skip{position:absolute;left:-9999px;top:0;z-index:100;
+    background:var(--paper);color:var(--ink);border:1px solid var(--ink);
+    padding:10px 14px;font-size:14.5px;line-height:1.55}
+  .skip:focus{left:var(--gap);top:8px}
+  main:focus{outline:0}
 
   /* ---------- Navigation: eine Zeile, auf Papier ---------- */
   /* T181: Die Trennlinie gibt es nur noch unter 860px, wo die Kopfzeile fest am oberen Rand steht:
@@ -188,6 +198,17 @@
     .bar.open nav li a::after{display:none}
     .bar.open nav li:first-child a{border-top:0}
     .bar.open nav li .lang{margin-left:0;font-size:14px}
+  }
+  /* T193 Punkt 8: Ohne JavaScript klappt der Schalter nichts auf — dann stehen die Menülinks offen
+     unter der Kopfzeile, und die Gruppe mit dem Schalter ist weg (ihre beiden Links stehen auch in
+     der Liste). Die Kopfzeile wächst dafür um eine Zeile. Mit JavaScript ändert sich nichts: die
+     Klasse js steht schon im <head> am <html>, vor dem ersten Bild der Seite. */
+  @media(max-width:859px){
+    html:not(.js) .bar{height:auto}
+    html:not(.js) .bar nav{flex-wrap:wrap;row-gap:10px}
+    html:not(.js) .bar nav ul{display:flex;flex-wrap:wrap;gap:8px 20px;width:100%;font-size:16px;
+      border-top:1px solid var(--hair);padding-top:10px}
+    html:not(.js) .bar .menu{display:none}
   }
   @media(min-width:860px){
     /* T181: Die Kopfzeile ist hier nicht mehr fest — sie steht am Seitenanfang im Fluss und scrollt
@@ -505,11 +526,17 @@
   /* Feld, Linie und Zeilen wie auf kakao.html (T123/T124), nur höchstens so breit wie die Textspalte
      des Heros. */
   .startmail{margin-top:20px;max-width:min(460px,100%)}
+  /* T193 Punkt 8: Das Mailfeld im Hero hing am hidden-Attribut und war ohne JavaScript nicht zu
+     öffnen. Jetzt steht es im Markup offen; eingeklappt wird es nur mit .js am <html>, und der
+     Schalter, der nichts täte, ist ohne JavaScript weg. Der Satz davor bleibt stehen. */
+  html.js .hero .startmail{display:none}
+  html.js .hero .startmail.auf{display:block}
+  html:not(.js) .hero .heromail .aufklapp{display:none}
   .startmail form{display:flex;gap:0;border-bottom:1px solid var(--hair);transition:border-color .3s var(--ease)}
   .startmail form:focus-within{border-color:var(--ink)}
   .startmail input{flex:1;border:0;background:transparent;padding:12px 0;font:inherit;font-size:16px;letter-spacing:-.005em}
   .startmail input:focus{outline:0}
-  .startmail input::placeholder{color:#a8a69d}
+  .startmail input::placeholder{color:var(--ink-soft);opacity:1}
   .startmail button{border:0;background:transparent;font:inherit;font-size:16px;font-weight:500;letter-spacing:-.005em;
     cursor:pointer;padding:12px 0 12px 18px;color:var(--ink);white-space:nowrap}
   .startmail .fine{font-size:13px;line-height:1.45;color:var(--ink-soft);margin:14px 0 0}
@@ -860,7 +887,8 @@
   .nl form:focus-within{border-color:var(--ink)}
   .nl input{flex:1;border:0;background:transparent;padding:12px 0;font:inherit;font-size:16px;letter-spacing:-.005em}
   .nl input:focus{outline:0}
-  .nl input::placeholder{color:#a8a69d}
+  /* T193 Punkt 5: Platzhalter in --ink-soft (#5c5c55) statt #a8a69d, volle Deckkraft. */
+  .nl input::placeholder{color:var(--ink-soft);opacity:1}
   .nl button{border:0;background:transparent;font:inherit;font-size:16px;font-weight:500;letter-spacing:-.005em;
     cursor:pointer;padding:12px 0 12px 18px;display:inline-flex;align-items:baseline;gap:10px;color:var(--ink)}
   .nl button .arw{transition:transform .35s var(--ease)}
@@ -1227,6 +1255,9 @@
   .ortszeit .vorschau img{width:100%;height:auto;display:block;background:var(--photo)}
   .ortszeit:hover .vorschau,
   .ortszeit:focus-visible .vorschau{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+  /* T193 Punkt 2: Escape schließt die Vorschau. Der Fokus bleibt auf der Ortszeit; die Marke nimmt
+     das Skript am Seitenende wieder ab, sobald Zeiger oder Fokus sie verlassen. */
+  .ortszeit.zu .vorschau{opacity:0;visibility:hidden}
   /* Am Handy keine Vorschau: dort ist ein Tipp auf die Ortszeit der Weg zum Eintrag. */
   @media(max-width:859px){.ortszeit .vorschau{display:none}}
   @media(prefers-reduced-motion:reduce){
@@ -1307,6 +1338,7 @@
 <script defer src="https://cloud.umami.is/script.js" data-website-id="1ecf682b-8921-492c-9b42-71f46a9cae65"></script>
 </head>
 <body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
 
 <div class="bar" id="bar">
   <nav>
@@ -1359,7 +1391,7 @@
   })();
 </script>
 
-<main id="top">
+<main id="inhalt" tabindex="-1">
 <!-- 1 HERO -->
 <!-- T14: Kopfzeile lädt direkt mit dem Sitzungsmoment, kein Scroll-Wechsel, bis ein echtes Hero-Foto mit Bildunterschrift da ist.
      Dann wieder: data-ort="Forchheim" data-zeit="19:50" (Werte des Fotos) am <section class="hero">. -->
@@ -1376,7 +1408,7 @@
              filter:brightness(1.01) gleicht nur den Render aus (Hintergrund 254 statt 255). Beim echten Foto wird die DATEI
              korrigiert (Hintergrund auf reines Weiß), nicht das CSS — die filter-Regel fällt dann weg.
            T8: Das Glas steht im Textblock direkt hinter der h1 und ist an deren Zeilen ausgerichtet (siehe CSS .hero .glas). -->
-        <p class="lead c1-6">Magnesium, <span class="wort">L-Theanin</span> und Safran.</p>
+        <p class="lead c1-6">Magnesium, <span class="wort">L-Theanin</span> und&nbsp;Safran.</p>
         <div class="resolver c7-12" id="hero-sub">
           <p class="hero-what">Für den Moment davor.</p>
         </div>
@@ -1389,7 +1421,7 @@
        Fotofeld steht und nicht im Textraster darin, steht im CSS bei .hero .heromail. -->
   <div class="heromail">
     <p class="small soft">Noch nicht zu haben. <button type="button" class="aufklapp" id="heromailbtn" aria-expanded="false" aria-controls="startmail">Eine Mail, wenn doch <span class="arw">&#8594;</span></button></p>
-    <div class="startmail" id="startmail" hidden>
+    <div class="startmail" id="startmail">
       <form action="https://tf125fca5.emailsys1a.net/238/9119/938578f21b/subscribe/form.html" method="post">
         <input type="email" name="email" autocomplete="email" required placeholder="E-Mail" aria-label="E-Mail">
         <button type="submit">Bescheid geben</button>
@@ -1573,7 +1605,7 @@
       <!-- T177: Der Stempel trägt das Datum des neuesten Artikels (Die letzte Runde, 2026-09-27),
            nicht das des empfohlenen Teasers. Das gemeinsame Skript am Seitenende nimmt das späteste
            data-published im Journal-Band; deshalb steht das Datum hier an der Stempelzeile selbst. -->
-      <p class="stamp" data-published="2026-09-27T18:00">Zuletzt · 27. September, 18:00</p>
+      <p class="stamp">Aus dem Journal</p>
   </div>
   <!-- Konvention der beiden Serien:
        „100 Menschen. 100 Abende." — der Titel ist immer Ort · Zeit, nie nur die Zeit.
@@ -1901,6 +1933,11 @@
     }
     a.addEventListener('pointerenter',laden);
     a.addEventListener('focus',laden);
+    // T193: Escape schließt die Vorschau. Der Fokus bleibt auf dem Link — nur das Bild geht weg,
+    // bis Zeiger oder Fokus die Ortszeit verlassen.
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')a.classList.add('zu');});
+    a.addEventListener('pointerleave',function(){a.classList.remove('zu');});
+    a.addEventListener('blur',function(){a.classList.remove('zu');});
   })();
 
   // Ortszeit in der Navigation: kuratiert und statisch. Schlusszeile: lokale Gerätezeit des Besuchers.
@@ -1959,7 +1996,10 @@
       if(st)st.textContent=T.saetze[i];
     }
     // Journal-Stempel aus den Artikeldaten
-    (function(){var s=document.querySelector('.journal .stamp');if(!s)return;var ds=Array.prototype.map.call(document.querySelectorAll('.journal [data-published]'),function(a){return a.getAttribute('data-published')}).sort().pop();if(!ds)return;var d=new Date(ds);s.textContent=T.zuletzt+d.getDate()+T.tagpunkt+T.monate[d.getMonth()]+', '+pad(d.getHours())+':'+pad(d.getMinutes());})();
+    // T193 Punkt 4: Die Zeile über dem Journal-Band nennt kein Datum mehr, sie steht fest im
+    // Markup. Das Skript, das hier das jüngste data-published eingesetzt hat, ist damit weg.
+    // T.zuletzt, T.tagpunkt und T.monate bleiben in der Tabelle oben stehen: den Block gibt es
+    // Zeichen für Zeichen auf allen 55 Seiten, und dort wird er weiter gebraucht.
     document.documentElement.classList.add('js-uhr');
     window.hespyraTick=tick;
     tick();
@@ -1979,8 +2019,9 @@
     var f=box.querySelector('form'), i=f.querySelector('input[name="email"]');
     function t(name){try{if(window.umami&&typeof umami.track==='function')umami.track(name,{source:'index'});}catch(x){}}
     knopf.addEventListener('click',function(){
-      var auf=box.hidden;
-      box.hidden=!auf;
+      // T193: Der Block hängt an der Klasse .auf, nicht mehr am hidden-Attribut — ohne
+      // JavaScript steht er dadurch offen.
+      var auf=box.classList.toggle('auf');
       knopf.setAttribute('aria-expanded',auf?'true':'false');
       if(auf){t('hero-startmail-klick');i.focus();}
     });

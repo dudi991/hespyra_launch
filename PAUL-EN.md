@@ -391,6 +391,17 @@ Neue EN-Sätze T186 (Arbeitsfassung, bitte prüfen):
   „No added sugar, no sweeteners. On purpose. If you like it sweeter, add your own." Ohne festen
   Umbruch, also ein Satzpaar in einer Zeile statt zwei Zeilen wie bisher.
 
+Neue EN-Sätze T193 (Arbeitsfassung, bitte prüfen):
+– index-en.html, Zeile über dem Journal-Band: „Latest · 27 September, 18:00" wird
+  „From the journal" (DE „Aus dem Journal"). Kein Datum mehr, die Zeile steht fest im Markup.
+– Alle EN-Seiten, Sprunglink als erstes Element im <body>: „Skip to content" (DE „Zum Inhalt").
+  Er wird nur bei Tastaturfokus sichtbar. Auf 404.html steht der deutsche Text im Markup, das
+  Skript setzt im englischen Zustand „Skip to content".
+– Alle EN-Seiten, Footer, Sprechstunde: „Call us in the evening, 18:00–21:00. Whoever answers works
+  here." wird „Call us in the evening, 18:00–21:00, Berlin time. Whoever answers works here."
+  (DE unverändert: „Abendsprechstunde 18–21 Uhr. Wer abhebt, arbeitet hier.", ohne Zeitzone — die
+  deutsche Seite wird aus derselben gelesen, die englische nicht).
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

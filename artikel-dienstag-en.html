@@ -119,10 +119,16 @@
     width:100%;max-width:var(--col);margin:0 auto;padding:12px var(--gap)}   /* T180: knapper, damit die größeren Schriften in die feste Höhe passen */
   .nav-l{display:flex;align-items:center;gap:20px;min-width:0}
   @media(min-width:860px){.nav-l{gap:40px}}
+  /* T185: Unter 360px rücken Wortmarke, Ortszeit und Menü-Schalter enger zusammen — 12px statt 24px
+     zwischen den Gruppen und 20px in der linken. Das ist der erste Ausweg, wenn der Platz nicht
+     reicht; erst wenn auch das nicht genügt, nimmt das Skript am Seitenende die Ortszeit weg. */
+  @media(max-width:359px){nav{gap:12px}.nav-l{gap:12px}}
   .mark{display:flex;align-items:center;color:inherit;flex:none}
-  /* T181: Die Höhe der Wortmarke steht an genau drei Stellen — hier für die Kopfzeile unter 860px,
-     im 600er-Block darunter und ab 860px im Block weiter unten, der dort die einzige Regel ist. */
-  .mark .wm{height:16.5px}
+  /* T181/T185: Die Höhe der Wortmarke steht an genau drei Stellen — hier für die Kopfzeile unter
+     860px, im 600er-Block darunter und ab 860px im Block weiter unten, der dort die einzige Regel
+     ist. Unter 860px gelten wieder die Maße von vor T179, 15px und 13px; größer wird die Marke erst
+     ab 860px, wo sie den Platz dafür hat. */
+  .mark .wm{height:15px}
   footer .mark{margin-bottom:8px}
   footer .mark .wm{height:14px}
   /* T180: Ort und Uhrzeit in Tinte, der Satz dahinter im bisherigen Grau. Die Größe wächst ab 768px
@@ -205,7 +211,7 @@
   @media(max-width:600px){
     nav{gap:8px;padding:8px 16px}
     .nav-l{gap:8px}
-    .mark .wm{height:14.3px}
+    .mark .wm{height:13px}
     .menu{gap:5px;font-size:14.5px}
     .menu #menubtn{font-size:0;width:17px;height:11px;position:relative;flex:none;align-self:center}
     .menu #menubtn::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;
@@ -1109,10 +1115,15 @@
   })();
 
   // H1 (v0.43) Kopfzeile auf 390: Ort · Zeit vollständig oder gar nicht. Nie gekürzt.
+  // T185: Gemessen wird bis zum Menü-Schalter. Vorher stand hier das letzte Kind der Zeile — seit
+  // T182 ist das die Linkliste, die unter 860px display:none trägt und deshalb ein Rechteck der
+  // Breite null an der Stelle 0 meldet. Die Rechnung ging damit auf jedem Telefon nicht auf, und Ort
+  // und Uhrzeit verschwanden, obwohl Platz da war. Ausgeblendet wird erst, wenn es wirklich klemmt:
+  // zuerst fällt „Bestellen" weg, unter 360px rücken die Gruppen enger (12px), dann erst die Zeile.
   (function(){
     var oz=document.querySelector('.bar .ortszeit'),nv=document.querySelector('.bar nav');
     if(!oz||!nv)return;
-    var rechts=nv.lastElementChild,bar=document.getElementById('bar');
+    var rechts=nv.querySelector('.menu')||nv.lastElementChild,bar=document.getElementById('bar');
     function passt(){return oz.scrollWidth<=rechts.getBoundingClientRect().left-oz.getBoundingClientRect().left-12}
     function fit(){
       oz.style.display='';bar.classList.remove('ohne-bestellen');

@@ -122,10 +122,16 @@
     width:100%;max-width:var(--col);margin:0 auto;padding:12px var(--gap)}   /* T180: knapper, damit die größeren Schriften in die feste Höhe passen */
   .nav-l{display:flex;align-items:center;gap:20px;min-width:0}
   @media(min-width:860px){.nav-l{gap:40px}}
+  /* T185: Unter 360px rücken Wortmarke, Ortszeit und Menü-Schalter enger zusammen — 12px statt 24px
+     zwischen den Gruppen und 20px in der linken. Das ist der erste Ausweg, wenn der Platz nicht
+     reicht; erst wenn auch das nicht genügt, nimmt das Skript am Seitenende die Ortszeit weg. */
+  @media(max-width:359px){.bar nav{gap:12px}.nav-l{gap:12px}}
   .mark{display:flex;align-items:center;color:inherit;flex:none}
-  /* T181: Die Höhe der Wortmarke steht an genau drei Stellen — hier für die Kopfzeile unter 860px,
-     im 600er-Block darunter und ab 860px im Block weiter unten, der dort die einzige Regel ist. */
-  .mark .wm{height:16.5px}
+  /* T181/T185: Die Höhe der Wortmarke steht an genau drei Stellen — hier für die Kopfzeile unter
+     860px, im 600er-Block darunter und ab 860px im Block weiter unten, der dort die einzige Regel
+     ist. Unter 860px gelten wieder die Maße von vor T179, 15px und 13px; größer wird die Marke erst
+     ab 860px, wo sie den Platz dafür hat. */
+  .mark .wm{height:15px}
   footer .mark{margin-bottom:8px}
   footer .mark .wm{height:14px}
   /* T180: Ort und Uhrzeit in Tinte, der Satz dahinter im bisherigen Grau. Die Größe wächst ab 768px
@@ -208,7 +214,7 @@
   @media(max-width:600px){
     .bar nav{gap:8px;padding:8px 16px}
     .nav-l{gap:8px}
-    .mark .wm{height:14.3px}
+    .mark .wm{height:13px}
     .menu{gap:5px;font-size:14.5px}
     .menu #menubtn{font-size:0;width:17px;height:11px;position:relative;flex:none;align-self:center}
     .menu #menubtn::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;
@@ -638,9 +644,28 @@
   .fs-head th:nth-child(2){padding-left:24px}
   .fs-head th:last-child{text-align:right}
   .fs-head tr:has(td[colspan]) td .form{display:block;font-size:12px;line-height:1.4;color:var(--ink-soft);margin-top:4px}
-  @media(max-width:600px){
-    .fs-head td:nth-child(2):not([colspan]){display:none}
+  /* T185: Unter 768px genau zwei Spalten — links der Name mit dem eingesetzten Rohstoff klein
+     darunter, rechts die enthaltene Menge, auch bei Magnesium, L-Theanin, Phosphatidylserin und
+     Glycin. Dafür wird jede Zeile zum Raster: minmax(0,1fr) für den Namen, damit er die ganze übrige
+     Breite nutzt und keine Spaltenbreite der Desktop-Tabelle übrig bleibt, auto für die Menge, 16px
+     dazwischen. Die mittlere Spalte tritt ab, ihr Text steht als .form unter dem Namen — auch der
+     Kopf „Eingesetzter Rohstoff". Die Trennlinien wandern von den Zellen auf die Zeile, sonst liefen
+     sie als zwei Stücke mit einer Lücke dazwischen; so gehen sie über die volle Breite. Getrennt wird
+     kein Wort: gebrochen wird nur an den weichen Trennstellen, die im Text selbst stehen. Die Mengen
+     bleiben ungebrochen; nur „150 mg elementar" und „51 mg (20 mg Natrium)" dürfen vor ihrem Zusatz
+     umbrechen, wenn der Platz fehlt — dafür steht dort ein .umbruch und sonst nirgends ein
+     Leerzeichen, das brechen darf. */
+  @media(max-width:767px){
+    .fs-head table,.fs-head thead,.fs-head tbody{display:block}
+    .fs-head tr{display:grid;grid-template-columns:minmax(0, 1fr) auto;column-gap:16px;align-items:baseline}
+    .fs-head th,.fs-head td{display:block;width:auto}
+    .fs-head th:nth-child(2),.fs-head td:nth-child(2):not([colspan]){display:none}
+    .fs-head tbody tr{border-bottom:1px solid var(--hair)}
+    .fs-head tbody tr:first-child{border-top:1px solid var(--hair)}
+    .fs-head td,.fs-head tr:first-child td{border-top:0;border-bottom:0}
+    .fs-head td:first-child,.fs-head td .form{overflow-wrap:normal;word-break:normal;hyphens:manual}
     .fs-head td .form{display:block;font-size:12px;line-height:1.4;color:var(--ink-soft);margin-top:4px}
+    .fs-head td .umbruch{white-space:normal}
   }
   .zutat{margin-top:clamp(72px,9vw,120px)}
   .zutat,.fs{scroll-margin-top:110px}
@@ -824,13 +849,10 @@
   /* T112: Newsletter-Überschrift ab 768px ein Satz je Zeile, fester Umbruch nach jedem Satz.
      Unter 768px fließt sie weiter frei. */
   @media(min-width:768px){.nl .kopf h2 .s{display:block}}
-  /* T113: Die Mengenangabe bricht nie um, auch „78 mg elementar" nicht; das nowrap steht in der
-     Spaltenregel. Wird es unter 768px zu eng, gibt der Zutatenname nach — overflow-wrap:anywhere
-     senkt seine Mindestbreite, sodass die Tabelle den Namen bricht statt die Menge. Greift nur,
-     wenn es ohne Bruch nicht mehr passt. */
-  @media(max-width:767px){
-    .fs-head td:first-child{overflow-wrap:anywhere}
-  }
+  /* T113/T185: Die Mengenangabe bricht nie um; das nowrap steht in der Spaltenregel. Dass der
+     Zutatenname unter 768px mitten im Wort nachgibt (overflow-wrap:anywhere), gilt nicht mehr —
+     dort steht er in einer Spalte, die die ganze übrige Breite nutzt, und wird nur an den weichen
+     Trennstellen gebrochen, die im Text stehen. */
 
   /* ---------- T127 Link-Hover ---------- */
   /* Textlinks in Kopfzeile, Fließtext und Fußzeile färben sich beim Überfahren safran, in 150 ms.
@@ -1008,17 +1030,17 @@
        unter dem Namen und die enthaltene Menge rechts. -->
   <table class="reveal">
     <thead><tr><th scope="col">Zutat</th><th scope="col">Eingesetzter Rohstoff</th><th scope="col">Davon enthalten</th></tr></thead>
-    <tr><td><a href="#magnesium">Magnesium</a><span class="form">553&#8239;mg Bisglycinat + 900&#8239;mg Taurat</span></td><td>553&#8239;mg Bisglycinat + 900&#8239;mg Taurat</td><td>150&#8239;mg elementar</td></tr>
+    <tr><td><a href="#magnesium">Magnesium</a><span class="form">553&#8239;mg Bisglycinat + 900&#8239;mg Taurat</span></td><td>553&#8239;mg Bisglycinat + 900&#8239;mg Taurat</td><td><span class="umbruch">150&#8239;mg elementar</span></td></tr>
     <tr><td><a href="#l-theanin"><span class="wort">L-Theanin</span></a><span class="form">Grüntee-Extrakt, 167&#8239;mg, 60&#8239;%</span></td><td>Grüntee-Extrakt, 167&#8239;mg, 60&#8239;%</td><td>100&#8239;mg</td></tr>
     <tr><td><a href="#phosphatidylserin">Phosphatidyl&shy;serin</a><span class="form">SunPS®, 100&#8239;mg, 70&#8239;%, aus Sonnenblume</span></td><td>SunPS®, 100&#8239;mg, 70&#8239;%, aus Sonnenblume</td><td>70&#8239;mg</td></tr>
     <tr><td><a href="#ashwagandha">Ashwagandha</a><span class="form">KSM-66®, Bio, Wurzelextrakt, 5&#8239;% Withanolide</span></td><td colspan="2">300&#8239;mg</td></tr>
     <tr><td><a href="#safran">Safran</a><span class="form">Affron®, Extrakt</span></td><td colspan="2">28&#8239;mg</td></tr>
     <tr><td><a href="#reishi">Reishi</a><span class="form">Fruchtkörperextrakt</span></td><td colspan="2">1.000&#8239;mg</td></tr>
     <tr><td><a href="#kakao">Kakao</a><span class="form">alkalisiert, 10–12&#8239;% Fett</span></td><td colspan="2">1.000&#8239;mg</td></tr>
-    <tr><td><a href="#glycin">Glycin</a><span class="form">1.401&#8239;mg Rohstoff, 98,5&#8239;%</span></td><td>1.401&#8239;mg Rohstoff, 98,5&#8239;%</td><td>rund 1.380&#8239;mg</td></tr>
+    <tr><td><a href="#glycin">Glycin</a><span class="form">1.401&#8239;mg Rohstoff, 98,5&#8239;%</span></td><td>1.401&#8239;mg Rohstoff, 98,5&#8239;%</td><td>rund&nbsp;1.380&#8239;mg</td></tr>
     <tr><td><a href="#kokosmilchpulver">Kokosmilchpulver</a></td><td colspan="2">200&#8239;mg</td></tr>
     <tr><td><a href="#bourbon-vanille">Bourbon-Vanille</a><span class="form">Bio</span></td><td colspan="2">300&#8239;mg</td></tr>
-    <tr><td><a href="#salz">Salz</a></td><td colspan="2">51&#8239;mg (20&#8239;mg Natrium)</td></tr>
+    <tr><td><a href="#salz">Salz</a></td><td colspan="2"><span class="umbruch">51&#8239;mg (20&#8239;mg&nbsp;Natrium)</span></td></tr>
   </table>
   <p class="summe reveal">Rohstoffe zusammen: 6.000&#8239;mg.</p>
 </section>
@@ -1477,10 +1499,15 @@
   })();
 
   // H1 (v0.43) Kopfzeile auf 390: Ort · Zeit vollständig oder gar nicht. Nie gekürzt.
+  // T185: Gemessen wird bis zum Menü-Schalter. Vorher stand hier das letzte Kind der Zeile — seit
+  // T182 ist das die Linkliste, die unter 860px display:none trägt und deshalb ein Rechteck der
+  // Breite null an der Stelle 0 meldet. Die Rechnung ging damit auf jedem Telefon nicht auf, und Ort
+  // und Uhrzeit verschwanden, obwohl Platz da war. Ausgeblendet wird erst, wenn es wirklich klemmt:
+  // zuerst fällt „Bestellen" weg, unter 360px rücken die Gruppen enger (12px), dann erst die Zeile.
   (function(){
     var oz=document.querySelector('.bar .ortszeit'),nv=document.querySelector('.bar nav');
     if(!oz||!nv)return;
-    var rechts=nv.lastElementChild,bar=document.getElementById('bar');
+    var rechts=nv.querySelector('.menu')||nv.lastElementChild,bar=document.getElementById('bar');
     function passt(){return oz.scrollWidth<=rechts.getBoundingClientRect().left-oz.getBoundingClientRect().left-12}
     function fit(){
       oz.style.display='';bar.classList.remove('ohne-bestellen');

@@ -891,9 +891,10 @@
          Geschmackszeilen, in deren Schrift und in deren Abstand. Unter 768px rückt der Satz per
          order wieder unter die kleinen Hinweise, wo er vorher stand — im Quelltext steht er nur
          einmal, und zwar in der Reihenfolge der Desktop-Ansicht (siehe produkt.css). -->
-    <!-- T188: Fester Umbruch nach dem ersten Satz, auf allen Breiten — zwei .z wie bei den
-         Geschmackszeilen darüber, ohne eigenen Abstand. Der zweite Satz bricht darunter frei um. -->
-    <p class="lead nachkauf"><span class="z">For the start of the evening.</span><span class="z">With magnesium, <span class="wort">L-theanine</span> and saffron.</span></p>
+    <!-- T189: Eine durchlaufende Zeile — der feste Umbruch aus T188 ist wieder weg. Sie steht
+         kleiner als die Geschmackszeilen darüber, in deren Farbe, und darf bei wenig Breite frei
+         umbrechen (Maße in produkt.css). -->
+    <p class="lead nachkauf">For the start of the evening. With magnesium, <span class="wort">L-theanine</span> and saffron.</p>
     <p class="spez">Tin <span class="dot">·</span> 180&#8239;g <span class="dot">·</span> 30 evenings, 6&#8239;g each</p>
     <hr class="hair">
     <div class="menge">
@@ -984,15 +985,22 @@
     </div>
     <div class="textblock">
       <p class="label">Goes with</p>
-      <!-- T188: Der Löffel als Bild, dieselbe Papier-Fassung und derselbe Alt-Text wie im
-           Bestellbereich der Startseite: transparente Fläche, object-fit:contain, kein sichtbarer
-           Kasten. Es verweist auf dieselbe Seite wie der Textlink darunter; ohne Unterstreichung,
-           der Fokusrahmen der Seite (:focus-visible) liegt um das ganze Bild. Keine Bildzeile:
-           die Texte des Blocks bleiben, wie sie sind. -->
-      <figure class="dazu-bild"><a href="loeffel-en.html"><div class="photo"><img src="img/scoop-6g-papier.webp" width="280" height="210" alt="Brushed stainless steel scoop, engraved 6 g at the end of the handle" decoding="async" loading="lazy"></div></a></figure>
-      <p class="lead">The scoop.</p>
-      <p class="nach">Six grams. Exactly one evening.</p>
-      <p class="mehr"><a class="link" href="loeffel-en.html">To the scoop</a></p>
+      <!-- T189: Ab 768px stehen Text und Bild nebeneinander — der Text links an der Spaltenkante,
+           das Bild rechts, bündig mit der rechten Kante der Formeltabelle darüber, mittig zum Text.
+           Darunter steht das Bild über dem Text (order). Das Label steht über beidem. Im Quelltext
+           steht erst der Text, dann das Bild: die Reihenfolge der Desktop-Ansicht.
+           T188: dieselbe Papier-Fassung und derselbe Alt-Text wie im Bestellbereich der Startseite —
+           transparente Fläche, object-fit:contain, kein sichtbarer Kasten, keine Bildzeile. Das Bild
+           verweist auf dieselbe Seite wie der Textlink; ohne Unterstreichung, der Fokusrahmen der
+           Seite (:focus-visible) liegt um das ganze Bild. -->
+      <div class="dazu-reihe">
+        <div class="dazu-text">
+          <p class="lead">The scoop.</p>
+          <p class="nach">Six grams. Exactly one evening.</p>
+          <p class="mehr"><a class="link" href="loeffel-en.html">To the scoop</a></p>
+        </div>
+        <figure class="dazu-bild"><a href="loeffel-en.html"><div class="photo"><img src="img/scoop-6g-papier.webp" width="280" height="210" alt="Brushed stainless steel scoop, engraved 6 g at the end of the handle" decoding="async" loading="lazy"></div></a></figure>
+      </div>
     </div>
   </div>
 </section>

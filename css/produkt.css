@@ -84,8 +84,13 @@
    die h1-Stufe ist für die volle Seitenbreite gemacht. */
 .pdp .kauf h1{font-size:clamp(30px,4.2vw,52px);line-height:1.06;letter-spacing:-.03em}
 .pdp .kauf h1 + .lead{margin-top:18px}
-/* T129: Unter der h1 stehen zwei Absätze — erst, wofür der Kakao da ist, dann die Zubereitung. */
-.pdp .kauf h1 + .lead + .lead{margin-top:10px}
+/* T183: Unter der h1 stehen die beiden Geschmackszeilen, je eine Zeile (.z wie im Block Geschmack).
+   Hinter dem Kauf folgen die drei Zeilen, die sagen, was der Kakao ist und was dabeiliegt: erst mit
+   Abstand zum Abo-Satz, dann eng untereinander. */
+.pdp .kauf .mischung .z{display:block}
+@media(max-width:767px){.pdp .kauf .mischung .z + .z{margin-top:.5em}}
+.pdp .kauf .nachkauf{margin-top:28px}
+.pdp .kauf .lead + .lead{margin-top:10px}
 .pdp .kauf .spez{font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.5;
   letter-spacing:.01em;font-variant-numeric:tabular-nums;color:var(--ink-soft);margin:16px 0 0}
 /* T160: Folgt eine zweite Spez-Zeile, steht sie eng unter der ersten — dasselbe Zeilenpaar wie bei
@@ -163,6 +168,9 @@
    Plex Sans im Textgrad dieser Blöcke. Keine Zeichen, keine Linien. Darunter eine Mono-Zeile mit dem
    Maß und den beiden noch offenen Angaben. */
 .unten .schritte{list-style:none;margin:0;padding:0}
+/* T183: Die Mono-Zeile steht jetzt direkt unter dem Label, vor Schritt 01 — ihr eigener Abstand nach
+   oben fällt mit dem des Labels zusammen, die Liste folgt im selben Maß darunter. */
+.unten .mass + .schritte{margin-top:26px}
 .unten .schritte li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;
   font-size:clamp(17px,1.5vw,20px);line-height:1.5;letter-spacing:-.005em}
 .unten .schritte li + li{margin-top:14px}
@@ -170,15 +178,24 @@
   letter-spacing:.01em;color:var(--ink-soft)}
 .unten .mass{margin:26px 0 0;font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.5;
   letter-spacing:.01em;font-variant-numeric:tabular-nums;color:var(--ink-soft)}
+/* T183: Das Foto des Moments unter Schritt 04. Es steht linksbündig mit dem Text der Schritte, ab
+   768px 500px breit, darunter über die volle Spaltenbreite. Format 4:3 bei hochkantem Original —
+   den Ausschnitt bringt --focus aus dem Markup mit, derselbe Wert wie auf der Startseite. Das Bild
+   blendet nicht ein und bewegt sich nicht: opacity und transition sind hier abbestellt, damit es
+   ohne Skript sichtbar ist und beim Überfahren still steht. */
+.ritual .moment{margin:24px 0 0;max-width:500px}
+.ritual .moment .photo{aspect-ratio:4/3}
+.ritual .moment .photo img{opacity:1;transition:none}
+@media(max-width:767px){.ritual .moment{margin-top:16px;max-width:none}}
+
 /* T116 Pflichthinweis: volle Inhaltsbreite, Haarlinie darüber. */
 .pflicht p{border-top:1px solid var(--hair);padding-top:26px;margin:0}
-/* T139 Zubereitung: dieselben zwei Absätze wie im Abschnitt Zubereitung der Startseite (T137) und
-   dieselben Klassen — zwei Zeilen je Absatz mit festem Umbruch (.z), alles in Tinte, gleiche Größe und
-   Stärke. Der erste Absatz steht im Standardabstand der Seite unter dem Kicker (.ritual .lead), der
-   zweite 1.8em darunter: gut eine Leerzeile mehr als der Zeilenabstand, wie auf der Startseite.
-   Die Variantenpaare mit ihrer gedämpften Zweitzeile gibt es hier nicht mehr. */
+/* T139 Geschmack: zwei Zeilen mit festem Umbruch (.z), in Tinte, in der Größe des Lead — dieselben
+   Klassen wie im Abschnitt Zubereitung der Startseite (T137). Die Variantenpaare mit ihrer gedämpften
+   Zweitzeile gibt es hier nicht mehr.
+   T183: Der Block trägt nur noch einen Absatz; die beiden Geschmackszeilen stehen jetzt in der
+   Kaufspalte. Der Abstand von 1.8em zwischen zwei Absätzen entfällt damit. */
 .ritual .text .lead .z{display:block}
-.ritual .text .zusatz{margin-top:1.8em}
 /* T143: Unter 768px brechen die Zeilen innerhalb eines Satzes um. Damit die beiden Zeilen eines
    Absatzes dann nicht aneinanderkleben, steht zwischen ihnen eine halbe Zeile. Wie auf der Startseite. */
 @media(max-width:767px){.ritual .text .lead .z + .z{margin-top:.5em}}

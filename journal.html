@@ -615,6 +615,13 @@
     .beitraege:has(.leit) > .leit{grid-column:1/13}
   }
   .beitraege .photo{aspect-ratio:3/2}
+  /* T183: Die Fläche des Teasers der 21:14-Mail. Sie steht in derselben Kachel wie sonst ein Foto und
+     behält deren Größe; den Navy-Ton und die feine Linie bringt .photo schon mit. Der Satz steht in
+     Newsreader, mittig, ohne Anführungszeichen und erbt die helle Schrift des Journal-Bands — im
+     Druck also Tinte, wie der übrige Text. .framed setzt line-height:0, darum steht sie hier wieder. */
+  .beitraege .satzflaeche{display:flex;align-items:center;justify-content:center;padding:clamp(20px,4vw,44px)}
+  .beitraege .satzflaeche p{margin:0;font-family:"Newsreader",serif;font-weight:400;
+    font-size:clamp(28px,4vw,56px);line-height:1.1;letter-spacing:-.01em;text-align:center}
   /* Zwei Kachel-Konventionen. Eine Kachel hat nie beides:
      „100 Menschen. 100 Abende." — Kicker, Titel Ort · Zeit, kein Anriss.
      „Beobachtungen" — Kicker, Titel als Satz, ein Anriss von genau einem Satz. */
@@ -931,7 +938,10 @@
       <p class="excerpt">In England läutet jemand eine Glocke.</p></a>
     </div>
     <div class="karte reveal" data-published="2026-09-01T18:00">
-      <a href="artikel-2114-mail.html"><div class="framed"><div class="photo" style="--focus:50% 45%"><img src="uploads/winterwelt.webp" width="2000" height="1500" alt="Forchheim, 17:20. Schnee geräumt, Laternen an." decoding="async" loading="lazy"></div></div></a>
+      <!-- T183: Dieser eine Teaser zeigt kein Foto, sondern eine Fläche mit dem Satz aus dem Artikel.
+           Dieselbe Kachel wie sonst das Bild, also dieselbe Größe; der Navy-Ton liegt etwas über dem
+           Seitengrund, die feine Linie des Rahmens steht wie bei den anderen Kacheln. -->
+      <a href="artikel-2114-mail.html"><div class="framed"><div class="photo satzflaeche"><p>Man braucht H.</p></div></div></a>
       <p class="kicker meta-zeile"><a href="journal-beobachtungen.html">Beobachtungen</a> <span class="dot">·</span> N° 011 <span class="dot">·</span> 2 Min.</p>
       <a href="artikel-2114-mail.html"><h2 class="ttl">Die 21:14-Mail</h2></a>
     </div>

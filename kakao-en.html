@@ -876,13 +876,12 @@
   </div>
   <div class="kauf">
     <h1>Cocoa with real vanilla.</h1>
-    <p class="lead">For the start of the evening. With magnesium, <span class="wort">L-theanine</span> and saffron.</p>
-    <!-- T143: „One scoop. One minute." steht als eigener Absatz, nicht mehr als zweite Zeile.
-         Der Satz über den Geschmack entfällt hier; er steht in der Zubereitung weiter unten. -->
-    <p class="lead">One scoop. One minute.</p>
+    <!-- T183: Unter der h1 steht jetzt, wie der Kakao schmeckt — die beiden Zeilen aus dem Block
+         Geschmack, dort bleibt der Absatz über den Zuckerverzicht. Darunter die Dose als Mono-Zeile,
+         dann Haarlinie, Menge, Preis und Knopf. Was der Kakao ist und was dabeiliegt, steht hinter
+         dem Kauf, unter den beiden Zeilen zu Garantie und Abo. -->
+    <p class="lead mischung"><span class="z">With water, light and earthy.</span><span class="z">With milk or oat drink, round and soft.</span></p>
     <p class="spez">Tin <span class="dot">·</span> 180&#8239;g <span class="dot">·</span> 30 evenings, 6&#8239;g each</p>
-    <!-- T160: zweite Mono-Zeile, eng unter der ersten. Nur „stainless steel scoop“ verweist auf die Löffelseite. -->
-    <p class="spez">Plastic measuring scoop included <span class="dot">·</span> <a class="link" href="loeffel-en.html">stainless steel scoop</a> sold separately</p>
     <hr class="hair">
     <div class="menge">
       <label class="mlabel" for="menge">Quantity</label>
@@ -913,6 +912,11 @@
     <!-- Bedingungen offen (Frist, angebrochene Dose) – vor Launch in FAQ ergänzen -->
     <p class="small garantie">Don’t like the taste? Money back.</p>
     <p class="small soft nb">No subscription. Reorder whenever you like.</p>
+    <p class="lead nachkauf">For the start of the evening. With magnesium, <span class="wort">L-theanine</span> and saffron.</p>
+    <!-- T143: „One scoop. One minute." steht als eigener Absatz, nicht mehr als zweite Zeile. -->
+    <p class="lead">One scoop. One minute.</p>
+    <!-- T160: Mono-Zeile zum Löffel. Nur der Löffel selbst verweist auf die Löffelseite. -->
+    <p class="spez">Plastic measuring scoop included <span class="dot">·</span> <a class="link" href="loeffel-en.html">stainless steel scoop</a> sold separately</p>
   </div>
 </section>
 
@@ -927,19 +931,26 @@
            (.unten .spalte .textblock + .textblock). -->
       <div class="textblock">
         <p class="label">Preparation</p>
+        <p class="mass">One level scoop <span class="dot">·</span> <span class="ph">[ml]</span> <span class="dot">·</span> <span class="ph">[warm or cold]</span></p>
         <ol class="schritte">
           <li><span class="nr">01</span><span>Put one scoop of HESPYRA in a glass.</span></li>
           <li><span class="nr">02</span><span>Add water or milk.</span></li>
           <li><span class="nr">03</span><span>Stir.</span></li>
           <li><span class="nr">04</span><span>From here on, we have no suggestions.</span></li>
         </ol>
-        <p class="mass">One level scoop <span class="dot">·</span> <span class="ph">[ml]</span> <span class="dot">·</span> <span class="ph">[warm or cold]</span></p>
+        <!-- T183: Der Moment aus der Rubrik ORTSZEIT, Heroldsbach · 18:01 — dieselbe Datei und
+             derselbe Ausschnitt wie auf der Startseite (--focus), hier im Format 4:3. Kein Link, kein
+             Knopf, keine Animation: das Bild steht einfach da, mit Stempel und Bildzeile wie im
+             Archiv. Es steht unter Schritt 04 und damit an der Stelle, an der die Anleitung aufhört. -->
+        <figure class="moment">
+          <div class="photo" style="--focus:50% 40%"><img src="uploads/mit_familie.webp" width="1200" height="1600" alt="Heroldsbach, car park in low sun, someone pushing a pram" decoding="async" loading="lazy"></div>
+          <p class="cap"><span class="t">Heroldsbach <span class="dot">·</span> 18:01</span><span>Back to the car, sun still up.</span></p>
+        </figure>
       </div>
       <div class="textblock">
         <!-- T145: Der Block heißt hier „Geschmack". Die Kennung des Abschnitts bleibt zubereitung. -->
         <p class="label">Taste</p>
-        <p class="lead mischung"><span class="z">With water, light and earthy.</span><span class="z">With milk or oat drink, round and soft.</span></p>
-        <p class="lead zusatz"><span class="z">No added sugar, no sweeteners. On purpose.</span><span class="z">If you like it sweeter, sweeten it.</span></p>
+        <p class="lead"><span class="z">No added sugar, no sweeteners. On purpose.</span><span class="z">If you like it sweeter, sweeten it.</span></p>
       </div>
     </div>
   </div>

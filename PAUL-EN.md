@@ -367,6 +367,20 @@ Neue EN-Sätze T182 (Arbeitsfassung, bitte prüfen):
   „Unter-nehmungen". Die englischen Überschriften „Privacy Policy" und „Ventures" brechen von selbst
   oder passen, sie bleiben unverändert.
 
+Neue EN-Sätze T183 (Arbeitsfassung, bitte prüfen):
+– was-drin-ist-en.html, Spaltenköpfe der Haupttabelle (neu, bisher standen dort unsichtbar
+  „Ingredient / Form / Amount"): „Ingredient" · „Amount used" · „Provides". Deutsch: „Zutat" ·
+  „Eingesetzter Rohstoff" · „Davon enthalten".
+– Dieselbe Tabelle, Glycin: „about 1,380 mg" für das deutsche „rund 1.380 mg". Das Datenblatt nennt
+  den Wert ohne Rundungswort (1,380 mg).
+– Keine neuen Sätze sonst: Der Satz der Navy-Fläche im Journal-Teaser („You need H.") steht wörtlich
+  so im Artikel, die Bildzeile des Moments auf kakao-en („Back to the car, sun still up.") wörtlich so
+  im Archiv der ORTSZEIT, und die beiden Geschmackszeilen in der Kaufspalte („With water, light and
+  earthy." / „With milk or oat drink, round and soft.") sind die bisherigen Zeilen aus dem Block
+  Taste. Der Erklärsatz unter der Tabelle („For extracts and compounds, the table lists the amount
+  contained, not the weight of the raw material.") entfällt — die Tabelle zeigt beide Zahlen jetzt
+  selbst.
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

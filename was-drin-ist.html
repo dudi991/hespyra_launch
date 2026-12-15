@@ -630,8 +630,16 @@
   .fs-head td a:hover{color:var(--ink-soft)}
   /* H3 (v0.43): auf 390 zwei Spalten. Die Form steht unter dem Namen, nicht in eigener Spalte. */
   .fs-head td .form{display:none}
+  /* T183: Die drei Spalten tragen jetzt Köpfe — Mono und Versalien wie in der Tabelle der
+     Entwicklungsnotizen, die Spalte der enthaltenen Menge rechtsbündig wie ihre Zahlen. Wo eine Zahl
+     für beide Spalten gilt, steht die Beschreibung des Rohstoffs auf jeder Breite unter dem Namen. */
+  .fs-head th{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--ink-soft);font-weight:400;text-align:left;padding:0 0 14px}
+  .fs-head th:nth-child(2){padding-left:24px}
+  .fs-head th:last-child{text-align:right}
+  .fs-head tr:has(td[colspan]) td .form{display:block;font-size:12px;line-height:1.4;color:var(--ink-soft);margin-top:4px}
   @media(max-width:600px){
-    .fs-head td:nth-child(2){display:none}
+    .fs-head td:nth-child(2):not([colspan]){display:none}
     .fs-head td .form{display:block;font-size:12px;line-height:1.4;color:var(--ink-soft);margin-top:4px}
   }
   .zutat{margin-top:clamp(72px,9vw,120px)}
@@ -693,7 +701,6 @@
   /* T173: Der zweite Satz der Summenzeile ist kein Zahlenwert, sondern eine Erklärung — darum Plex
      Sans statt Mono. Größe und Farbe kommen aus der Regel darüber; die Mono-Laufweite (.02em) und die
      Tabellenziffern gelten nur für Mono und werden hier zurückgenommen. */
-  .fs-head .summe .satz{font-family:"IBM Plex Sans",sans-serif;letter-spacing:0;font-variant-numeric:normal}
   /* Schlussblock: Text und Bild, ab 860px nebeneinander. T158: Der Preis steht hier nicht mehr —
      die Zahlen gehören auf die Verkaufsseite, hierher gehört der Satz. Die Regeln für .preis und
      .grundpreis sind mit ihnen weg; der Abstand zum Link bleibt der, der zwischen Preiszeile und
@@ -993,21 +1000,27 @@
   <!-- .vorlaunch: fliegt, sobald die Mengen nach dem NovaLabs-Angebot final gesetzt sind. Dann
      Gesamttabelle und alle elf Datenblätter einmal gegen die finale Rezeptur prüfen. -->
   <p class="small soft vorlaunch reveal" style="margin-top:40px;margin-bottom:-26px">Mengen pro Portion (6&#8239;g).</p>
+  <!-- T183: Drei Spalten. Zwei Zahlen stehen nur dort, wo sich der eingesetzte Rohstoff und die
+       enthaltene Menge unterscheiden — Magnesium, L-Theanin, Phosphatidylserin und Glycin. Bei den übrigen
+       Zutaten gilt eine Zahl für beide Spalten (colspan); die Beschreibung des Rohstoffs steht dort
+       auf jeder Breite klein unter dem Namen. Alle Werte stehen genauso im Datenblatt der Zutat.
+       Unter 768px tritt die mittlere Spalte ab: dann steht der Rohstoff mit seinem Gewicht klein
+       unter dem Namen und die enthaltene Menge rechts. -->
   <table class="reveal">
-    <thead class="vh"><tr><th scope="col">Zutat</th><th scope="col">Form</th><th scope="col">Menge</th></tr></thead>
-    <tr><td><a href="#magnesium">Magnesium</a><span class="form">Bisglycinat und Taurat</span></td><td>Bisglycinat und Taurat</td><td>150&#8239;mg elementar</td></tr>
-    <tr><td><a href="#l-theanin"><span class="wort">L-Theanin</span></a><span class="form">aus 167&#8239;mg Grüntee-Extrakt, 60&#8239;%</span></td><td>aus 167&#8239;mg Grüntee-Extrakt, 60&#8239;%</td><td>100&#8239;mg</td></tr>
-    <tr><td><a href="#phosphatidylserin">Phosphatidyl&shy;serin</a><span class="form">SunPS®, 70&#8239;%, aus Sonnenblume</span></td><td>SunPS®, 70&#8239;%, aus Sonnenblume</td><td>70&#8239;mg</td></tr>
-    <tr><td><a href="#ashwagandha">Ashwagandha</a><span class="form">KSM-66®, Bio, Wurzelextrakt, 5&#8239;% Withanolide</span></td><td>KSM-66®, Bio, Wurzelextrakt, 5&#8239;% Withanolide</td><td>300&#8239;mg</td></tr>
-    <tr><td><a href="#safran">Safran</a><span class="form">Affron®, Extrakt</span></td><td>Affron®, Extrakt</td><td>28&#8239;mg</td></tr>
-    <tr><td><a href="#reishi">Reishi</a><span class="form">Fruchtkörperextrakt</span></td><td>Fruchtkörperextrakt</td><td>1.000&#8239;mg</td></tr>
-    <tr><td><a href="#kakao">Kakao</a><span class="form">alkalisiert, 10–12&#8239;% Fett</span></td><td>alkalisiert, 10–12&#8239;% Fett</td><td>1.000&#8239;mg</td></tr>
-    <tr><td><a href="#glycin">Glycin</a><span class="form">Aminosäure</span></td><td>Aminosäure</td><td>1.380&#8239;mg</td></tr>
-    <tr><td><a href="#kokosmilchpulver">Kokosmilchpulver</a></td><td></td><td>200&#8239;mg</td></tr>
-    <tr><td><a href="#bourbon-vanille">Bourbon-Vanille</a><span class="form">Bio</span></td><td>Bio</td><td>300&#8239;mg</td></tr>
-    <tr><td><a href="#salz">Salz</a></td><td></td><td>51&#8239;mg (20&#8239;mg Natrium)</td></tr>
+    <thead><tr><th scope="col">Zutat</th><th scope="col">Eingesetzter Rohstoff</th><th scope="col">Davon enthalten</th></tr></thead>
+    <tr><td><a href="#magnesium">Magnesium</a><span class="form">553&#8239;mg Bisglycinat + 900&#8239;mg Taurat</span></td><td>553&#8239;mg Bisglycinat + 900&#8239;mg Taurat</td><td>150&#8239;mg elementar</td></tr>
+    <tr><td><a href="#l-theanin"><span class="wort">L-Theanin</span></a><span class="form">Grüntee-Extrakt, 167&#8239;mg, 60&#8239;%</span></td><td>Grüntee-Extrakt, 167&#8239;mg, 60&#8239;%</td><td>100&#8239;mg</td></tr>
+    <tr><td><a href="#phosphatidylserin">Phosphatidyl&shy;serin</a><span class="form">SunPS®, 100&#8239;mg, 70&#8239;%, aus Sonnenblume</span></td><td>SunPS®, 100&#8239;mg, 70&#8239;%, aus Sonnenblume</td><td>70&#8239;mg</td></tr>
+    <tr><td><a href="#ashwagandha">Ashwagandha</a><span class="form">KSM-66®, Bio, Wurzelextrakt, 5&#8239;% Withanolide</span></td><td colspan="2">300&#8239;mg</td></tr>
+    <tr><td><a href="#safran">Safran</a><span class="form">Affron®, Extrakt</span></td><td colspan="2">28&#8239;mg</td></tr>
+    <tr><td><a href="#reishi">Reishi</a><span class="form">Fruchtkörperextrakt</span></td><td colspan="2">1.000&#8239;mg</td></tr>
+    <tr><td><a href="#kakao">Kakao</a><span class="form">alkalisiert, 10–12&#8239;% Fett</span></td><td colspan="2">1.000&#8239;mg</td></tr>
+    <tr><td><a href="#glycin">Glycin</a><span class="form">1.401&#8239;mg Rohstoff, 98,5&#8239;%</span></td><td>1.401&#8239;mg Rohstoff, 98,5&#8239;%</td><td>rund 1.380&#8239;mg</td></tr>
+    <tr><td><a href="#kokosmilchpulver">Kokosmilchpulver</a></td><td colspan="2">200&#8239;mg</td></tr>
+    <tr><td><a href="#bourbon-vanille">Bourbon-Vanille</a><span class="form">Bio</span></td><td colspan="2">300&#8239;mg</td></tr>
+    <tr><td><a href="#salz">Salz</a></td><td colspan="2">51&#8239;mg (20&#8239;mg Natrium)</td></tr>
   </table>
-  <p class="summe reveal">Rohstoffe zusammen: 6.000&#8239;mg. <span class="satz">Die Tabelle nennt bei Extrakten und Verbindungen die enthaltene Menge, nicht das Gewicht des Rohstoffs.</span></p>
+  <p class="summe reveal">Rohstoffe zusammen: 6.000&#8239;mg.</p>
 </section>
 
 <section class="fs narrow" id="formuliert">

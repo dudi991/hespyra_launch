@@ -875,13 +875,12 @@
   </div>
   <div class="kauf">
     <h1>Kakao mit echter Vanille.</h1>
-    <p class="lead">Für den Anfang des Abends. Mit Magnesium, <span class="wort">L-Theanin</span> und Safran.</p>
-    <!-- T143: „Ein Löffel. Eine Minute." steht als eigener Absatz, nicht mehr als zweite Zeile.
-         Der Satz über den Geschmack entfällt hier; er steht in der Zubereitung weiter unten. -->
-    <p class="lead">Ein Löffel. Eine Minute.</p>
+    <!-- T183: Unter der h1 steht jetzt, wie der Kakao schmeckt — die beiden Zeilen aus dem Block
+         Geschmack, dort bleibt der Absatz über den Zuckerverzicht. Darunter die Dose als Mono-Zeile,
+         dann Haarlinie, Menge, Preis und Knopf. Was der Kakao ist und was dabeiliegt, steht hinter
+         dem Kauf, unter den beiden Zeilen zu Garantie und Abo. -->
+    <p class="lead mischung"><span class="z">Mit Wasser leicht und erdig.</span><span class="z">Mit Milch oder Haferdrink rund und weich.</span></p>
     <p class="spez">Dose <span class="dot">·</span> 180&#8239;g <span class="dot">·</span> 30 Abende à 6&#8239;g</p>
-    <!-- T160: zweite Mono-Zeile, eng unter der ersten. Nur „Edelstahllöffel“ verweist auf die Löffelseite. -->
-    <p class="spez">Messlöffel aus Kunststoff liegt bei <span class="dot">·</span> <a class="link" href="loeffel.html">Edelstahllöffel</a> extra</p>
     <hr class="hair">
     <div class="menge">
       <label class="mlabel" for="menge">Menge</label>
@@ -912,6 +911,11 @@
     <!-- Bedingungen offen (Frist, angebrochene Dose) – vor Launch in FAQ ergänzen -->
     <p class="small garantie">Schmeckt nicht? Geld zurück.</p>
     <p class="small soft nb">Kein Abo. Du bestellst nach, wenn du magst.</p>
+    <p class="lead nachkauf">Für den Anfang des Abends. Mit Magnesium, <span class="wort">L-Theanin</span> und Safran.</p>
+    <!-- T143: „Ein Löffel. Eine Minute." steht als eigener Absatz, nicht mehr als zweite Zeile. -->
+    <p class="lead">Ein Löffel. Eine Minute.</p>
+    <!-- T160: Mono-Zeile zum Löffel. Nur der Löffel selbst verweist auf die Löffelseite. -->
+    <p class="spez">Messlöffel aus Kunststoff liegt bei <span class="dot">·</span> <a class="link" href="loeffel.html">Edelstahllöffel</a> extra</p>
   </div>
 </section>
 
@@ -926,19 +930,26 @@
            (.unten .spalte .textblock + .textblock). -->
       <div class="textblock">
         <p class="label">Zubereitung</p>
+        <p class="mass">Ein gestrichener Löffel <span class="dot">·</span> <span class="ph">[ml]</span> <span class="dot">·</span> <span class="ph">[warm oder kalt]</span></p>
         <ol class="schritte">
           <li><span class="nr">01</span><span>Einen Löffel HESPYRA ins Glas geben.</span></li>
           <li><span class="nr">02</span><span>Wasser oder Milch dazugeben.</span></li>
           <li><span class="nr">03</span><span>Umrühren.</span></li>
           <li><span class="nr">04</span><span>Ab hier haben wir keine Vorschläge.</span></li>
         </ol>
-        <p class="mass">Ein gestrichener Löffel <span class="dot">·</span> <span class="ph">[ml]</span> <span class="dot">·</span> <span class="ph">[warm oder kalt]</span></p>
+        <!-- T183: Der Moment aus der Rubrik ORTSZEIT, Heroldsbach · 18:01 — dieselbe Datei und
+             derselbe Ausschnitt wie auf der Startseite (--focus), hier im Format 4:3. Kein Link, kein
+             Knopf, keine Animation: das Bild steht einfach da, mit Stempel und Bildzeile wie im
+             Archiv. Es steht unter Schritt 04 und damit an der Stelle, an der die Anleitung aufhört. -->
+        <figure class="moment">
+          <div class="photo" style="--focus:50% 40%"><img src="uploads/mit_familie.webp" width="1200" height="1600" alt="Heroldsbach, Parkplatz bei tiefer Sonne, jemand schiebt einen Kinderwagen" decoding="async" loading="lazy"></div>
+          <p class="cap"><span class="t">Heroldsbach <span class="dot">·</span> 18:01</span><span>Zurück zum Auto, die Sonne noch da.</span></p>
+        </figure>
       </div>
       <div class="textblock">
         <!-- T145: Der Block heißt hier „Geschmack". Die Kennung des Abschnitts bleibt zubereitung. -->
         <p class="label">Geschmack</p>
-        <p class="lead mischung"><span class="z">Mit Wasser leicht und erdig.</span><span class="z">Mit Milch oder Haferdrink rund und weich.</span></p>
-        <p class="lead zusatz"><span class="z">Ohne Zuckerzusatz, ohne Süßstoffe. Absichtlich.</span><span class="z">Wer es süßer mag, süßt nach.</span></p>
+        <p class="lead"><span class="z">Ohne Zuckerzusatz, ohne Süßstoffe. Absichtlich.</span><span class="z">Wer es süßer mag, süßt nach.</span></p>
       </div>
     </div>
   </div>

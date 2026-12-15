@@ -350,6 +350,23 @@ Neue EN-Sätze T174 (Arbeitsfassung, bitte prüfen):
   Evening": 3 minutes gegen 2 Minuten) — dieselbe Abweichung, die schon in der Meta-Zeile des
   Journals steht (T170). Die Reihe „100 People. 100 Evenings." steht in beiden Sprachen auf 3.
 
+Neue EN-Sätze T182 (Arbeitsfassung, bitte prüfen):
+– danke-en.html, neue Seite und Ziel jeder Anmeldung: Der Zeitstempel heißt „HH:MM. Noted." wie
+  bisher am Formular (NOTIERT in der englischen Fassung), dahinter die bisherige Erfolgsmeldung des
+  Briefformulars: „An email is on its way. Confirm it, and the next one follows." Darunter die
+  Feinzeile „Unsubscribe anytime, details in the privacy policy." und der Rückweg „Back to the start
+  →" — beides wörtlich aus dem Bestand (Brief unten, 404-Seite). head/title „Noted – HESPYRA",
+  Beschreibung „Your sign-up is noted."
+– Die zweite englische Erfolgsmeldung „An email is on its way. Confirm it, and you'll hear from us at
+  launch." (Startmail im Hero und am Bestellknopf) steht nicht mehr auf der Seite: alle Anmeldungen
+  landen auf derselben Danke-Seite. Soll der Unterschied bleiben, braucht es eine zweite Danke-Seite.
+– Die Fehlerzeile „Please enter a valid email address." entfällt. Die Adresse prüft jetzt der Browser
+  (type="email" required); seine Meldung erscheint in der Sprache des Besuchers, nicht in der der
+  Seite.
+– Weiche Trennstellen bei 320px (Punkt 4): nur deutsch nötig — „Datenschutz-erklärung" und
+  „Unter-nehmungen". Die englischen Überschriften „Privacy Policy" und „Ventures" brechen von selbst
+  oder passen, sie bleiben unverändert.
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

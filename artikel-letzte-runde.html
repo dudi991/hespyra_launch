@@ -427,9 +427,8 @@
     }
   }
   .journal .excerpt,.beitraege .excerpt{hyphens:manual}
-  /* T58 (≤640px): Sprungliste über den Zutaten aus; FAQ-Hairline → Journal-Band 64px statt --raum-weit. */
+  /* T58 (≤640px): FAQ-Hairline → Journal-Band 64px statt --raum-weit. */
   @media(max-width:640px){
-    .zutaten-index:not(.seite){display:none}
     .faq{padding-bottom:0}
     .journal-wrap{margin-top:64px}
   }
@@ -523,8 +522,6 @@
   .nl button:hover .arw{transform:translateX(4px)}
   .nl .fine{font-size:13px;color:var(--ink-soft);margin-top:14px}
   /* T27: Fehlerzeile unter dem Feld (Plex 14px, Hairline-Grau), Erfolgsmeldung in Fließtextgröße, ink */
-  .nl .nl-err{font-size:14px;line-height:1.45;color:var(--ink);margin:8px 0 0}   /* T51: ink statt --hair, --hair war auf Papier nicht lesbar */
-  .nl .nl-ok{font-size:inherit;color:var(--ink);margin:28px 0 0}
 
   /* ---------- Sprechstunde ---------- */
   footer{margin-top:var(--raum-eng);padding:0 0 70px;font-size:14.5px;line-height:1.65}
@@ -647,7 +644,6 @@
   @media(max-width:767px){.mono,.cap,.cap *{hyphens:manual}}
   /* T15: erste Section unter der Kopfzeile mit Standard-Section-Abstand oben — Kicker nie direkt an der Kopfzeilen-Hairline. */
   .journal-wrap.oben,.akopf,.legal-page,.fs-head,.inhalt .fs-head{padding-top:var(--raum-mit)}   /* .inhalt .fs-head: schlägt .inhalt .narrow{padding:0} */
-  .zutaten-index.seite{margin-top:var(--raum-mit)}
   /* Topbar: Desktop volle Seitenbreite, 2.5rem Randabstand links/rechts, 72px hoch.
      Farben, Hintergrund, Sticky unverändert. Mobil nur Seitenabstand = Seitenraster (--gap).
      T180: Logo und Nav-Schrift stehen jetzt im Block darüber, weil sie dort mit der Fensterbreite
@@ -742,6 +738,23 @@
     [id]{scroll-margin-top:24px}
     .faq .kopf,.produkt .text{top:24px}
   }
+  /* ---------- T182: Die Ortszeit hält Abstand ---------- */
+  /* Ab 860px steht die Ortszeit in der Bildschirmmitte, Wortmarke und Navigation links und rechts
+     davon. Wird das Fenster schmaler, als die drei zusammen brauchen, nimmt das Skript am Seitenende
+     zuerst den Satz weg (.ohne-satz) und schaltet dann die ganze Zeile auf die kompakte Fassung
+     (.kompakt): Navigation ins Menü, Darstellung wie unter 860px. 24px Luft bleiben auf jeder Seite.
+     Die Regeln des Menüs stehen hier ein zweites Mal, weil sie sonst nur unter 860px gelten. */
+  .ortszeit.ohne-satz .satz{display:none}
+  @media(min-width:860px){
+    .bar.kompakt nav ul{display:none}
+    .bar.kompakt .menu{display:flex}
+    .bar.kompakt.open nav ul{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:100%;
+      background:var(--paper);box-shadow:0 1px 0 var(--hair);padding:8px var(--gap) 20px;font-size:20px;letter-spacing:-.01em}
+    .bar.kompakt.open nav li a{display:block;padding:14px 0;border-top:1px solid var(--hair)}
+    .bar.kompakt.open nav li a::after{display:none}
+    .bar.kompakt.open nav li:first-child a{border-top:0}
+    .bar.kompakt.open nav li .lang{margin-left:0;font-size:14px}
+  }
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="1ecf682b-8921-492c-9b42-71f46a9cae65"></script>
 </head>
@@ -749,17 +762,21 @@
 
 <div class="bar" id="bar">
   <nav>
+    <!-- T182: Der Menü-Schalter steht im Quelltext vor der Linkliste, damit die Tabulatortaste nach
+         dem Öffnen auf dem ersten Menülink landet. An der Darstellung ändert das nichts: in der Zeile
+         steht immer nur eine der beiden Gruppen, und das aufgeklappte Menü liegt absolut unter der
+         Kopfzeile. -->
     <div class="nav-l">
       <a class="mark" href="index.html" aria-label="HESPYRA"><svg class="wm" role="img" aria-label="HESPYRA" style="width:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5900 716"><title>HESPYRA</title><path fill="currentColor" d="M602 708L502 708L502 396L100 396L100 708L0 708L0 8L100 8L100 309L502 309L502 8L602 8L602 708ZM1500 708L992 708L992 8L1486 8L1486 95L1092 95L1092 310L1443 310L1443 395L1092 395L1092 621L1500 621L1500 708ZM2046 716Q1966 716 1893 691.5Q1820 667 1778 628L1815 550Q1854 585 1916.5 608Q1979 631 2046 631Q2136 631 2177.5 600Q2219 569 2219 523Q2219 487 2196 465Q2173 443 2135 429.5Q2097 416 2052 406Q2007 396 1961.5 383Q1916 370 1878.5 348.5Q1841 327 1818 291.5Q1795 256 1795 200Q1795 146 1823.5 100.5Q1852 55 1911.5 27.5Q1971 0 2063 0Q2125 0 2184.5 16Q2244 32 2288 62L2255 142Q2210 113 2159.5 99Q2109 85 2063 85Q1974 85 1933.5 117.5Q1893 150 1893 196Q1893 233 1916 255Q1939 277 1977 290Q2015 303 2060 313.5Q2105 324 2150.5 337Q2196 350 2233.5 371Q2271 392 2294 427Q2317 462 2317 517Q2317 570 2288 615.5Q2259 661 2198.5 688.5Q2138 716 2046 716ZM2743 708L2643 708L2643 8L2916 8Q3052 8 3130 73Q3208 138 3208 252Q3208 366 3130 431Q3052 496 2916 496L2743 496L2743 708ZM2743 95L2743 409L2913 409Q3009 409 3058.5 368Q3108 327 3108 252Q3108 177 3058.5 136Q3009 95 2913 95L2743 95ZM3480 8L3584.4 8L3742 276.3L3778 276.3L3935.6 8L4040 8L3805 408L3805 708L3715 708L3715 408ZM4465 708L4365 708L4365 8L4638 8Q4774 8 4852 73Q4930 138 4930 252Q4930 334 4890 390.5Q4850 447 4776 473L4942 708L4833 708L4682 493Q4661 495 4638 495L4465 495L4465 708ZM4465 95L4465 410L4635 410Q4731 410 4780.5 368.5Q4830 327 4830 252Q4830 177 4780.5 136Q4731 95 4635 95L4465 95ZM5269 708L5166 708L5483 8L5582 8L5900 708L5795 708L5718 533L5346 533L5269 708ZM5532 110L5381 453L5683 453L5532 110Z"></path></svg></a>
       <a class="ortszeit" href="journal-ortszeit.html" data-start="bild"><span id="tb-ort">Kersbach</span> <span class="dot">·</span> <span id="tb-zeit">22:05</span><span class="satz"> – <span id="tb-satz">Niemand mehr auf der Straße.</span></span><span class="vorschau" aria-hidden="true"><img alt="" decoding="async"></span></a>
     </div>
+    <div class="menu"><a href="kakao.html">Bestellen</a> <span class="dot">·</span> <a class="lang" href="artikel-letzte-runde-en.html" hreflang="en" lang="en" data-lang="en" title="English">EN</a> <span class="dot dot-menu">·</span> <button type="button" id="menubtn" aria-expanded="false" aria-controls="mainnav">Menü</button></div>
     <ul id="mainnav">
       <li><a href="journal.html">Journal</a></li>
       <li><a href="was-drin-ist.html">Was drin ist</a></li>
       <li><a class="shop" href="kakao.html">Bestellen</a></li>
       <li><a class="lang" href="artikel-letzte-runde-en.html" hreflang="en" lang="en" data-lang="en" title="English">EN</a></li>
     </ul>
-    <div class="menu"><a href="kakao.html">Bestellen</a> <span class="dot">·</span> <a class="lang" href="artikel-letzte-runde-en.html" hreflang="en" lang="en" data-lang="en" title="English">EN</a> <span class="dot dot-menu">·</span> <button type="button" id="menubtn" aria-expanded="false" aria-controls="mainnav">Menü</button></div>
   </nav>
 </div>
 <script>
@@ -794,6 +811,7 @@
   })();
 </script>
 
+<main id="top">
 <!-- Bildregel (beide Journal-Seiten): Menschen erlaubt, niemand schaut in die Kamera, nichts gestellt.
      Kein Bild ohne echten Ort in der Bildunterschrift. Die Dedon-Testbilder gehen nicht live.
      Die Motive hier sind dasselbe Testmaterial wie auf der Startseite. -->
@@ -846,6 +864,8 @@
 </section>
 </div>
 
+</main>
+
 <!-- 9 NEWSLETTER -->
 <section class="nl narrow" id="newsletter">
   <div class="kopf">
@@ -853,13 +873,13 @@
   </div>
   <div class="daten">
   <p class="lead">Der Betreff ist eine Uhrzeit.</p>
-  <!-- Rapidmail postet ins unsichtbare iframe; die Seite sieht keine Serverantwort. ‚Erfolg' = Regex im Browser. DOI-Bestätigung kommt per Mail — deshalb sagt die Meldung den zweiten Schritt. -->
-  <form id="nlform" action="https://tf125fca5.emailsys1a.net/238/9119/938578f21b/subscribe/form.html" method="post" target="rm_iframe" novalidate>
-    <input type="email" name="email" autocomplete="email" required placeholder="E-Mail" aria-label="E-Mail" aria-describedby="nl-err">
+  <!-- T182: Das Formular wird normal abgeschickt — kein verstecktes iframe mehr. rapidmail nimmt die
+       Adresse an und schickt den Besucher auf danke.html; erst diese Seite bestätigt die Anmeldung.
+       Die Bestätigungsmail (Double Opt-in) kommt wie bisher, der zweite Schritt steht auf danke.html. -->
+  <form id="nlform" action="https://tf125fca5.emailsys1a.net/238/9119/938578f21b/subscribe/form.html" method="post">
+    <input type="email" name="email" autocomplete="email" required placeholder="E-Mail" aria-label="E-Mail">
     <button type="submit">Eintragen</button>
   </form>
-  <p class="nl-err" id="nl-err" role="alert" hidden>Bitte eine gültige E-Mail-Adresse.</p>
-  <p class="nl-ok" id="nl-done" role="status" hidden><span class="stempel"></span>Eine Mail ist unterwegs. Bestätige sie, dann kommt die nächste.</p>
   <p class="fine">Abmelden jederzeit, Näheres im <a class="link" href="datenschutz.html">Datenschutz</a>.</p>
   </div>
 </section>
@@ -869,8 +889,8 @@
     <div><span class="mark"><svg class="wm" role="img" aria-label="HESPYRA" style="height:14px;width:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5900 716"><title>HESPYRA</title><path fill="currentColor" d="M602 708L502 708L502 396L100 396L100 708L0 708L0 8L100 8L100 309L502 309L502 8L602 8L602 708ZM1500 708L992 708L992 8L1486 8L1486 95L1092 95L1092 310L1443 310L1443 395L1092 395L1092 621L1500 621L1500 708ZM2046 716Q1966 716 1893 691.5Q1820 667 1778 628L1815 550Q1854 585 1916.5 608Q1979 631 2046 631Q2136 631 2177.5 600Q2219 569 2219 523Q2219 487 2196 465Q2173 443 2135 429.5Q2097 416 2052 406Q2007 396 1961.5 383Q1916 370 1878.5 348.5Q1841 327 1818 291.5Q1795 256 1795 200Q1795 146 1823.5 100.5Q1852 55 1911.5 27.5Q1971 0 2063 0Q2125 0 2184.5 16Q2244 32 2288 62L2255 142Q2210 113 2159.5 99Q2109 85 2063 85Q1974 85 1933.5 117.5Q1893 150 1893 196Q1893 233 1916 255Q1939 277 1977 290Q2015 303 2060 313.5Q2105 324 2150.5 337Q2196 350 2233.5 371Q2271 392 2294 427Q2317 462 2317 517Q2317 570 2288 615.5Q2259 661 2198.5 688.5Q2138 716 2046 716ZM2743 708L2643 708L2643 8L2916 8Q3052 8 3130 73Q3208 138 3208 252Q3208 366 3130 431Q3052 496 2916 496L2743 496L2743 708ZM2743 95L2743 409L2913 409Q3009 409 3058.5 368Q3108 327 3108 252Q3108 177 3058.5 136Q3009 95 2913 95L2743 95ZM3480 8L3584.4 8L3742 276.3L3778 276.3L3935.6 8L4040 8L3805 408L3805 708L3715 708L3715 408ZM4465 708L4365 708L4365 8L4638 8Q4774 8 4852 73Q4930 138 4930 252Q4930 334 4890 390.5Q4850 447 4776 473L4942 708L4833 708L4682 493Q4661 495 4638 495L4465 495L4465 708ZM4465 95L4465 410L4635 410Q4731 410 4780.5 368.5Q4830 327 4830 252Q4830 177 4780.5 136Q4731 95 4635 95L4465 95ZM5269 708L5166 708L5483 8L5582 8L5900 708L5795 708L5718 533L5346 533L5269 708ZM5532 110L5381 453L5683 453L5532 110Z"></path></svg></span><span class="soft">Für den Moment davor.</span></div>
     <div>
       <a href="journal.html">Journal</a><br>
-      <a href="index.html#proof">Was drin ist</a><br><a href="index.html#faq">Fragen</a><br>
-<a href="index.html#produkt">Bestellen</a>
+      <a href="was-drin-ist.html">Was drin ist</a><br><a href="index.html#faq">Fragen</a><br>
+<a href="kakao.html">Bestellen</a>
     </div>
     <div>
       <span class="soft">Abendsprechstunde 18–21 Uhr. Wer abhebt, arbeitet hier.</span><br>
@@ -1018,18 +1038,15 @@
   // Bilder einblenden
   (function(){document.querySelectorAll('.photo img').forEach(function(i){function on(){i.classList.add('ld')} if(i.complete&&i.naturalWidth)on();else{i.addEventListener('load',on);i.addEventListener('error',on);}})})();
 
-  // T27 Newsletter (Rapidmail): Regex prüfen. Ungültig → Absenden verhindern, Fehlerzeile. Gültig → POST ins iframe laufen lassen,
-  // Formularzeile ausblenden, Hinweis auf die Bestätigungsmail zeigen. Die Feinzeile darunter bleibt stehen.
+  // T182 Newsletter (rapidmail): Das Formular geht normal ab, ohne iframe. Die Adresse prüft der
+  // Browser (type="email" required) — bei einem Fehler bleiben Feld und Eingabe stehen. Angenommen
+  // wird sie erst auf danke.html; hier zählt nur der Versuch.
   (function(){
     var f=document.getElementById('nlform');if(!f)return;
-    var i=f.querySelector('input[name="email"]'),err=document.getElementById('nl-err'),ok=document.getElementById('nl-done');
-    var RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-    f.addEventListener('submit',function(e){
-      var v=(i.value||'').trim();
-      if(!RE.test(v)){e.preventDefault();err.hidden=false;i.setAttribute('aria-invalid','true');i.focus();return;}
-      i.value=v;err.hidden=true;i.removeAttribute('aria-invalid');
+    var i=f.querySelector('input[name="email"]');
+    f.addEventListener('submit',function(){
+      i.value=(i.value||'').trim();
       try{if(window.umami&&typeof umami.track==='function')umami.track('newsletter_submit',{source:'artikel-letzte-runde'});}catch(x){}
-      setTimeout(function(){f.hidden=true;window.hespyraStempel&&window.hespyraStempel(ok);ok.hidden=false;},0);   // nach dem Absenden ausblenden, damit der POST sicher startet
     });
   })();
 
@@ -1079,6 +1096,36 @@
     // Erst nach dem Laden von IBM Plex Mono stimmt die Breite; vorher misst fit() die breitere Ersatzschrift.
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
     new MutationObserver(fit).observe(oz,{childList:true,subtree:true,characterData:true});
+  })();
+
+  // T182: Ab 860px steht die Ortszeit in der Bildschirmmitte und darf Wortmarke und Navigation nie
+  // berühren — 24px Luft auf jeder Seite. Reicht der Platz nicht, fällt zuerst der Satz weg; reicht es
+  // dann immer noch nicht, wechselt die Zeile in die kompakte Fassung mit Menü-Schalter. Gemessen wird,
+  // sobald die Schriften stehen, bei jeder Größenänderung und nach jedem Wechsel des Moments — über die
+  // Breite entscheidet der längste Ortsname, in beiden Sprachen.
+  (function(){
+    var bar=document.getElementById('bar');if(!bar)return;
+    var oz=bar.querySelector('.ortszeit'),marke=bar.querySelector('.mark'),ul=document.getElementById('mainnav');
+    if(!oz||!marke||!ul)return;
+    var LUFT=24,breit=window.matchMedia('(min-width:860px)');
+    // Gemessen wird ohne die max-width der Zeile: so ist ihr Rechteck genau so breit wie der Text.
+    function platz(){
+      var alt=oz.style.maxWidth;oz.style.maxWidth='none';
+      var r=oz.getBoundingClientRect();oz.style.maxWidth=alt;
+      return r.left-marke.getBoundingClientRect().right>=LUFT && ul.getBoundingClientRect().left-r.right>=LUFT;
+    }
+    function messe(){
+      bar.classList.remove('kompakt');oz.classList.remove('ohne-satz');
+      if(!breit.matches)return;
+      if(platz())return;
+      oz.classList.add('ohne-satz');
+      if(platz())return;
+      bar.classList.add('kompakt');
+    }
+    messe();
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(messe);
+    if(window.ResizeObserver)new ResizeObserver(messe).observe(bar);else addEventListener('resize',messe);
+    new MutationObserver(messe).observe(oz,{childList:true,subtree:true,characterData:true});
   })();
 
   // T180 Vorschau der Ortszeit: beim Überfahren und bei Tastaturfokus das Abendfoto des angezeigten
@@ -1181,7 +1228,5 @@
      Bildunterschriften unverändert aus der ORTSZEIT-Rubrik übernommen.
      Datum nicht in der Quelle enthalten, hier vergeben: 2026-07-14T18:00.
      
-      -->
-<iframe name="rm_iframe" id="rm_iframe" title="rapidmail" style="position:absolute;width:0;height:0;border:0;left:-9999px" aria-hidden="true"></iframe>
-</body>
+      --></body>
 </html>

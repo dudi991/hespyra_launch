@@ -87,7 +87,10 @@
 /* T183: Unter der h1 stehen die beiden Geschmackszeilen, je eine Zeile (.z wie im Block Geschmack).
    Hinter dem Kauf folgen die drei Zeilen, die sagen, was der Kakao ist und was dabeiliegt: erst mit
    Abstand zum Abo-Satz, dann eng untereinander. */
-.pdp .kauf .mischung .z{display:block}
+/* T188: Auch „Für den Anfang des Abends." bricht fest nach dem ersten Satz um — dieselben .z wie
+   bei den Geschmackszeilen, ohne eigenen Abstand dazwischen (den halben Zeilenabstand unter 768px
+   bekommen weiterhin nur die Geschmackszeilen, dort stehen zwei vollständige Sätze nebeneinander). */
+.pdp .kauf .mischung .z,.pdp .kauf .nachkauf .z{display:block}
 @media(max-width:767px){.pdp .kauf .mischung .z + .z{margin-top:.5em}}
 /* T187: „Für den Anfang des Abends." steht ab 768px als dritte Zeile unter den beiden
    Geschmackszeilen: gleiche Schrift, und gleicher Abstand wie zwischen ihnen, also keiner.
@@ -198,6 +201,20 @@
 .ritual .moment .photo{aspect-ratio:4/3}
 .ritual .moment .photo img{opacity:1;transition:none}
 @media(max-width:767px){.ritual .moment{margin-top:16px;max-width:none}}
+
+/* T188: Das Löffelbild im Block „Dazu". Breite 280px, unter 768px 240px, in beiden Fällen höchstens
+   die Spaltenbreite; es beginnt an derselben Kante wie das Label darüber. Die Fläche trägt das
+   Seitenverhältnis der Datei (1448/1086) und bleibt durchsichtig, das Motiv steht vollständig darin —
+   dieselbe Einbindung wie im Bestellbereich der Startseite (.produkt figure .photo). Der Abstand vom
+   Label zum Bild sind die 26px, die hier jedes Label zu seinem Text hat (.unten .textblock .label);
+   derselbe Wert steht zwischen Bild und „Der Löffel.". Der Verweis ist ein Block, damit der
+   Fokusrahmen um das ganze Bild läuft. */
+.unten .dazu-bild{margin:0;width:280px;max-width:100%}
+.unten .dazu-bild a{display:block}
+.unten .dazu-bild .photo{aspect-ratio:1448/1086;background:transparent}
+.unten .dazu-bild .photo img{object-fit:contain}
+.unten .dazu-bild + .lead{margin-top:26px}
+@media(max-width:767px){.unten .dazu-bild{width:240px}}
 
 /* T116 Pflichthinweis: volle Inhaltsbreite, Haarlinie darüber. */
 .pflicht p{border-top:1px solid var(--hair);padding-top:26px;margin:0}

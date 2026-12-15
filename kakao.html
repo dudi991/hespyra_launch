@@ -890,7 +890,9 @@
          Geschmackszeilen, in deren Schrift und in deren Abstand. Unter 768px rückt der Satz per
          order wieder unter die kleinen Hinweise, wo er vorher stand — im Quelltext steht er nur
          einmal, und zwar in der Reihenfolge der Desktop-Ansicht (siehe produkt.css). -->
-    <p class="lead nachkauf">Für den Anfang des Abends. Mit Magnesium, <span class="wort">L-Theanin</span> und Safran.</p>
+    <!-- T188: Fester Umbruch nach dem ersten Satz, auf allen Breiten — zwei .z wie bei den
+         Geschmackszeilen darüber, ohne eigenen Abstand. Der zweite Satz bricht darunter frei um. -->
+    <p class="lead nachkauf"><span class="z">Für den Anfang des Abends.</span><span class="z">Mit Magnesium, <span class="wort">L-Theanin</span> und Safran.</span></p>
     <p class="spez">Dose <span class="dot">·</span> 180&#8239;g <span class="dot">·</span> 30 Abende à 6&#8239;g</p>
     <hr class="hair">
     <div class="menge">
@@ -981,6 +983,12 @@
     </div>
     <div class="textblock">
       <p class="label">Dazu</p>
+      <!-- T188: Der Löffel als Bild, dieselbe Papier-Fassung und derselbe Alt-Text wie im
+           Bestellbereich der Startseite: transparente Fläche, object-fit:contain, kein sichtbarer
+           Kasten. Es verweist auf dieselbe Seite wie der Textlink darunter; ohne Unterstreichung,
+           der Fokusrahmen der Seite (:focus-visible) liegt um das ganze Bild. Keine Bildzeile:
+           die Texte des Blocks bleiben, wie sie sind. -->
+      <figure class="dazu-bild"><a href="loeffel.html"><div class="photo"><img src="img/scoop-6g-papier.webp" width="280" height="210" alt="Messlöffel aus gebürstetem Edelstahl, am Griffende die Gravur 6 g" decoding="async" loading="lazy"></div></a></figure>
       <p class="lead">Der Löffel.</p>
       <p class="nach">Sechs Gramm. Genau ein Abend.</p>
       <p class="mehr"><a class="link" href="loeffel.html">Zum Löffel</a></p>

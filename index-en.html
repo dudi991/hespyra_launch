@@ -1512,7 +1512,7 @@
   <div class="list">
     <details open>
       <summary>Isn’t this just a good cocoa? <span class="plus">+</span></summary>
-      <p class="answer">Hopefully. Cocoa describes the taste, not the whole drink. <a class="link" href="#proof">What’s in it</a></p>
+      <p class="answer">Hopefully. Cocoa describes the taste, not the whole drink. <a class="link" href="was-drin-ist-en.html">What’s in it</a></p>
     </details>
     <details>
       <summary>Does it make you sleepy? <span class="plus">+</span></summary>
@@ -1763,6 +1763,8 @@
     var i=f.querySelector('input[name="email"]');
     f.addEventListener('submit',function(){
       i.value=(i.value||'').trim();
+      // T184: Die Sprache der Seite in den Speicher, damit danke.html weiß, welche Dankesseite gilt.
+      try{localStorage.setItem('hespyra-anmeldung',JSON.stringify({sprache:'en',zeit:Date.now()}));}catch(y){}
       try{if(window.umami&&typeof umami.track==='function')umami.track('newsletter_submit',{source:'index-en'});}catch(x){}
     });
   })();
@@ -1960,6 +1962,8 @@ Hero, momente-Liste, sc-zeit: unverändert (E2).
     });
     f.addEventListener('submit',function(){
       i.value=(i.value||'').trim();
+      // T184: Die Sprache der Seite in den Speicher, damit danke.html weiß, welche Dankesseite gilt.
+      try{localStorage.setItem('hespyra-anmeldung',JSON.stringify({sprache:'en',zeit:Date.now()}));}catch(y){}
       try{if(window.umami&&typeof umami.track==='function')umami.track('newsletter_submit',{source:'index-en-hero'});}catch(x){}
     });
   })();

@@ -1050,6 +1050,8 @@
     var i=f.querySelector('input[name="email"]');
     f.addEventListener('submit',function(){
       i.value=(i.value||'').trim();
+      // T184: Die Sprache der Seite in den Speicher, damit danke.html weiß, welche Dankesseite gilt.
+      try{localStorage.setItem('hespyra-anmeldung',JSON.stringify({sprache:'en',zeit:Date.now()}));}catch(y){}
       try{if(window.umami&&typeof umami.track==='function')umami.track('newsletter_submit',{source:'artikel-2114-mail-en'});}catch(x){}
     });
   })();

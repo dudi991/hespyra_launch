@@ -23,6 +23,12 @@
 <link rel="alternate" hreflang="de" href="danke.html">
 <link rel="alternate" hreflang="en" href="danke-en.html">
 <link rel="alternate" hreflang="x-default" href="danke.html">
+<!-- T184: Diese Seite ist das Ziel der Weiterleitung aus danke.html und leitet selbst nirgends hin.
+     Sie räumt nur den Merker der Sprache weg, falls jemand direkt hier ankommt — über den
+     Sprachschalter etwa —, damit ein späterer Besuch von danke.html nicht wieder hierher springt. -->
+<script>
+  (function(){try{localStorage.removeItem('hespyra-anmeldung');}catch(x){}})();
+</script>
 <script>
   document.documentElement.className+=' js';
   (function(){

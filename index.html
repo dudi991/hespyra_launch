@@ -1506,7 +1506,7 @@
   <div class="list">
     <details open>
       <summary>Ist das nicht einfach ein guter Kakao? <span class="plus">+</span></summary>
-      <p class="answer">Hoffentlich. Kakao beschreibt den Geschmack, nicht das ganze Getränk. <a class="link" href="#proof">Was drin ist</a></p>
+      <p class="answer">Hoffentlich. Kakao beschreibt den Geschmack, nicht das ganze Getränk. <a class="link" href="was-drin-ist.html">Was drin ist</a></p>
     </details>
     <details>
       <summary>Macht das müde? <span class="plus">+</span></summary>
@@ -1757,6 +1757,8 @@
     var i=f.querySelector('input[name="email"]');
     f.addEventListener('submit',function(){
       i.value=(i.value||'').trim();
+      // T184: Die Sprache der Seite in den Speicher, damit danke.html weiß, welche Dankesseite gilt.
+      try{localStorage.setItem('hespyra-anmeldung',JSON.stringify({sprache:'de',zeit:Date.now()}));}catch(y){}
       try{if(window.umami&&typeof umami.track==='function')umami.track('newsletter_submit',{source:'index'});}catch(x){}
     });
   })();
@@ -1949,6 +1951,8 @@
     });
     f.addEventListener('submit',function(){
       i.value=(i.value||'').trim();
+      // T184: Die Sprache der Seite in den Speicher, damit danke.html weiß, welche Dankesseite gilt.
+      try{localStorage.setItem('hespyra-anmeldung',JSON.stringify({sprache:'de',zeit:Date.now()}));}catch(y){}
       try{if(window.umami&&typeof umami.track==='function')umami.track('newsletter_submit',{source:'index-hero'});}catch(x){}
     });
   })();

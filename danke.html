@@ -23,6 +23,26 @@
 <link rel="alternate" hreflang="de" href="danke.html">
 <link rel="alternate" hreflang="en" href="danke-en.html">
 <link rel="alternate" hreflang="x-default" href="danke.html">
+<!-- T184: rapidmail kennt nur eine Erfolgsseite. Darum merkt sich jedes Anmeldeformular beim Absenden
+     die Sprache seiner Seite im Speicher des Browsers, und diese Seite sieht hier nach: Kam die
+     Anmeldung von einer englischen Seite und ist sie keine halbe Stunde alt, geht es sofort auf
+     danke-en.html weiter — location.replace, damit der Zurück-Knopf nicht hierher zurückführt. Der
+     Merker wird dabei gelöscht. Das Skript steht vor allem anderen, damit nichts von dieser Seite
+     aufblitzt und die Anmeldung nur dort gezählt wird, wo sie am Ende ankommt. Fehlt der Merker oder
+     ist der Speicher gesperrt, bleibt die deutsche Seite stehen. -->
+<script>
+  (function(){
+    var m=null;
+    try{
+      var r=localStorage.getItem('hespyra-anmeldung');
+      if(r){m=JSON.parse(r);localStorage.removeItem('hespyra-anmeldung');}
+    }catch(x){return;}
+    if(m&&m.sprache==='en'&&typeof m.zeit==='number'&&Date.now()-m.zeit<30*60*1000){
+      window.hespyraWeiter=true;
+      location.replace('danke-en.html');
+    }
+  })();
+</script>
 <script>
   document.documentElement.className+=' js';
   (function(){
@@ -1169,6 +1189,8 @@
   // T182: Erst diese Seite zählt eine angenommene Anmeldung — das Absenden zählt als Versuch
   // (newsletter_submit) auf der Seite mit dem Formular. Umami lädt mit defer, darum ein paar Anläufe.
   (function(){
+    // T184: Wird gleich auf danke-en.html weitergeleitet, zählt dort — hier also nicht.
+    if(window.hespyraWeiter)return;
     var n=0;
     function zaehle(){
       try{if(window.umami&&typeof umami.track==='function'){umami.track('newsletter_angenommen',{source:'danke'});return;}}catch(x){}

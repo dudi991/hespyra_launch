@@ -62,3 +62,8 @@ Projektpfad (T154): 404.html trägt <base href="/hespyra_launch/">. Der Server l
 jeder falschen Adresse aus, auch aus Unterordnern — relative Pfade zeigten dann ins Leere. Beim Umzug
 auf die eigene Domain wird dort aus /hespyra_launch/ ein /. Eine Stelle, eine Zeile. Alle übrigen
 Seiten bleiben bei relativen Pfaden.
+
+Erfolgsseite der Anmeldung (T184): Beim Umzug auf die Domain: Erfolgsseite im rapidmail-Formular auf
+https://hespyra.com/danke.html ändern. rapidmail kennt nur eine; die englische erreicht, wer sich auf
+einer englischen Seite angemeldet hat — das Formular merkt sich die Sprache, danke.html leitet dann
+auf danke-en.html weiter.

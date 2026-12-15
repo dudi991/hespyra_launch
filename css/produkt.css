@@ -190,12 +190,7 @@
 
 /* T116 Pflichthinweis: volle Inhaltsbreite, Haarlinie darüber. */
 .pflicht p{border-top:1px solid var(--hair);padding-top:26px;margin:0}
-/* T139 Geschmack: zwei Zeilen mit festem Umbruch (.z), in Tinte, in der Größe des Lead — dieselben
-   Klassen wie im Abschnitt Zubereitung der Startseite (T137). Die Variantenpaare mit ihrer gedämpften
-   Zweitzeile gibt es hier nicht mehr.
-   T183: Der Block trägt nur noch einen Absatz; die beiden Geschmackszeilen stehen jetzt in der
-   Kaufspalte. Der Abstand von 1.8em zwischen zwei Absätzen entfällt damit. */
-.ritual .text .lead .z{display:block}
-/* T143: Unter 768px brechen die Zeilen innerhalb eines Satzes um. Damit die beiden Zeilen eines
-   Absatzes dann nicht aneinanderkleben, steht zwischen ihnen eine halbe Zeile. Wie auf der Startseite. */
-@media(max-width:767px){.ritual .text .lead .z + .z{margin-top:.5em}}
+/* T186: Den Block „Geschmack" gibt es hier nicht mehr — sein Satz steht in der Kaufspalte. Die Regeln
+   für die festen Umbrüche seiner Zeilen (.ritual .text .lead .z aus T139 und der halbe Zeilenabstand
+   darunter aus T143) sind damit ohne Aufgabe; für die beiden Geschmackszeilen in der Kaufspalte gelten
+   die eigenen Regeln bei .pdp .kauf .mischung. */

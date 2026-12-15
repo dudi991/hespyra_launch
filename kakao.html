@@ -918,6 +918,9 @@
     <p class="small garantie">Schmeckt nicht? Geld zurück.</p>
     <p class="small soft nb">Kein Abo. Du bestellst nach, wenn du magst.</p>
     <p class="lead nachkauf">Für den Anfang des Abends. Mit Magnesium, <span class="wort">L-Theanin</span> und Safran.</p>
+    <!-- T186: Der Satz über den Zuckerverzicht, ein Absatz ohne festen Umbruch, in Schrift, Größe,
+         Farbe und Abstand wie die Zeilen darüber und darunter. -->
+    <p class="lead">Ohne Zuckerzusatz, ohne Süßstoffe. Absichtlich. Wer es süßer mag, süßt nach.</p>
     <!-- T143: „Ein Löffel. Eine Minute." steht als eigener Absatz, nicht mehr als zweite Zeile. -->
     <p class="lead">Ein Löffel. Eine Minute.</p>
     <!-- T160: Mono-Zeile zum Löffel. Nur der Löffel selbst verweist auf die Löffelseite. -->
@@ -931,9 +934,10 @@
 <section class="unten col">
   <div class="ritual" id="zubereitung">
     <div class="text spalte">
-      <!-- T153: Die Zubereitung steht über dem Geschmack. Beide Blöcke tragen .textblock, damit der
-           Abstand dazwischen derselbe ist wie zwischen „Formel" und „Dazu" in der rechten Spalte
-           (.unten .spalte .textblock + .textblock). -->
+      <!-- T186: Die linke Spalte trägt nur noch die Zubereitung und endet mit dem Foto, seinem Stempel
+           und seiner Bildzeile. Der Block „Geschmack" steht nicht mehr hier: sein Satz über den
+           Zuckerverzicht steht jetzt in der Kaufspalte, unter dem Knopf. .textblock bleibt, weil der
+           Block in derselben Reihe steht wie „Formel" und „Dazu" in der rechten Spalte. -->
       <div class="textblock">
         <p class="label">Zubereitung</p>
         <p class="mass">Ein gestrichener Löffel <span class="dot">·</span> <span class="ph">[ml]</span> <span class="dot">·</span> <span class="ph">[warm oder kalt]</span></p>
@@ -951,11 +955,6 @@
           <div class="photo" style="--focus:50% 40%"><img src="uploads/mit_familie.webp" width="1200" height="1600" alt="Heroldsbach, Parkplatz bei tiefer Sonne, jemand schiebt einen Kinderwagen" decoding="async" loading="lazy"></div>
           <p class="cap"><span class="t">Heroldsbach <span class="dot">·</span> 18:01</span><span>Zurück zum Auto, die Sonne noch da.</span></p>
         </figure>
-      </div>
-      <div class="textblock">
-        <!-- T145: Der Block heißt hier „Geschmack". Die Kennung des Abschnitts bleibt zubereitung. -->
-        <p class="label">Geschmack</p>
-        <p class="lead"><span class="z">Ohne Zuckerzusatz, ohne Süßstoffe. Absichtlich.</span><span class="z">Wer es süßer mag, süßt nach.</span></p>
       </div>
     </div>
   </div>

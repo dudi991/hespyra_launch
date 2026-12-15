@@ -381,6 +381,16 @@ Neue EN-Sätze T183 (Arbeitsfassung, bitte prüfen):
   contained, not the weight of the raw material.") entfällt — die Tabelle zeigt beide Zahlen jetzt
   selbst.
 
+Neue EN-Sätze T186 (Arbeitsfassung, bitte prüfen):
+– index-en.html und kakao-en.html, zweite Zeile des Zucker-Absatzes: „If you like it sweeter, sweeten
+  it." wird „If you like it sweeter, add your own." (DE unverändert „Wer es süßer mag, süßt nach.").
+  Die ältere Fassung „If you like it sweeter, you know where the sugar is." steht auf keiner Seite
+  mehr, auch in keiner Meta-Angabe.
+– kakao-en.html: Den Block „Taste" gibt es nicht mehr. Sein Satz steht jetzt als ein Absatz in der
+  Kaufspalte, unter dem Knopf, zwischen „For the start of the evening…" und „One scoop. One minute.":
+  „No added sugar, no sweeteners. On purpose. If you like it sweeter, add your own." Ohne festen
+  Umbruch, also ein Satzpaar in einer Zeile statt zwei Zeilen wie bisher.
+
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.

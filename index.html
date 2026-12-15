@@ -1174,6 +1174,10 @@
      ab 768px ersetzt diese Regel das padding-right aus T37. Unter 768px volle Spaltenbreite. */
   .ritual .text .lead .z{display:block}
   .ritual .text .mischung,.ritual .text .zusatz{margin-top:1.8em}
+  /* T194 Punkt 1: In diesem Absatz wird nichts getrennt — .lead trägt sonst hyphens:auto, und bei
+     schmalen Fenstern stand dort „Absicht-lich.". Das Wort selbst steht zusätzlich in .wort und
+     bricht damit nur als Ganzes in die nächste Zeile. */
+  .ritual .text .zusatz{hyphens:manual}
   @media(min-width:768px){
     section.ritual .text{--zeile-breit:calc(26.4 * clamp(20px, 1.6vw, 24px));
       padding-right:max(var(--gap), calc(50vw - var(--achse) - var(--zeile-breit)))}
@@ -1455,7 +1459,7 @@
       <p class="lead minute"><span class="s">Eine Minute.</span> <span class="s">Kürzer haben wir nicht versucht.</span></p>
       <p class="lead mischung"><span class="z">Mit Wasser leicht und erdig.</span><span class="z">Mit Milch oder Haferdrink rund und weich.</span><span class="z">Im Haus gibt es dazu zwei Meinungen.</span></p>
       <!-- Wortlaut rechtlich offen (Glycin) -->
-      <p class="lead zusatz"><span class="z">Ohne Zuckerzusatz, ohne Süßstoffe. Absichtlich.</span><span class="z">Wer es süßer mag, süßt nach.</span></p>
+      <p class="lead zusatz"><span class="z">Ohne Zuckerzusatz, ohne Süßstoffe. <span class="wort">Absichtlich.</span></span><span class="z">Wer es süßer mag, süßt nach.</span></p>
     </div>
     <figure class="ritual-kachel reveal">
       <div class="photo" style="--focus:50% 55%"><img src="img/zubereitungHESPYRA.webp" width="1448" height="1086" alt="Volles Glas Kakao, darin der Edelstahl-Löffel mit Gravur 6 g" decoding="async" loading="lazy"></div>

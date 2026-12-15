@@ -143,6 +143,12 @@
 .pdp .grundpreis + .btn{margin-top:24px}
 .pdp .btn.solid{width:100%;justify-content:space-between}
 .pdp .kauf .nb{margin:28px 0 0}
+/* T194 Punkt 1: In den kleinen Hinweisen unter dem Knopf wird nichts getrennt — .small trägt sonst
+   hyphens:auto (Grundregel jeder Seite), und bei schmalen Fenstern stand dort „Absicht-lich.".
+   „Absichtlich." („On purpose.") steht zusätzlich in .wort und bricht nur als Ganzes um. Die Regel
+   gilt für alle Hinweiszeilen der Kaufspalte, also auch für die gleichlautenden auf den
+   Löffelseiten. */
+.pdp .kauf .small{hyphens:manual}
 /* T118: Garantie in Tinte, Schlusssatz darunter gedämpft, dazwischen kein Abstand — ein Zeilenpaar
    wie die zwei Sätze einer Zubereitungsvariante. */
 .pdp .kauf .garantie{margin:28px 0 0}
@@ -191,6 +197,9 @@
   letter-spacing:.01em;color:var(--ink-soft)}
 .unten .mass{margin:26px 0 0;font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.5;
   letter-spacing:.01em;font-variant-numeric:tabular-nums;color:var(--ink-soft)}
+/* T194 Punkt 2: Jeder Platzhalter der Mono-Zeile bleibt zusammen. Umbrochen wird damit nur an den
+   Trennpunkten, nicht mitten in „[warm oder kalt]". */
+.unten .mass .ph{white-space:nowrap}
 /* T183: Das Foto des Moments unter Schritt 04. Es steht linksbündig mit dem Text der Schritte, ab
    768px 500px breit, darunter über die volle Spaltenbreite. Format 4:3 bei hochkantem Original —
    den Ausschnitt bringt --focus aus dem Markup mit, derselbe Wert wie auf der Startseite. Das Bild

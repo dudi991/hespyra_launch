@@ -311,16 +311,21 @@
   .hero .photo img{object-position:var(--focus-x) var(--focus-y)}
   /* Hero auf Papier: kein Scrim, dunkle Schrift. Das Foto-Feld ist leer (Papierton), das Glas steht seit T8 im Textblock. */
   .hero .photo{position:relative;background:var(--paper)}
-  /* T8: Hero-Glas. T130: Foto HeroHESPYRA.webp, 1448×1086; das Glas liegt im Bild bei x 408–970, y 298–928,
-     also Unterkante bei 85,5 % der Bildhöhe und linke Kante bei 28,2 % der Bildbreite. Die drei Zahlen unten
-     stammen daraus. Die Glashöhe misst 58,0 % der Bildhöhe — fast genau so viel wie im alten Render (57,9 %),
-     deshalb bleibt die Bildhöhe bei 70 % der Hero-Höhe und das Glas steht so groß wie vorher.
+  /* T8: Hero-Glas. T192: Foto HeroHESPYRA-eng.webp, 982×800 — der enge Beschnitt von HeroHESPYRA.webp
+     (1448×1086, bleibt liegen): oben 12px über dem Glas, im Bild rechts 12px daneben (auf der Seite ist
+     das die linke Seite, das Bild wird gespiegelt), im Bild links und unten nichts weg, damit Schatten
+     und Spiegelung ganz bleiben. Der leere Rand über dem Glas maß vorher 27,4 % der Bildhöhe und zählte
+     beim Platzbedarf mit — darum war das Glas auf flachen Fenstern klein. Im neuen Bild liegt das Glas
+     bei x 408–970, y 12–642: Höhe 78,75 % der Bildhöhe, Unterkante bei 80,25 % der Bildhöhe über der
+     Bildunterkante gerechnet 19,75 %, gespiegelte rechte Glaskante bei 58,45 % der Bildbreite,
+     Seitenverhältnis 982/800 = 1,2275. Die Zahlen unten stammen daraus.
      Das <img> steht im Textblock als 0 px hoher Anker direkt unter der h1 (.glas). Lage seit T17: gespiegelt, rechte Glaskante
      am Punkt hinter „Vanille.", Unterkante 24 px über der h1 (Überlappung nur mit .hero--ebene). multiply am Anker.
      FOTO-BRIEF für das echte Glasfoto: Fenster links, Schatten rechts (Licht von links) — dann entfällt scaleX(-1).
-     Größe: Bildhöhe 70 % der Hero-Höhe (Glas ≈ 40 %; vorher 57 %, +23 %). Glas bleibt 24 px über der h1 und rechts am Punkt,
-     wächst also nach oben — weniger Leerraum unter der Kopfzeile. width/height-Attribute unverändert (Seitenverhältnis 4:5 gleich, kein CLS).
-     Rückweg: src wieder auf uploads/hero-glas-test.webp stellen und die drei Zahlen auf .7772 / .8003 / .198. */
+     Größe: siehe T192-Block weiter unten. Glas bleibt 24 px über der h1 und rechts am Punkt, wächst also
+     nach oben. width/height-Attribute auf 982×800 gesetzt (kein CLS).
+     Rückweg: src wieder auf img/HeroHESPYRA.webp stellen und die Zahlen auf .7182 × 1.3333 / .1455 /
+     .8545 / 1.1703 / .579 / .70 zurückdrehen. */
   /* T181: --linie ist der Reservepixel unter der Kopfzeile. Unter 860px steht dort die Trennlinie,
      ab 860px scrollt die Kopfzeile mit weg und hat keine; dann rechnet der Hero ohne ihn. */
   .hero{--linie:1px}
@@ -330,7 +335,9 @@
   /* T173: Die Bildhöhe des Glases steht in --glas-h statt überall als .70 × --hero-h. Unter 768px ist
      das derselbe Wert wie zuvor; ab 768px deckelt ihn der Block weiter unten auf den Platz, der über
      der Überschrift wirklich frei ist. */
-  .hero{--glas-h:calc(.70 * var(--hero-h))}
+  /* T192: Unter 768px steht das Glas so groß da wie vorher — 40,6 % der Hero-Höhe. Beim alten Bild
+     waren das 70 % der Bildhöhe, beim engeren Beschnitt sind es 51,57 %. */
+  .hero{--glas-h:calc(.5157 * var(--hero-h))}
   .hero .full{overflow:hidden}
   /* T136: Der Anker steht jetzt als erstes Kind in der h1 und sitzt an deren Oberkante — 0 × 0, außerhalb
      des Textflusses. Vorher war er ein Rasterfeld hinter der h1, und die Lage des Glases wurde aus der
@@ -344,21 +351,21 @@
   .hero .glas img{position:absolute;display:block;width:auto;height:var(--glas-h);
     /* T8.1: gespiegelt — Schatten fällt nach rechts. Rechte Glaskante (gespiegelt bei 77,7 % der Bildbreite) schließt mit dem
        Punkt hinter „Vanille.“ ab: Punkt-Ende = h1-Anfang + 11.905 em (Plex Sans 500, −.04em, gemessen).
-       T130: Bildbreite = 1.3333 × Höhe (4:3 statt 4:5), gespiegelte Glaskante bei 71,82 % der Bildbreite. */
+       T192: Bildbreite = 1.2275 × Höhe, gespiegelte Glaskante bei 58,45 % der Bildbreite. */
     transform:scaleX(-1);
-    left:calc(11.905 * 1em - .7182 * 1.3333 * var(--glas-h));
+    left:calc(11.905 * 1em - .5845 * 1.2275 * var(--glas-h));
     /* T17/T136: Sichtbare Glas-Unterkante 24px über der h1-Oberkante. Anker = h1-Oberkante; die sichtbare
-       Unterkante liegt .1455 × Bildhöhe über der Bildunterkante. */
-    bottom:calc(24px - .1455 * var(--glas-h));
+       Unterkante liegt .1975 × Bildhöhe über der Bildunterkante. */
+    bottom:calc(24px - .1975 * var(--glas-h));
     /* Render-Hintergrund ist 254, nicht 255: ohne Anhebung steht die Bildfläche eine Stufe dunkler als --paper (sichtbarer Rahmen). */
     filter:brightness(1.01);
-    -webkit-mask-image:linear-gradient(to right,transparent,#000 20%);mask-image:linear-gradient(to right,transparent,#000 20%)}
+    -webkit-mask-image:linear-gradient(to right,transparent,#000 29.5%);mask-image:linear-gradient(to right,transparent,#000 29.5%)}
   /* ≤600px: eigene waagerechte Lage (unverändert). Die senkrechte steht in der Grundregel und hängt seit
      T136 nicht mehr an der Zeilenzahl. */
-  @media(max-width:600px){.hero .glas img{left:calc(6.105 * 1em - .7182 * 1.3333 * var(--glas-h))}}
+  @media(max-width:600px){.hero .glas img{left:calc(6.105 * 1em - .5845 * 1.2275 * var(--glas-h))}}
   /* Variante hero--ebene (Klasse am <section>): Glas-Unterkante auf 35 % der Versalhöhe von Zeile 1, Glas überlappt die h1 (T8.1).
      Zeile-1-Oberkante + .14em (Versallinie) + .35 × .70em = + .385em. */
-  .hero--ebene .glas img{bottom:calc(-.385em - .1455 * var(--glas-h))}
+  .hero--ebene .glas img{bottom:calc(-.385em - .1975 * var(--glas-h))}
   /* T139: Unter 768px ist die Überschrift deutlich kleiner. So braucht jeder der beiden Sätze höchstens
      zwei Zeilen — bei 360 bis 430px Breite also vier Zeilen insgesamt. Kein nowrap hier: die Sätze
      dürfen und sollen umbrechen. */
@@ -394,7 +401,7 @@
     /* Das Glas steht, wo es stand. Die h1 ist hier kleiner als ihre gewohnte Stufe; wäre der Abstand
        einfach 24px zur Oberkante, rutschte das Glas um zwei Zeilenhöhen Unterschied nach unten. Dieser
        Unterschied kommt wieder dazu — 1em ist die alte Stufe, var(--h1-fs) die neue. */
-    .hero .glas img{bottom:calc(2 * .94 * (1em - var(--h1-fs)) + 24px - .1455 * var(--glas-h))}
+    .hero .glas img{bottom:calc(2 * .94 * (1em - var(--h1-fs)) + 24px - .1975 * var(--glas-h))}
   }
   .hero .lead{max-width:34ch;hyphens:manual;font-size:clamp(20px,1.9vw,24px);line-height:1.3;letter-spacing:-.01em;margin-top:30px}
   .hero .hero-what{max-width:34ch;margin:0;font-weight:400;/* H2 (v0.49): Resolver in Lead-Stärke — Lead erbt 400 von body. Die 500 lag auf .hero-what im .resolver. */font-size:clamp(20px,1.9vw,24px);line-height:1.3;letter-spacing:-.01em;hyphens:manual}
@@ -437,7 +444,7 @@
      abgeschnitten (.full hat overflow:hidden) — bei 1366 × 650 war nur das untere Drittel zu sehen.
      Grund: seine Bildhöhe hing allein an --hero-h, der Platz über der h1 aber an der Fensterhöhe
      abzüglich Kopfzeile, Mailzeile und Textblock. Ab 768px ist die Bildhöhe jetzt das Kleinere von
-     beidem, Untergrenze 220px. Reicht auch die nicht, wächst das Fotofeld (--glas-bedarf an der
+     beidem, Untergrenze 162px (dieselbe sichtbare Glashöhe wie die 220px des alten Bilds). Reicht auch die nicht, wächst das Fotofeld (--glas-bedarf an der
      min-height): dann ist der Hero höher als das Fenster, das Glas bleibt aber ganz. Kein negativer
      Abstand, kein Abschneiden; Textblock, h1 und Anmeldezeile stehen, wo sie standen.
      Die Höhe des Textblocks ist aus seinen eigenen Regeln gerechnet, nicht gemessen:
@@ -449,9 +456,15 @@
                   derselbe Wert ab 768px durchgehend.
        --glas-hub Abstand der sichtbaren Glas-Unterkante über der h1-Oberkante: 24px, ab 860px plus
                   den Ausgleich aus dem Block darüber (die h1 ist dort kleiner als --stufe).
-     Die sichtbare Oberkante liegt .8545 × Bildhöhe über deren Unterkante — daher der Faktor 1.1703
-     (= 1 / .8545), der freien Platz in Bildhöhe umrechnet. 8px Reserve, damit die Oberkante nicht auf
-     der Hairline der Kopfzeile sitzt. Unter 768px gilt nichts davon: dort ist das Fotofeld
+     Die Bildoberkante liegt .8025 × Bildhöhe über der Glas-Unterkante — daher der Faktor 1.2461
+     (= 1 / .8025), der freien Platz in Bildhöhe umrechnet. 8px Reserve, damit die Oberkante nicht auf
+     der Hairline der Kopfzeile sitzt; mit dem engen Beschnitt steht das Glas damit 20px unter der
+     Kopfzeile statt wie vorher 80 bis 120px.
+     T192: Dazu ein Deckel. Ohne ihn füllte das Glas den freien Platz ganz aus und wäre auf hohen
+     Fenstern viel größer geworden als heute. Der Deckel ist das Größere aus 254px Bildhöhe
+     (= 200px sichtbares Glas) und .8621 × dem freien Platz — die zweite Zahl ist genau die alte
+     Kopplung aus T173 (.58011 × 1.17027 / .7875), ab etwa 900px Fensterhöhe gilt also weiter sie und
+     das Glas misst dort so viel wie bisher. Darunter steht es auf 200px, solange der Platz reicht. Unter 768px gilt nichts davon: dort ist das Fotofeld
      ausgeblendet und --glas-h bleibt .70 × --hero-h. */
   @media(min-width:768px){
     .hero{--stufe:clamp(44px,7vw,100px);
@@ -460,8 +473,8 @@
       --glas-hub:24px;
       --text-h:calc(var(--kopf-h) + var(--zeile-h) + clamp(48px,6vw,80px));
       --glas-raum:calc(100svh - var(--bar-h) - var(--linie) - var(--mail-raum, 0px) - var(--text-h) - var(--glas-hub) - 8px);
-      --glas-h:max(220px, min(calc(.70 * var(--hero-h)), calc(1.1703 * var(--glas-raum))));
-      --glas-bedarf:calc(var(--text-h) + var(--glas-hub) + .8545 * var(--glas-h) + 8px)}
+      --glas-h:max(162px, min(calc(1.2461 * var(--glas-raum)), max(254px, calc(.8621 * var(--glas-raum))), calc(.5157 * var(--hero-h))));
+      --glas-bedarf:calc(var(--text-h) + var(--glas-hub) + .8025 * var(--glas-h) + 8px)}
     .hero .photo{min-height:max(min(640px, calc(100svh - var(--bar-h) - var(--mail-raum, 0px))), var(--glas-bedarf))}
   }
   @media(min-width:860px){
@@ -1050,7 +1063,7 @@
      unten Standard-Section-Abstand. Das Navy-Band folgt ohne eigenen Abstand. */
   @media(max-width:767px){
     .hero .photo{display:none}
-    .hero .text{position:relative;min-height:auto;padding-top:calc(.579 * var(--glas-h) + 24px + var(--gap));padding-bottom:0}
+    .hero .text{position:relative;min-height:auto;padding-top:calc(.7875 * var(--glas-h) + 24px + var(--gap));padding-bottom:0}
     /* T147: Der untere Innenabstand steht jetzt am Hero statt am Textblock — so liegt er unter der
        neuen dritten Zeile statt über ihr, und der Abstand zum Navy-Band bleibt derselbe. */
     .hero{padding-bottom:var(--raum-mit)}
@@ -1355,7 +1368,7 @@
     <div class="photo"></div>
     <div class="text">
       <div class="g12">
-        <h1 class="c1-12"><span class="glas"><img src="img/HeroHESPYRA.webp" width="1448" height="1086" alt="Ein Glas mit Kakao auf weißem Grund" decoding="async" fetchpriority="high"></span><span class="satz">Jeder Abend fängt irgendwann an.</span><span class="satz">Unserer mit Kakao und echter Vanille.</span></h1>
+        <h1 class="c1-12"><span class="glas"><img src="img/HeroHESPYRA-eng.webp" width="982" height="800" alt="Ein Glas mit Kakao auf weißem Grund" decoding="async" fetchpriority="high"></span><span class="satz">Jeder Abend fängt irgendwann an.</span><span class="satz">Unserer mit Kakao und echter Vanille.</span></h1>
         <!-- Hero-Glas: RENDER, PLATZHALTER. Wird durch das echte Glasfoto ersetzt.
              Bis dahin keine Bildunterschrift: Ein Render hat keinen Ort und keine Uhrzeit. data-zeit="19:50" am Hero ist
              ohne Foto-Beleg — okay für den Testbau, nicht für den Launch. Mit dem Foto kommen seine Uhrzeit in data-ort/data-zeit

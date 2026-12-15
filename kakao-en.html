@@ -882,11 +882,16 @@
   </div>
   <div class="kauf">
     <h1>Cocoa with real vanilla.</h1>
-    <!-- T183: Unter der h1 steht jetzt, wie der Kakao schmeckt — die beiden Zeilen aus dem Block
-         Geschmack, dort bleibt der Absatz über den Zuckerverzicht. Darunter die Dose als Mono-Zeile,
-         dann Haarlinie, Menge, Preis und Knopf. Was der Kakao ist und was dabeiliegt, steht hinter
-         dem Kauf, unter den beiden Zeilen zu Garantie und Abo. -->
+    <!-- T183/T187: Unter der h1 steht, wie der Kakao schmeckt, und was er ist — die beiden
+         Geschmackszeilen und der Satz darunter. Dann die Dose als Mono-Zeile, Haarlinie, Menge,
+         Preis und Knopf. Hinter dem Kauf stehen die kleinen Hinweise zu Garantie, Abo und Zucker,
+         zuletzt die Mono-Zeile zum Löffel. -->
     <p class="lead mischung"><span class="z">With water, light and earthy.</span><span class="z">With milk or oat drink, round and soft.</span></p>
+    <!-- T187: Was der Kakao ist, steht jetzt oben: als dritte Zeile unter den beiden
+         Geschmackszeilen, in deren Schrift und in deren Abstand. Unter 768px rückt der Satz per
+         order wieder unter die kleinen Hinweise, wo er vorher stand — im Quelltext steht er nur
+         einmal, und zwar in der Reihenfolge der Desktop-Ansicht (siehe produkt.css). -->
+    <p class="lead nachkauf">For the start of the evening. With magnesium, <span class="wort">L-theanine</span> and saffron.</p>
     <p class="spez">Tin <span class="dot">·</span> 180&#8239;g <span class="dot">·</span> 30 evenings, 6&#8239;g each</p>
     <hr class="hair">
     <div class="menge">
@@ -918,12 +923,9 @@
     <!-- Bedingungen offen (Frist, angebrochene Dose) – vor Launch in FAQ ergänzen -->
     <p class="small garantie">Don’t like the taste? Money back.</p>
     <p class="small soft nb">No subscription. Reorder whenever you like.</p>
-    <p class="lead nachkauf">For the start of the evening. With magnesium, <span class="wort">L-theanine</span> and saffron.</p>
-    <!-- T186: Der Satz über den Zuckerverzicht, ein Absatz ohne festen Umbruch, in Schrift, Größe,
-         Farbe und Abstand wie die Zeilen darüber und darunter. -->
-    <p class="lead">No added sugar, no sweeteners. On purpose. If you like it sweeter, add your own.</p>
-    <!-- T143: „One scoop. One minute." steht als eigener Absatz, nicht mehr als zweite Zeile. -->
-    <p class="lead">One scoop. One minute.</p>
+    <!-- T186/T187: Der Satz über den Zuckerverzicht steht als weitere kleine Zeile beim Abo-Satz,
+         in derselben Schrift und derselben gedämpften Farbe (.nb + .nb, T126). -->
+    <p class="small soft nb">No added sugar, no sweeteners. On purpose. If you like it sweeter, add your own.</p>
     <!-- T160: Mono-Zeile zum Löffel. Nur der Löffel selbst verweist auf die Löffelseite. -->
     <p class="spez">Plastic measuring scoop included <span class="dot">·</span> <a class="link" href="loeffel-en.html">stainless steel scoop</a> sold separately</p>
   </div>
@@ -941,6 +943,9 @@
            Block in derselben Reihe steht wie „Formel" und „Dazu" in der rechten Spalte. -->
       <div class="textblock">
         <p class="label">Preparation</p>
+        <!-- T187: Der Satz steht jetzt hier, nicht mehr in der Kaufspalte — erster Satz des Blocks,
+             in der Schrift und Größe von „Elf Zutaten, sechs Gramm pro Portion." im Block Formel. -->
+        <p class="lead">One scoop. One minute.</p>
         <p class="mass">One level scoop <span class="dot">·</span> <span class="ph">[ml]</span> <span class="dot">·</span> <span class="ph">[warm or cold]</span></p>
         <ol class="schritte">
           <li><span class="nr">01</span><span>Put one scoop of HESPYRA in a glass.</span></li>

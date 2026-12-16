@@ -476,3 +476,12 @@ Neue EN-Sätze T200 (Arbeitsfassung, bitte prüfen):
   Forchheim 16:15" (DE „Mittwoch, 16. Dezember · Sonnenuntergang in Forchheim 16:15"). Sie ersetzt
   „Latest · 27 September, 18:00" und wird täglich neu gerechnet. Wochentag und Monat stehen
   ausgeschrieben, der Tag ohne Ordnungszahl.
+
+Neue EN-Sätze T202 (Arbeitsfassung, bitte prüfen):
+– journal-en.html, Zufallslink: „You pick. →" statt „Read something. →" (DE „Such du was aus. →").
+  Das Ziel bleibt zufällig aus derselben Liste.
+– kakao-en.html, Kaufbox: Die zweite Mono-Zeile heißt jetzt nur noch „Plastic measuring scoop
+  included". Der Zusatz „· stainless steel scoop sold separately" samt Verweis ist weg.
+– kakao-en.html, Block „Goes with": „The tin comes with a plastic one. This one is stainless steel."
+  (DE „In der Dose liegt einer aus Kunststoff. Dieser ist aus Edelstahl.") Der Satz steht unter
+  „Six grams. Exactly one evening." und über „See the scoop".

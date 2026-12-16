@@ -986,20 +986,26 @@
   </div>
   <div class="kauf">
     <h1>Kakao mit echter Vanille.</h1>
-    <!-- T183/T187: Unter der h1 steht, wie der Kakao schmeckt, und was er ist — die beiden
-         Geschmackszeilen und der Satz darunter. Dann die Dose als Mono-Zeile, Haarlinie, Menge,
-         Preis und Knopf. Hinter dem Kauf stehen die kleinen Hinweise zu Garantie, Abo und Zucker,
-         zuletzt die Mono-Zeile zum Löffel. -->
+    <!-- T183/T187/T202: Unter der h1 steht, wie der Kakao schmeckt, dann der Satz zum Zucker, dann
+         was der Kakao ist. Darunter stehen Dose und Messlöffel als zwei Mono-Zeilen, dann Haarlinie,
+         Menge, Preis und Knopf. Hinter dem Kauf stehen nur noch die beiden kleinen Hinweise zu
+         Garantie und Abo. Die Reihenfolge ist auf jeder Breite dieselbe. -->
     <p class="lead mischung"><span class="z">Mit Wasser leicht und erdig.</span><span class="z">Mit Milch oder Haferdrink rund und weich.</span></p>
-    <!-- T187: Was der Kakao ist, steht jetzt oben: als dritte Zeile unter den beiden
-         Geschmackszeilen, in deren Schrift und in deren Abstand. Unter 768px rückt der Satz per
-         order wieder unter die kleinen Hinweise, wo er vorher stand — im Quelltext steht er nur
-         einmal, und zwar in der Reihenfolge der Desktop-Ansicht (siehe produkt.css). -->
+    <!-- T202: Der Satz über den Zuckerverzicht steht jetzt hier, zwischen den Geschmackszeilen und
+         „Für den Anfang des Abends." — klein und gedämpft wie zuvor, aber mit 10px Abstand statt
+         der 28px, die .nb unter dem Knopf trug. Darum trägt er .zucker statt .nb. -->
+    <p class="small soft zucker">Ohne Zuckerzusatz, ohne Süßstoffe. <span class="wort">Absichtlich.</span> Wer es süßer mag, süßt nach.</p>
+    <!-- T187/T195/T202: Was der Kakao ist, steht darunter, in der Schrift der Geschmackszeilen und
+         in deren Abstand. Die mobile Sonderreihenfolge aus T187 gibt es seit T195 nicht mehr: es
+         gilt überall die Quellreihenfolge. -->
     <!-- T189: Eine durchlaufende Zeile — der feste Umbruch aus T188 ist wieder weg. Sie steht
          kleiner als die Geschmackszeilen darüber, in deren Farbe, und darf bei wenig Breite frei
          umbrechen (Maße in produkt.css). -->
     <p class="lead nachkauf">Für den Anfang des Abends. Mit Magnesium, <span class="wort">L-Theanin</span> und Safran.</p>
     <p class="spez">Dose <span class="dot">·</span> 180&#8239;g <span class="dot">·</span> 30 Abende à 6&#8239;g</p>
+    <!-- T202: Zweite Mono-Zeile, eng unter der ersten. Der Zusatz „· Edelstahllöffel extra" samt
+         Verweis ist weg; er steht jetzt als Satz im Block „Dazu" weiter unten. -->
+    <p class="spez">Messlöffel aus Kunststoff liegt bei</p>
     <hr class="hair">
     <div class="menge">
       <label class="mlabel" for="menge">Menge</label>
@@ -1030,11 +1036,6 @@
     <!-- Bedingungen offen (Frist, angebrochene Dose) – vor Launch in FAQ ergänzen -->
     <p class="small garantie">Schmeckt nicht? Geld zurück.</p>
     <p class="small soft nb">Kein Abo. Du bestellst nach, wenn du magst.</p>
-    <!-- T186/T187: Der Satz über den Zuckerverzicht steht als weitere kleine Zeile beim Abo-Satz,
-         in derselben Schrift und derselben gedämpften Farbe (.nb + .nb, T126). -->
-    <p class="small soft nb">Ohne Zuckerzusatz, ohne Süßstoffe. <span class="wort">Absichtlich.</span> Wer es süßer mag, süßt nach.</p>
-    <!-- T160: Mono-Zeile zum Löffel. Nur der Löffel selbst verweist auf die Löffelseite. -->
-    <p class="spez">Messlöffel aus Kunststoff liegt bei <span class="dot">·</span> <a class="link" href="loeffel.html">Edelstahllöffel</a> extra</p>
   </div>
 </section>
 
@@ -1101,6 +1102,9 @@
         <div class="dazu-text">
           <h2 class="lead">Der Löffel.</h2>
           <p class="nach">Sechs Gramm. Genau ein Abend.</p>
+          <!-- T202: Der Hinweis stand bis dahin in der Kaufbox; hier steht er als zweite Zeile im
+               Stil der Zeile davor. -->
+          <p class="nach">In der Dose liegt einer aus Kunststoff. Dieser ist aus Edelstahl.</p>
           <p class="mehr"><a class="link" href="loeffel.html">Zum Löffel</a></p>
         </div>
         <figure class="dazu-bild"><a href="loeffel.html"><div class="photo"><img src="img/scoop-6g-papier.webp" width="280" height="210" alt="Messlöffel aus gebürstetem Edelstahl, am Griffende die Gravur 6 g" decoding="async" loading="lazy"></div></a></figure>

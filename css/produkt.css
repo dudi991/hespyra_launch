@@ -161,6 +161,11 @@
    12-Spalten-Raster des Formel-Abschnitts der Startseite. */
 .unten .ritual{margin-top:0}
 .unten .textblock .label{margin-bottom:26px}
+/* T198 Punkt 18: „Ein Löffel. Eine Minute.", „Elf Zutaten, sechs Gramm pro Portion." und
+   „Der Löffel." stehen jetzt als <h2 class="lead">. Die Stufe h2 bringt font-weight:500 mit,
+   .ritual h2 außerdem eine Textbreite von 17ch — beides wird hier zurückgenommen, damit sich
+   am Aussehen nichts ändert. Schriftgrad, Zeilenhöhe und Laufweite kommen weiter aus .lead. */
+.unten h2.lead{font-weight:400;max-width:none}
 .unten .textblock .mehr{margin:22px 0 0}
 /* T119: Ein Block, der nur aus seinem Kicker besteht, bleibt unsichtbar, bis sein Text steht.
    Dann die Klasse .leer entfernen — das Markup bleibt, wo es ist. */

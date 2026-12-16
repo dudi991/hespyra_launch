@@ -576,6 +576,9 @@
   footer a{display:inline-block;transition:opacity .3s var(--ease)}
   footer a:hover{opacity:.55}
   footer .disc{color:var(--ink-soft);margin-top:14px;font-size:13px;line-height:1.55}
+  /* T198 Punkt 17: Unter 768px stehen die Zeilen im Footer 8px weiter auseinander. 14.5px mal 1.65
+     sind 23.925px Zeilenhöhe, dazu kommen 8px. Inhalt und Reihenfolge bleiben unverändert. */
+  @media(max-width:767px){footer .col > div{line-height:calc(1.65em + 8px)}}
 
   @media print{
     .bar{display:none}
@@ -745,9 +748,9 @@
     .bar .menu > a:first-child:hover{background:var(--ink);color:var(--paper)}
   }
   */
-  /* T112: Newsletter-Überschrift ab 768px ein Satz je Zeile, fester Umbruch nach jedem Satz.
-     Unter 768px fließt sie weiter frei. */
-  @media(min-width:768px){.nl .kopf h2 .s{display:block}}
+  /* T112, T198 Punkt 16: Newsletter-Überschrift ein Satz je Zeile, fester Umbruch nach jedem
+     Satz — seit T198 auf jeder Breite, also auch unter 768px. */
+  .nl .kopf h2 .s{display:block}
   /* T113: Die Mengenangabe bricht nie um, auch „78 mg elementar" nicht; das nowrap steht in der
      Spaltenregel. Wird es unter 768px zu eng, gibt der Zutatenname nach — overflow-wrap:anywhere
      senkt seine Mindestbreite, sodass die Tabelle den Namen bricht statt die Menge. Greift nur,
@@ -958,7 +961,7 @@
     <p class="grundpreis">incl. VAT, plus shipping</p>
     <!-- T94: derselbe vorläufige Knopf wie im Bestellen-Abschnitt der Startseite — er führt zum Newsletter,
          nicht in einen Warenkorb. Zum Launch wird daraus „Add to cart“ mit der Menge aus #menge. -->
-    <button type="button" class="btn solid vorlaunch" id="cartbtn" aria-expanded="false" aria-controls="startmail">Let me know when it’s ready. <span class="arw">→</span></button>
+    <button type="button" class="btn solid vorlaunch" id="cartbtn" aria-expanded="false" aria-controls="startmail">Let me know when it’s ready <span class="arw">→</span></button>
     <!-- T123/T124 Startmail: Der Knopf springt nicht zum Newsletter, sondern klappt dieses Feld auf.
          Es trägt in dieselbe Liste ein wie das Newsletter-Formular weiter unten — eine Liste, ein
          Kennzeichen, eine Abmeldung. -->
@@ -967,7 +970,7 @@
         <input type="email" name="email" autocomplete="email" required placeholder="Email" aria-label="Email">
         <button type="submit">Let me know</button>
       </form>
-      <p class="fine">We’ll write when it’s ready. After that, about once a month. Unsubscribe anytime, details in the <a class="link" href="datenschutz-en.html">privacy policy</a>.</p>
+      <p class="fine">We’ll write when it’s ready. After that, about once a month. Unsubscribe anytime. Details in the <a class="link" href="datenschutz-en.html">privacy policy</a>.</p>
     </div>
     <!-- Versand und Lieferzeit – offen -->
     <!-- Bedingungen offen (Frist, angebrochene Dose) – vor Launch in FAQ ergänzen -->
@@ -975,7 +978,7 @@
     <p class="small soft nb">No subscription. Reorder whenever you like.</p>
     <!-- T186/T187: Der Satz über den Zuckerverzicht steht als weitere kleine Zeile beim Abo-Satz,
          in derselben Schrift und derselben gedämpften Farbe (.nb + .nb, T126). -->
-    <p class="small soft nb">No added sugar, no sweeteners. <span class="wort">On purpose.</span> If you like it sweeter, add your own.</p>
+    <p class="small soft nb">No added sugar, no sweeteners. <span class="wort">On purpose.</span> If you like it sweeter, sweeten it yourself.</p>
     <!-- T160: Mono-Zeile zum Löffel. Nur der Löffel selbst verweist auf die Löffelseite. -->
     <p class="spez">Plastic measuring scoop included <span class="dot">·</span> <a class="link" href="loeffel-en.html">stainless steel scoop</a> sold separately</p>
   </div>
@@ -995,7 +998,7 @@
         <p class="label">Preparation</p>
         <!-- T187: Der Satz steht jetzt hier, nicht mehr in der Kaufspalte — erster Satz des Blocks,
              in der Schrift und Größe von „Elf Zutaten, sechs Gramm pro Portion." im Block Formel. -->
-        <p class="lead">One scoop. One minute.</p>
+        <h2 class="lead">One scoop. One minute.</h2>
         <p class="mass">One level scoop <span class="dot">·</span> <span class="ph">[ml]</span> <span class="dot">·</span> <span class="ph">[warm or cold]</span></p>
         <ol class="schritte">
           <li><span class="nr">01</span><span>Put one scoop of HESPYRA in a glass.</span></li>
@@ -1020,7 +1023,7 @@
   <div class="spalte">
     <div class="textblock">
       <p class="label">Formula</p>
-      <p class="lead">Eleven ingredients, six grams per serving.</p>
+      <h2 class="lead">Eleven ingredients, six grams per serving.</h2>
       <!-- T129: Namen und Mengen stehen genauso in der Formeltabelle der Startseite. Ändert sich dort
            etwas, ändert es sich hier mit. -->
       <table class="zutaten">
@@ -1042,9 +1045,9 @@
            Seite (:focus-visible) liegt um das ganze Bild. -->
       <div class="dazu-reihe">
         <div class="dazu-text">
-          <p class="lead">The scoop.</p>
+          <h2 class="lead">The scoop.</h2>
           <p class="nach">Six grams. Exactly one evening.</p>
-          <p class="mehr"><a class="link" href="loeffel-en.html">To the scoop</a></p>
+          <p class="mehr"><a class="link" href="loeffel-en.html">See the scoop</a></p>
         </div>
         <figure class="dazu-bild"><a href="loeffel-en.html"><div class="photo"><img src="img/scoop-6g-papier.webp" width="280" height="210" alt="Brushed stainless steel scoop, engraved 6 g at the end of the handle" decoding="async" loading="lazy"></div></a></figure>
       </div>
@@ -1075,7 +1078,7 @@
     <input type="email" name="email" autocomplete="email" required placeholder="Email" aria-label="Email">
     <button type="submit">Sign up</button>
   </form>
-  <p class="fine">Unsubscribe anytime, details in the <a class="link" href="datenschutz-en.html">privacy policy</a>.</p>
+  <p class="fine">Unsubscribe anytime. Details in the <a class="link" href="datenschutz-en.html">privacy policy</a>.</p>
   </div>
 </section>
 

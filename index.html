@@ -922,6 +922,9 @@
   footer a{display:inline-block;transition:opacity .3s var(--ease)}
   footer a:hover{opacity:.55}
   footer .disc{color:var(--ink-soft);margin-top:14px;font-size:13px;line-height:1.55}
+  /* T198 Punkt 17: Unter 768px stehen die Zeilen im Footer 8px weiter auseinander. 14.5px mal 1.65
+     sind 23.925px Zeilenhöhe, dazu kommen 8px. Inhalt und Reihenfolge bleiben unverändert. */
+  @media(max-width:767px){footer .col > div{line-height:calc(1.65em + 8px)}}
 
   @media print{
     .bar{display:none}
@@ -1212,9 +1215,9 @@
     section.geschmack .text .t1{width:max-content;max-width:none}
     section.geschmack .text .t1 .s{white-space:nowrap}
   }
-  /* T112: Newsletter-Überschrift ab 768px ein Satz je Zeile, fester Umbruch nach jedem Satz.
-     Unter 768px fließt sie weiter frei. */
-  @media(min-width:768px){.nl .kopf h2 .s{display:block}}
+  /* T112, T198 Punkt 16: Newsletter-Überschrift ein Satz je Zeile, fester Umbruch nach jedem
+     Satz — seit T198 auf jeder Breite, also auch unter 768px. */
+  .nl .kopf h2 .s{display:block}
   /* T113: Die Mengenangabe bricht nie um; das nowrap steht in der Spaltenregel. Wird es unter 768px
      zu eng, gibt der Zutatenname nach — overflow-wrap:anywhere senkt seine Mindestbreite, sodass die
      Tabelle den Namen bricht statt die Menge. Greift nur, wenn es ohne Bruch nicht mehr passt. Die
@@ -1474,13 +1477,13 @@
   </div>
 </section>
 
-<!-- 3 WELT: Es gibt ziemlich viele Arten, einen guten Abend zu verbringen. -->
+<!-- 3 WELT: Es gibt viele Arten, einen guten Abend zu verbringen. -->
 <!-- Bildregel dieser Sektion: Menschen sind erlaubt, aber niemand schaut in die Kamera, niemand posiert,
      keine Gruppe lacht für das Bild. Dokumentiert, nicht gestellt. Kein Bild ohne echten Ort in der Bildunterschrift.
      Die vier Motive hier sind Testmaterial und gehen nicht live. -->
 <section class="welt col" id="abendwelt">
   <p class="label">Danach</p>
-  <h2>Es gibt ziemlich viele Arten, einen guten Abend zu verbringen.</h2>
+  <h2>Es gibt viele Arten,<br>einen guten Abend zu verbringen.</h2>
   <div class="grid g12">
     <figure class="reveal"><div class="photo" style="--focus:50% 40%"><img src="uploads/mit_familie.webp" width="1200" height="1600" alt="Heroldsbach, Parkplatz bei tiefer Sonne, jemand schiebt einen Kinderwagen" decoding="async" loading="lazy"></div><p class="cap"><span class="t">Heroldsbach <span class="dot">·</span> 18:01</span><span>Zurück zum Auto, die Sonne noch da.</span></p></figure>
     <figure class="reveal"><div class="photo" style="--focus:65% 45%"><img src="img/konzert.webp" width="2000" height="1500" alt="Erlangen, 17:33 — Publikum vor der Bühne, alle kennen den Text" decoding="async" loading="lazy"></div><p class="cap"><span class="t">Erlangen <span class="dot">·</span> 17:33</span><span>Alle kennen den Text.</span></p></figure>
@@ -1501,11 +1504,10 @@
       <!-- T130: Kakao, Vanille und Löffel. Das Bild ist 3:2; die Kachel nimmt dieses Maß an (CSS .geschmack). -->
       <div class="photo reveal" style="--focus:50% 50%"><img src="img/ZubereitungNeu.webp" width="1536" height="1024" alt="Kakaopulver, Vanilleschote und Edelstahl-Löffel mit Gravur 6 g" decoding="async" loading="lazy"></div>
       <div class="text">
-        <h2>Kakao und echte Vanille.</h2>
+        <h2>Kakao und<br>echte Vanille.</h2>
         <p class="lead t1"><span class="s">Die Formel war uns wichtig.</span> <span class="s">Schmecken musste es trotzdem.</span></p>
       </div>
     </div>
-    <p class="cap"><span class="t"><span class="ph">[Ort]</span> <span class="dot">·</span> <span class="ph">[Zeit]</span></span></p>
   </figure>
 </section>
 
@@ -1514,7 +1516,7 @@
   <div class="kopf">
   <p class="label">Formel</p>
   <h2>Sechs Gramm. Ziemlich viel Arbeit.</h2>
-  <p class="lead">Wir haben uns über zwei verschiedene Formen von Magnesium unterhalten. Über die Herkunft des <span class="wort">L-Theanins</span>. Und ziemlich lange über den Geschmack von Reishi.</p>
+  <p class="lead">Wir haben uns über zwei verschiedene Formen von Magnesium unterhalten. Über die Herkunft des <span class="wort">L-Theanins</span>. Und lange über den Geschmack von Reishi.</p>
   <p class="credit">Formuliert mit <a class="link" href="was-drin-ist.html#formuliert">Christian Baker</a>, Profound Formulas, Barcelona.</p>
   </div>
   <div class="daten">

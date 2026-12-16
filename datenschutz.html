@@ -571,6 +571,9 @@
   footer a{display:inline-block;transition:opacity .3s var(--ease)}
   footer a:hover{opacity:.55}
   footer .disc{color:var(--ink-soft);margin-top:14px;font-size:13px;line-height:1.55}
+  /* T198 Punkt 17: Unter 768px stehen die Zeilen im Footer 8px weiter auseinander. 14.5px mal 1.65
+     sind 23.925px Zeilenhöhe, dazu kommen 8px. Inhalt und Reihenfolge bleiben unverändert. */
+  @media(max-width:767px){footer .col > div{line-height:calc(1.65em + 8px)}}
 
   @media print{
     .bar{display:none}

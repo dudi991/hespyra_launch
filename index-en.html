@@ -928,6 +928,9 @@
   footer a{display:inline-block;transition:opacity .3s var(--ease)}
   footer a:hover{opacity:.55}
   footer .disc{color:var(--ink-soft);margin-top:14px;font-size:13px;line-height:1.55}
+  /* T198 Punkt 17: Unter 768px stehen die Zeilen im Footer 8px weiter auseinander. 14.5px mal 1.65
+     sind 23.925px Zeilenhöhe, dazu kommen 8px. Inhalt und Reihenfolge bleiben unverändert. */
+  @media(max-width:767px){footer .col > div{line-height:calc(1.65em + 8px)}}
 
   @media print{
     .bar{display:none}
@@ -1218,9 +1221,9 @@
     section.geschmack .text .t1{width:max-content;max-width:none}
     section.geschmack .text .t1 .s{white-space:nowrap}
   }
-  /* T112: Newsletter-Überschrift ab 768px ein Satz je Zeile, fester Umbruch nach jedem Satz.
-     Unter 768px fließt sie weiter frei. */
-  @media(min-width:768px){.nl .kopf h2 .s{display:block}}
+  /* T112, T198 Punkt 16: Newsletter-Überschrift ein Satz je Zeile, fester Umbruch nach jedem
+     Satz — seit T198 auf jeder Breite, also auch unter 768px. */
+  .nl .kopf h2 .s{display:block}
   /* T113: Die Mengenangabe bricht nie um; das nowrap steht in der Spaltenregel. Wird es unter 768px
      zu eng, gibt der Zutatenname nach — overflow-wrap:anywhere senkt seine Mindestbreite, sodass die
      Tabelle den Namen bricht statt die Menge. Greift nur, wenn es ohne Bruch nicht mehr passt. Die
@@ -1439,7 +1442,7 @@
         <input type="email" name="email" autocomplete="email" required placeholder="Email" aria-label="Email">
         <button type="submit">Let me know</button>
       </form>
-      <p class="fine">We&#8217;ll write when it&#8217;s ready. After that, about once a month. Unsubscribe anytime, details in the <a class="link" href="datenschutz-en.html">privacy policy</a>.</p>
+      <p class="fine">We&#8217;ll write when it&#8217;s ready. After that, about once a month. Unsubscribe anytime. Details in the <a class="link" href="datenschutz-en.html">privacy policy</a>.</p>
     </div>
   </div>
   <!-- Bildunterschrift bis zum echten Foto auskommentiert (ein Render hat keinen Ort und keine Uhrzeit).
@@ -1464,7 +1467,7 @@
       <p class="label">Preparation</p>
       <h2>One scoop. That’s it.</h2>
       <!-- Zeit mit Muster nachmessen -->
-      <p class="lead minute"><span class="s">Takes a minute.</span> <span class="s">We haven’t timed ourselves.</span></p>
+      <p class="lead minute"><span class="s">One minute.</span> <span class="s">We haven’t tried faster.</span></p>
       <p class="lead mischung"><span class="z">With water, light and earthy.</span><span class="z">With milk or oat drink, round and soft.</span><span class="z">Opinion in the house is divided.</span></p>
       <!-- Wortlaut rechtlich offen (Glycin) -->
       <p class="lead zusatz">No added sugar, no sweeteners.</p>
@@ -1479,13 +1482,13 @@
   </div>
 </section>
 
-<!-- 3 WELT: Es gibt ziemlich viele Arten, einen guten Abend zu verbringen. -->
+<!-- 3 WELT: Es gibt viele Arten, einen guten Abend zu verbringen. -->
 <!-- Bildregel dieser Sektion: Menschen sind erlaubt, aber niemand schaut in die Kamera, niemand posiert,
      keine Gruppe lacht für das Bild. Dokumentiert, nicht gestellt. Kein Bild ohne echten Ort in der Bildunterschrift.
      Die vier Motive hier sind Testmaterial und gehen nicht live. -->
 <section class="welt col" id="abendwelt">
-  <p class="label">After</p>
-  <h2>There are quite a few ways to spend a good evening.</h2>
+  <p class="label">Afterwards</p>
+  <h2>There are plenty of ways<br>to spend a good evening.</h2>
   <div class="grid g12">
     <figure class="reveal"><div class="photo" style="--focus:50% 40%"><img src="uploads/mit_familie.webp" width="1200" height="1600" alt="Heroldsbach, car park in low sun, someone pushing a pram" decoding="async" loading="lazy"></div><p class="cap"><span class="t">Heroldsbach <span class="dot">·</span> 18:01</span><span>Back to the car, sun still up.</span></p></figure>
     <figure class="reveal"><div class="photo" style="--focus:65% 45%"><img src="img/konzert.webp" width="2000" height="1500" alt="Erlangen, 17:33 — crowd in front of the stage, everyone knows the words" decoding="async" loading="lazy"></div><p class="cap"><span class="t">Erlangen <span class="dot">·</span> 17:33</span><span>Everyone knows the words.</span></p></figure>
@@ -1497,7 +1500,7 @@
 <!-- 3b SCHLUSSSATZ: eigene Section auf Bildschirmmaß (T8), Satz aus der Abendwelt hierher verschoben -->
 <section class="schluss col">
   <!-- D9: Paul -->
-  <p class="meinung"><span>We have no opinion</span><span>on which is the right one.</span><span>About the moment before,</span><span>we do.</span></p>
+  <p class="meinung"><span>We have no opinion</span><span>on which is the right one.</span><span>On the moment before,</span><span>we do.</span></p>
 </section>
 
 <!-- 4 GESCHMACK -->
@@ -1511,7 +1514,6 @@
         <p class="lead t1"><span class="s">The formula mattered.</span> <span class="s">It still had to taste good.</span></p>
       </div>
     </div>
-    <p class="cap"><span class="t"><span class="ph">[place]</span> <span class="dot">·</span> <span class="ph">[time]</span></span></p>
   </figure>
 </section>
 
@@ -1560,7 +1562,7 @@
            T144: Bis dahin führt der Knopf auf die Verkaufsseite statt in einen Warenkorb; die
            Anmeldung steht nur noch dort. Die Kennung bleibt cartbtn, daran hängt das
            Umami-Ereignis bestellen_click. -->
-      <a class="btn rand zum-kakao" id="cartbtn" href="kakao-en.html">To the cocoa <span class="arw">→</span></a>
+      <a class="btn rand zum-kakao" id="cartbtn" href="kakao-en.html">See the tin <span class="arw">→</span></a>
       <p class="small soft nb">No subscription. Reorder whenever you like.</p>
       <!-- T141: Kicker über dem Löffelbild, im Stil der Verkaufsseiten. Der Abstand, der bisher über
            der figure stand, steht jetzt über ihm; zum Bild bleiben die 20px, die jeder Kicker der
@@ -1568,7 +1570,7 @@
       <p class="label dazu">Goes with</p>
       <figure class="loeffel reveal"><a href="loeffel-en.html"><div class="photo"><img src="img/scoop-6g-papier.webp" width="1448" height="1086" alt="Brushed stainless steel scoop, engraved 6 g at the end of the handle" decoding="async" loading="lazy"></div><p class="cap"><span class="t">Scoop <span class="dot">·</span> Stainless steel, brushed <span class="ph">[finish to be confirmed]</span></span></p></a></figure>
       <!-- später: Kaufen, wie Hauptbutton -->
-      <a class="btn rand zum-loeffel" href="loeffel-en.html">To the scoop <span class="arw">→</span></a>
+      <a class="btn rand zum-loeffel" href="loeffel-en.html">See the scoop <span class="arw">→</span></a>
     </div>
   </div>
 </section>
@@ -1585,7 +1587,7 @@
     </details>
     <details>
       <summary>Does it make you sleepy? <span class="plus">+</span></summary>
-      <p class="answer">HESPYRA is not a sleep aid and contains no melatonin. It is made for the start of your own evening, not for its end.</p>
+      <p class="answer">HESPYRA is not a sleep aid and contains no melatonin. It’s made for the start of your own evening, not the end of it.</p>
     </details>
     <details>
       <summary>Who is it for? <span class="plus">+</span></summary>
@@ -1641,7 +1643,7 @@
       <a href="journal-ortszeit-en.html#forchheim-2113"><h3 class="ttl">Forchheim <span class="dot">·</span> 21:13</h3></a>
     </div>
   </div>
-  <div class="links"><a class="link" href="journal-en.html">To the journal</a></div>
+  <div class="links"><a class="link" href="journal-en.html">Read the journal</a></div>
   <div class="schluss">
     <p class="schluss-zeit"><span class="sc-zeitteil">It’s <span id="sc-zeit">--<span class="dp">:</span>--</span>.</span> <span id="sc-satz">You’ve still got an evening.</span></p>
   </div>
@@ -1664,7 +1666,7 @@
     <input type="email" name="email" autocomplete="email" required placeholder="Email" aria-label="Email">
     <button type="submit">Sign up</button>
   </form>
-  <p class="fine">Unsubscribe anytime, details in the <a class="link" href="datenschutz-en.html">privacy policy</a>.</p>
+  <p class="fine">Unsubscribe anytime. Details in the <a class="link" href="datenschutz-en.html">privacy policy</a>.</p>
   </div>
 </section>
 

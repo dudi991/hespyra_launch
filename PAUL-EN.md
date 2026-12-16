@@ -443,3 +443,27 @@ Die übrigen neuen Zeilen:
 Rohfassung online, native pass ausstehend:
 - „Die letzte Runde“ / „Last Orders“ (Abendkultur, 27.09.2026) — Quelle journal-src/letzte-runde-en.md.
 - „November“ (Beobachtungen) — Quelle journal-src/november-en.md.
+
+Neue EN-Sätze T198 (aus dem Design-Audit, Arbeitsfassung, bitte prüfen):
+– index-en.html, Zubereitung: „One minute. We haven’t tried faster." Vorher „Takes a minute. We
+  haven’t timed ourselves." Zwei Sätze wie bisher, jeder in seinem eigenen .s-Span.
+– index-en.html, Bestellbereich: „See the tin →" statt „To the cocoa →". loeffel-en.html nennt
+  denselben Weg im Fließtext jetzt „See the tin" statt „To the tin" (dort ohne Pfeil, wie bisher).
+– index-en.html und kakao-en.html: „See the scoop" statt „To the scoop" (Startseite mit Pfeil,
+  Kakaoseite ohne — die Pfeile bleiben, wo sie stehen).
+– Alle EN-Seiten, Weg zurück ins Journal: „Read the journal" statt „To the journal". Das „←" der
+  Artikel- und Rubrikseiten bleibt davor stehen.
+– index-en.html, Schlusssatz: „On the moment before, we do." Vorher „About the moment before, we
+  do." Die vier festen Zeilen bleiben.
+– index-en.html, Kicker über der Abendwelt: „Afterwards" statt „After".
+– index-en.html, FAQ zum Einschlafen: „It’s made for the start of your own evening, not the end of
+  it." Vorher „It is made for the start of your own evening, not for its end."
+– index-en.html, Abendwelt-Überschrift: „There are plenty of ways to spend a good evening." mit
+  festem Umbruch nach „ways". Vorher „There are quite a few ways to spend a good evening."
+– kakao-en.html, Satz unter dem Knopf: „If you like it sweeter, sweeten it yourself." Vorher „If you
+  like it sweeter, add your own." Die Sätze davor bleiben.
+– journal-en.html, Zufallslink: „Read something. →" statt „Read anything. →".
+– Alle EN-Seiten, Kleingedrucktes am Newsletter: „Unsubscribe anytime. Details in the privacy
+  policy." Statt des Kommas steht jetzt ein Punkt, der Rest der Zeile bleibt.
+– kakao-en.html und loeffel-en.html, Knopf vor Launch: „Let me know when it’s ready →" ohne Punkt
+  vor dem Pfeil, wie auf der Startseite.

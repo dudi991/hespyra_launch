@@ -576,6 +576,9 @@
   footer a{display:inline-block;transition:opacity .3s var(--ease)}
   footer a:hover{opacity:.55}
   footer .disc{color:var(--ink-soft);margin-top:14px;font-size:13px;line-height:1.55}
+  /* T198 Punkt 17: Unter 768px stehen die Zeilen im Footer 8px weiter auseinander. 14.5px mal 1.65
+     sind 23.925px Zeilenhöhe, dazu kommen 8px. Inhalt und Reihenfolge bleiben unverändert. */
+  @media(max-width:767px){footer .col > div{line-height:calc(1.65em + 8px)}}
 
   @media print{
     .bar{display:none}
@@ -732,9 +735,9 @@
     .bar .menu > a:first-child:hover{background:var(--ink);color:var(--paper)}
   }
   */
-  /* T112: Newsletter-Überschrift ab 768px ein Satz je Zeile, fester Umbruch nach jedem Satz.
-     Unter 768px fließt sie weiter frei. */
-  @media(min-width:768px){.nl .kopf h2 .s{display:block}}
+  /* T112, T198 Punkt 16: Newsletter-Überschrift ein Satz je Zeile, fester Umbruch nach jedem
+     Satz — seit T198 auf jeder Breite, also auch unter 768px. */
+  .nl .kopf h2 .s{display:block}
   /* T168: Untergrenze für kleine Schrift auf den Journal-Seiten. Ein Wert, eine Regel: --klein ist ab
      768px 12,5px und darunter 13px. Der Block steht am Ende des Stylesheets, damit er die einzelnen
      Größen der Labels, Meta- und Mono-Zeilen überschreibt, ohne dass jede dieser Regeln angefasst wird.
@@ -899,7 +902,7 @@
   <div class="ende">
     <p class="label">Read on</p>
     <p class="ttl"><a href="artikel-2114-mail-en.html">The 21:14 email <span class="arw">→</span></a></p>
-    <p class="zurueck"><a class="link" href="journal-en.html">← To the journal</a></p>
+    <p class="zurueck"><a class="link" href="journal-en.html">← Read the journal</a></p>
   </div>
 </article>
 
@@ -927,7 +930,7 @@
     <input type="email" name="email" autocomplete="email" required placeholder="Email" aria-label="Email">
     <button type="submit">Sign up</button>
   </form>
-  <p class="fine">Unsubscribe anytime, details in the <a class="link" href="datenschutz-en.html">privacy policy</a>.</p>
+  <p class="fine">Unsubscribe anytime. Details in the <a class="link" href="datenschutz-en.html">privacy policy</a>.</p>
   </div>
 </section>
 

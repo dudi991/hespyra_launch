@@ -4,8 +4,8 @@ Beim Einbau von Preis, Warenkorb und Checkout bleibt unverändert:
   Verkaufsseiten („Zum Kakao", „Zum Löffel"). 1px Rand in Tinte, transparenter Grund, sonst wie der
   gefüllte Knopf. Sonst nirgends.
 – kein Rabatt fürs Newsletter-Anmelden, kein Popup, kein Overlay
-– Farben: paper #fbfbf9, ink #14140f, hairline #dedcd4, navy #141F33, Safran #C24F16 nur als Punkt
-  (Trennpunkt und, seit T154, Jetzt-Punkt — siehe unten)
+– Farben: paper #fbfbf9, ink #14140f, hairline #dedcd4, navy #141F33, Safran #C24F16 im Punkt
+  (Trennpunkt und, seit T154, Jetzt-Punkt) und in Links — siehe unten
 – Ortszeit, Schlusszeile, Wahrheit-Band, Reihenfolge der Abschnitte
 – Mono nur für Zeit, Menge, Preis, Charge
 – Kauf-Knopf auf den Verkaufsseiten: „In den Warenkorb", sonst nichts
@@ -27,6 +27,13 @@ Zum Launch zurück auf „In den Warenkorb"; der Rückweg steht als Kommentar im
 Geschmacksgarantie: Bedingungen vor Launch festlegen und rechtlich prüfen.
 
 Löffel: Edelstahl, Gravur „6 g", kein Logo. Produktbilder zeigen den echten Löffel.
+
+Schriften (T198): Plex Sans spricht für das Produkt, Newsreader für Abend und Journal, Plex Mono
+für Messbares.
+
+Stempel (T198): Ort · Uhrzeit steht nur unter echten Situationen. Freisteller bleiben ohne
+Unterschrift. Deshalb trägt das Bild zu „Kakao und echte Vanille." auf der Startseite seit T198
+keine vorbereitete Unterschrift mehr.
 
 Änderungen daran nur mit ausdrücklicher Anweisung „Launch-Regel ändern".
 
@@ -55,8 +62,10 @@ Safranpunkt (T154, T155): Der Punkt in Safran #C24F16 bedeutet auf der ganzen We
 steht zwischen Ort und Uhrzeit in der Kopfzeile und in den Bildunterschriften der Momente. In der
 Sprechzeit (18:00–20:59 Uhr, Europe/Berlin, nicht die Uhr des Besuchers) färbt sich der Trennpunkt
 zwischen E-Mail und Telefonnummer im Footer safran. Außerhalb der Sprechzeit bleibt er grau. Es gibt
-keinen zusätzlichen Punkt. Safran wird für nichts anderes benutzt: kein Hinweis, kein Knopf, keine
-Fläche.
+keinen zusätzlichen Punkt.
+
+Safran (T198): Safran steht im Punkt und färbt Links beim Überfahren und bei Tastaturfokus. Sonst
+wird Safran nicht benutzt: kein Hinweis, kein Knopf, keine Fläche.
 
 Projektpfad (T154): 404.html trägt <base href="/hespyra_launch/">. Der Server liefert die Datei unter
 jeder falschen Adresse aus, auch aus Unterordnern — relative Pfade zeigten dann ins Leere. Beim Umzug

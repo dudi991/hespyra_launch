@@ -576,6 +576,9 @@
   footer a{display:inline-block;transition:opacity .3s var(--ease)}
   footer a:hover{opacity:.55}
   footer .disc{color:var(--ink-soft);margin-top:14px;font-size:13px;line-height:1.55}
+  /* T198 Punkt 17: Unter 768px stehen die Zeilen im Footer 8px weiter auseinander. 14.5px mal 1.65
+     sind 23.925px Zeilenhöhe, dazu kommen 8px. Inhalt und Reihenfolge bleiben unverändert. */
+  @media(max-width:767px){footer .col > div{line-height:calc(1.65em + 8px)}}
 
   @media print{
     .bar{display:none}
@@ -745,9 +748,9 @@
     .bar .menu > a:first-child:hover{background:var(--ink);color:var(--paper)}
   }
   */
-  /* T112: Newsletter-Überschrift ab 768px ein Satz je Zeile, fester Umbruch nach jedem Satz.
-     Unter 768px fließt sie weiter frei. */
-  @media(min-width:768px){.nl .kopf h2 .s{display:block}}
+  /* T112, T198 Punkt 16: Newsletter-Überschrift ein Satz je Zeile, fester Umbruch nach jedem
+     Satz — seit T198 auf jeder Breite, also auch unter 768px. */
+  .nl .kopf h2 .s{display:block}
   /* T113: Die Mengenangabe bricht nie um, auch „78 mg elementar" nicht; das nowrap steht in der
      Spaltenregel. Wird es unter 768px zu eng, gibt der Zutatenname nach — overflow-wrap:anywhere
      senkt seine Mindestbreite, sodass die Tabelle den Namen bricht statt die Menge. Greift nur,
@@ -947,7 +950,7 @@
     <p class="grundpreis">incl. VAT, plus shipping</p>
     <!-- T94: derselbe vorläufige Knopf wie im Bestellen-Abschnitt der Startseite — er führt zum
          Newsletter, nicht in einen Warenkorb. -->
-    <button type="button" class="btn solid vorlaunch" id="cartbtn" aria-expanded="false" aria-controls="startmail">Let me know when it’s ready. <span class="arw">→</span></button>
+    <button type="button" class="btn solid vorlaunch" id="cartbtn" aria-expanded="false" aria-controls="startmail">Let me know when it’s ready <span class="arw">→</span></button>
     <!-- T123/T124 Startmail: Der Knopf springt nicht zum Newsletter, sondern klappt dieses Feld auf.
          Es trägt in dieselbe Liste ein wie das Newsletter-Formular weiter unten — eine Liste, ein
          Kennzeichen, eine Abmeldung. -->
@@ -956,12 +959,12 @@
         <input type="email" name="email" autocomplete="email" required placeholder="Email" aria-label="Email">
         <button type="submit">Let me know</button>
       </form>
-      <p class="fine">We’ll write when it’s ready. After that, about once a month. Unsubscribe anytime, details in the <a class="link" href="datenschutz-en.html">privacy policy</a>.</p>
+      <p class="fine">We’ll write when it’s ready. After that, about once a month. Unsubscribe anytime. Details in the <a class="link" href="datenschutz-en.html">privacy policy</a>.</p>
     </div>
     <!-- Versand und Lieferzeit – offen -->
     <!-- T135: gedämpfte Zeile unter dem Knopf, im Stil von „Kein Abo. …" auf der Kakaoseite. Der
          Verweis steht in derselben Zeile und nimmt ihre Größe und Farbe an. -->
-    <p class="small soft nb">Goes with: Cocoa with real vanilla. <a class="link" href="kakao-en.html">To the tin</a></p>
+    <p class="small soft nb">Goes with: Cocoa with real vanilla. <a class="link" href="kakao-en.html">See the tin</a></p>
   </div>
 </section>
 
@@ -981,7 +984,7 @@
     <input type="email" name="email" autocomplete="email" required placeholder="Email" aria-label="Email">
     <button type="submit">Sign up</button>
   </form>
-  <p class="fine">Unsubscribe anytime, details in the <a class="link" href="datenschutz-en.html">privacy policy</a>.</p>
+  <p class="fine">Unsubscribe anytime. Details in the <a class="link" href="datenschutz-en.html">privacy policy</a>.</p>
   </div>
 </section>
 

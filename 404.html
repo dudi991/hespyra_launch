@@ -202,7 +202,9 @@
     background:var(--ink);transform:scaleX(0);transform-origin:left;
     transition:transform .35s var(--ease),opacity .35s var(--ease)}
   nav li a:hover::after{transform:scaleX(1)}
-  nav .shop{font-weight:500}
+  /* T204: „Bestellen" steht in derselben Schriftstärke wie die übrigen Einträge der Kopfzeile —
+     auch im mobilen Menü und in der abendlichen Navy-Fassung (T200), die nur Farben setzt. Die
+     eigene Stärke 500 ist weg; die feine Linie darunter bleibt dauerhaft sichtbar. */
   nav .shop::after{transform:scaleX(1)}
   .lang{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;color:var(--ink-soft)}
   nav li .lang{margin-left:6px}

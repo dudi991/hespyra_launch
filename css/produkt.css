@@ -84,11 +84,11 @@
    die h1-Stufe ist für die volle Seitenbreite gemacht. */
 .pdp .kauf h1{font-size:clamp(30px,4.2vw,52px);line-height:1.06;letter-spacing:-.03em}
 .pdp .kauf h1 + .lead{margin-top:18px}
-/* T183: Unter der h1 stehen die beiden Geschmackszeilen, je eine Zeile (.z wie im Block Geschmack).
-   Hinter dem Kauf folgen die drei Zeilen, die sagen, was der Kakao ist und was dabeiliegt: erst mit
-   Abstand zum Abo-Satz, dann eng untereinander. */
+/* T183/T204: Unter der h1 stehen die beiden Geschmackszeilen, je eine Zeile (.z wie im Block
+   Geschmack). Sie sind das erste von drei Zeilenpaaren und stehen allein im Zeilenabstand der
+   Schrift — der zusätzliche halbe Zeilenabstand, den sie unter 768px trugen, ist seit T204 weg:
+   die drei Paare stehen auf jeder Breite gleich. */
 .pdp .kauf .mischung .z{display:block}
-@media(max-width:767px){.pdp .kauf .mischung .z + .z{margin-top:.5em}}
 /* T202/T203: Der Satz zum Zuckerverzicht steht oben in der Kaufbox, zwischen den Geschmackszeilen
    und „Für den Anfang des Abends.". Seit T203 steht er in derselben Schrift wie dieser Satz: Größe,
    Farbe, Zeilenhöhe und Abstand kommen aus .lead und .pdp .kauf .nachkauf, auf jeder Breite. Unter
@@ -96,23 +96,30 @@
    Sätze. Hier bleibt allein die Silbentrennung: .lead trägt sonst hyphens:auto, und getrennt werden
    soll in diesem Satz nichts (T194). */
 .pdp .kauf .zucker{hyphens:manual}
-/* T187/T189/T195/T202: „Für den Anfang des Abends." steht über den beiden Mono-Zeilen zu Dose und
-   Messlöffel — auf jeder Breite dieselbe Stelle, dieselbe Schrift (16px, Tinte geerbt) und derselbe
-   Abstand (10px). Die Sonderreihenfolge aus T187 ist weg: unter 768px war die Kaufspalte dafür eine
-   Flexspalte, und zwei order-Werte hängten den Satz und die Mono-Zeile zum Löffel hinter die kleinen
-   Hinweise. Jetzt gilt überall die Quellreihenfolge. Unter dem Knopf stehen seit T202 nur noch die
-   beiden kleinen Hinweise zu Garantie und Abo.
+/* T187/T189/T195/T202/T204: Zwischen h1 und Haarlinie stehen sechs Zeilen als drei Paare: die beiden
+   Geschmackszeilen, dann der Satz zum Zucker mit „Für den Anfang des Abends." (beide 16px, Tinte
+   geerbt), dann die beiden Mono-Zeilen zu Dose und Messlöffel. Zwischen den Paaren 18px, innerhalb
+   eines Paares 4px zusätzlich zum Zeilenabstand — auf jeder Breite dieselben Werte. Den Abstand vor
+   dem zweiten Paar trägt die erste .nachkauf-Zeile, den vor dem dritten die Regel .nachkauf + .spez;
+   die 16px von .pdp .kauf .spez bleiben für die einzelne Spez-Zeile der Löffelseiten stehen.
+   Die Sonderreihenfolge aus T187 ist weg: unter 768px war die Kaufspalte dafür eine Flexspalte, und
+   zwei order-Werte hängten den Satz und die Mono-Zeile zum Löffel hinter die kleinen Hinweise. Jetzt
+   gilt überall die Quellreihenfolge. Unter dem Knopf stehen seit T202 nur noch die beiden kleinen
+   Hinweise zu Garantie und Abo.
    Die Regel .lead + .lead (T183) ist seit T187 fort: die beiden Absätze, die sie trennte, stehen
    nicht mehr nebeneinander. */
-.pdp .kauf .nachkauf{margin-top:10px;font-size:16px}
+.pdp .kauf .nachkauf{margin-top:18px;font-size:16px}
+.pdp .kauf .nachkauf + .nachkauf{margin-top:4px}
 .pdp .kauf .spez{font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.5;
   letter-spacing:.01em;font-variant-numeric:tabular-nums;color:var(--ink-soft);margin:16px 0 0}
-/* T160/T202: Folgt eine zweite Spez-Zeile, steht sie eng unter der ersten — dasselbe Zeilenpaar wie
-   bei zwei .nb-Zeilen (T126). Auf der Kakaoseite ist das die Zeile zum Messlöffel. Der Verweis auf
-   die Löffelseite steht seit T202 nicht mehr in ihr, sondern als Satz im Block „Dazu" — darum sind
-   die beiden Regeln für einen Link in der Spez-Zeile hier weg.
-   Auf den Löffelseiten steht nur eine Spez-Zeile, dort greift die Regel nicht. */
-.pdp .kauf .spez + .spez{margin-top:8px}
+/* T160/T202/T204: Folgt eine zweite Spez-Zeile, steht sie eng unter der ersten — seit T204 mit 4px
+   wie die beiden Sätze des zweiten Paares, nicht mehr mit den 8px eines .nb-Zeilenpaares (T126). Auf
+   der Kakaoseite ist das die Zeile zum Messlöffel. Der Verweis auf die Löffelseite steht seit T202
+   nicht mehr in ihr, sondern als Satz im Block „Dazu" — darum sind die beiden Regeln für einen Link
+   in der Spez-Zeile hier weg.
+   Auf den Löffelseiten steht nur eine Spez-Zeile, dort greifen beide Regeln nicht. */
+.pdp .kauf .nachkauf + .spez{margin-top:18px}
+.pdp .kauf .spez + .spez{margin-top:4px}
 .pdp .kauf .hair{border:0;border-top:1px solid var(--hair);margin:clamp(28px,3vw,36px) 0 0}
 /* Mengenwahl: Beschriftung links, − Zahl + rechts. Die Zahl steht in einem <input name="menge">,
    damit ein Warenkorb sie später unverändert auslesen kann. */

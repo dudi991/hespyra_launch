@@ -467,3 +467,12 @@ Neue EN-Sätze T198 (aus dem Design-Audit, Arbeitsfassung, bitte prüfen):
   policy." Statt des Kommas steht jetzt ein Punkt, der Rest der Zeile bleibt.
 – kakao-en.html und loeffel-en.html, Knopf vor Launch: „Let me know when it’s ready →" ohne Punkt
   vor dem Pfeil, wie auf der Startseite.
+
+Neue EN-Sätze T200 (Arbeitsfassung, bitte prüfen):
+– index-en.html, Bestellbereich, nur dienstags: „Tuesday · 19:30 – Today, for example." (DE
+  „Dienstag · 19:30 – Heute zum Beispiel."). Die Uhrzeit ist die des Besuchers und läuft mit; an
+  allen anderen Tagen steht die Zeile nicht da.
+– journal-en.html, Zeile unter dem Zufallslink: Muster „Wednesday, 16 December · Sunset in
+  Forchheim 16:15" (DE „Mittwoch, 16. Dezember · Sonnenuntergang in Forchheim 16:15"). Sie ersetzt
+  „Latest · 27 September, 18:00" und wird täglich neu gerechnet. Wochentag und Monat stehen
+  ausgeschrieben, der Tag ohne Ordnungszahl.

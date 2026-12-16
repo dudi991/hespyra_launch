@@ -58,6 +58,10 @@ beim Überfahren, rechts die Navigation mit „Journal", „Was drin ist", „Be
 Trennlinie unter der Kopfzeile erscheint erst beim Scrollen. „Fragen" steht nur im Footer.
 „Bestellen" führt auf die Verkaufsseite (kakao.html), nicht auf einen Abschnitt der Startseite.
 
+Kopfzeile am Abend (T200): Von 18:00 bis 04:59 Uhr steht die Kopfzeile in Navy. Die Uhrzeit ist
+die des Besuchers. Leiste #141F33, Schrift #eef1f6, der gedämpfte Ton #93a0ba; der Safranpunkt
+bleibt, Hover und Fokus bleiben Safran. Ohne JavaScript bleibt die helle Fassung.
+
 Safranpunkt (T154, T155): Der Punkt in Safran #C24F16 bedeutet auf der ganzen Website „jetzt". Er
 steht zwischen Ort und Uhrzeit in der Kopfzeile und in den Bildunterschriften der Momente. In der
 Sprechzeit (18:00–20:59 Uhr, Europe/Berlin, nicht die Uhr des Besuchers) färbt sich der Trennpunkt

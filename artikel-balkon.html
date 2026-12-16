@@ -9,7 +9,7 @@
      Samsung Internet) sollen sie darum in Ruhe lassen; eigene Dunkel-Stile gibt es nicht. -->
 <meta name="color-scheme" content="only light">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" id="fav" href="img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="img/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Es gibt Balkone, auf die passt ein Stuhl.">
 <meta property="og:title" content="Drei Quadratmeter · HESPYRA Journal">
@@ -25,6 +25,34 @@
 <link rel="alternate" hreflang="x-default" href="artikel-balkon.html">
 <script>
   document.documentElement.className+=' js';
+  /* T200 Punkt 1: Von 18:00 bis 04:59 Uhr nach der Uhr des Besuchers steht die Kopfzeile in Navy.
+     Die Klasse abend steht am <html> und wird hier im Kopf gesetzt, vor dem ersten Zeichnen — so
+     blitzt die helle Fassung nicht auf. Ohne JavaScript bleibt sie hell. Geprüft wird beim Laden
+     und danach einmal pro Minute. Mit der Kopfzeile wechseln theme-color und das Favicon.
+     window.hespyraUhr stand bis T200 am Seitenende (T154). Sie steht jetzt hier, weil der Kopf sie
+     zuerst braucht, und es gibt weiter nur eine Stelle, die ?uhr=HH:MM kennt. */
+  // ?uhr=HH:MM geht immer vor (Testhilfe). Sonst: berlin=true die deutsche Zeit, sonst die des Besuchers.
+  window.hespyraUhr=function(berlin){
+    var q=/[?&]uhr=(\d{1,2})[:.](\d{2})/.exec(location.search);
+    if(q){var h=+q[1],m=+q[2];if(h>=0&&h<24&&m>=0&&m<60)return [h,m];}
+    var d=new Date();
+    if(berlin){try{
+      var s=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit',hour12:false}).format(d).split(':');
+      return [+s[0],+s[1]];
+    }catch(e){}}
+    return [d.getHours(),d.getMinutes()];
+  };
+  window.hespyraAbend=function(){
+    var abend=(function(h){return h>=18||h<5})(window.hespyraUhr(false)[0]);
+    document.documentElement.classList.toggle('abend',abend);
+    var tc=document.querySelector('meta[name="theme-color"]');
+    if(tc)tc.setAttribute('content',abend?'#141F33':'#fbfbf9');
+    var fav=document.getElementById('fav');
+    if(fav){var ziel=abend?'img/favicon-dark.svg':'img/favicon.svg';
+      if(fav.getAttribute('href')!==ziel)fav.setAttribute('href',ziel);}
+  };
+  window.hespyraAbend();
+  setInterval(window.hespyraAbend,60000);
   (function(){
     document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-lang]');if(a){try{localStorage.setItem('hespyra-lang',a.getAttribute('data-lang'))}catch(err){}
       // T39: Abschnitt mitnehmen — die letzte Section mit id, deren Oberkante über scrollY + 1/3 Viewporthöhe liegt. Ohne Treffer bleibt der Link.
@@ -803,6 +831,33 @@
     .bar.kompakt.open nav li:first-child a{border-top:0}
     .bar.kompakt.open nav li .lang{margin-left:0;font-size:14px}
   }
+  /* ---------- T200 Punkt 1: Kopfzeile am Abend ---------- */
+  /* Von 18:00 bis 04:59 Uhr nach der Uhr des Besuchers steht die Kopfzeile in Navy. Die Klasse
+     abend setzt das Skript im Kopf der Seite, vor dem ersten Zeichnen; ohne JavaScript bleibt die
+     helle Fassung. Die Leiste trägt --dark, die Schrift #eef1f6, der gedämpfte Ton ist #93a0ba und
+     die Linie #33405c — dieselben vier Töne wie im Journal-Band. Die Links erben ihre Farbe von der
+     Leiste, darum stehen Hover und Fokus weiter auf Safran (Block weiter oben). Der Safranpunkt der
+     Ortszeit bleibt, die Fotovorschau auch. Der Block steht am Ende des Stylesheets, damit er die
+     früheren Werte gleicher Gewichtung überschreibt; die Unterstreichung der Navigation ist
+     absichtlich eine Stufe schwächer gewichtet als die Hover-Regel. */
+  .abend .bar{background:var(--dark);color:#eef1f6}
+  .abend a.ortszeit,.abend a.ortszeit:visited,.abend a.ortszeit:hover,.abend a.ortszeit:focus{color:#eef1f6}
+  .abend .ortszeit .satz{color:#93a0ba}
+  .abend a.ortszeit:hover .satz,.abend a.ortszeit:focus-visible .satz{color:#eef1f6}
+  .abend .bar .lang{color:#93a0ba}
+  .abend .bar .menu .dot{color:#93a0ba}
+  .abend .bar .menu button[aria-expanded="true"]{color:#93a0ba}
+  .abend nav li a::after{background:#eef1f6}
+  .abend .bar :focus-visible{outline-color:#eef1f6}
+  @media(max-width:859px){
+    .abend .bar.scrolled{border-bottom-color:#33405c}
+    .abend .bar.open nav ul{background:var(--dark);box-shadow:0 1px 0 #33405c}
+    .abend .bar.open nav li a{border-top-color:#33405c}
+  }
+  @media(min-width:860px){
+    .abend .bar.kompakt.open nav ul{background:var(--dark);box-shadow:0 1px 0 #33405c}
+    .abend .bar.kompakt.open nav li a{border-top-color:#33405c}
+  }
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="1ecf682b-8921-492c-9b42-71f46a9cae65"></script>
 </head>
@@ -957,7 +1012,8 @@
 <!-- T154: Der Safranpunkt #C24F16 bedeutet auf der ganzen Website „jetzt". Hier hängt er an der
      Abendsprechstunde. Die Zeit kommt aus Europe/Berlin, nicht von der Uhr des Besuchers — die
      Sprechstunde richtet sich nach uns, nicht nach seiner Zeitzone. Hier stehen außerdem die
-     Hilfsfunktionen für jede Uhrzeit der Seite, damit es nur eine Stelle gibt, die ?uhr=HH:MM kennt. -->
+     übrigen Hilfsfunktionen für jede Uhrzeit der Seite; window.hespyraUhr selbst steht seit T200 im
+     Kopf der Seite, weil die Kopfzeile am Abend sie vor dem ersten Zeichnen braucht. -->
 <script>
   (function(){
     var TAGE=[0,1,2,3,4,5,6];   // Wochentage der Sprechstunde, 0 = Sonntag. Voreinstellung: täglich.
@@ -965,17 +1021,8 @@
     var NOTIERT='Notiert.';
 
     function zahl(n){return n<10?'0'+n:''+n}
-    // ?uhr=HH:MM geht immer vor (Testhilfe). Sonst: berlin=true die deutsche Zeit, sonst die des Besuchers.
-    window.hespyraUhr=function(berlin){
-      var q=/[?&]uhr=(\d{1,2})[:.](\d{2})/.exec(location.search);
-      if(q){var h=+q[1],m=+q[2];if(h>=0&&h<24&&m>=0&&m<60)return [h,m];}
-      var d=new Date();
-      if(berlin){try{
-        var s=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit',hour12:false}).format(d).split(':');
-        return [+s[0],+s[1]];
-      }catch(e){}}
-      return [d.getHours(),d.getMinutes()];
-    };
+    // T200: window.hespyraUhr steht seit T200 im Kopf der Seite — die Kopfzeile am Abend braucht sie
+    // vor dem ersten Zeichnen. ?uhr=HH:MM kennt weiter nur diese eine Stelle.
     window.hespyraHHMM=function(berlin){var u=window.hespyraUhr(berlin);return zahl(u[0])+':'+zahl(u[1])};
     // Wochentag in Deutschland. Über das Datum in Berlin, nicht über die Zeitzone des Besuchers.
     function tag(){try{
@@ -1258,6 +1305,7 @@
     function pad(n){return String(n).padStart(2,'0')}
     // T163: Wochentag des Besuchers, 0 = Sonntag. Testhilfe ?tag=0..6 setzt ihn.
     function wtag(){var q=/[?&]tag=([0-6])(?!\d)/.exec(location.search);return q?+q[1]:new Date().getDay()}
+    window.hespyraWtag=wtag;   // T200: Die Dienstagszeile der Startseite nutzt denselben Wochentag und dasselbe ?tag=.
     // T163: Der Zeitteil wird neu gesetzt, der Knoten #sc-zeit bleibt derselbe — seine Mono-Ziffern
     // und der Doppelpunkt in .dp hängen an ihm.
     function zeitteil(vor,nach){

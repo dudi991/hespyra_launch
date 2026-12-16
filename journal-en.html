@@ -9,7 +9,7 @@
      Samsung Internet) sollen sie darum in Ruhe lassen; eigene Dunkel-Stile gibt es nicht. -->
 <meta name="color-scheme" content="only light">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" id="fav" href="img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="img/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Five sections about the evening: Observations, Evening Culture, 100 People. 100 Evenings., ORTSZEIT and Ventures.">
 <meta property="og:title" content="HESPYRA – For the moment before.">
@@ -25,6 +25,34 @@
 <link rel="alternate" hreflang="x-default" href="journal.html">
 <script>
   document.documentElement.className+=' js';
+  /* T200 Punkt 1: Von 18:00 bis 04:59 Uhr nach der Uhr des Besuchers steht die Kopfzeile in Navy.
+     Die Klasse abend steht am <html> und wird hier im Kopf gesetzt, vor dem ersten Zeichnen — so
+     blitzt die helle Fassung nicht auf. Ohne JavaScript bleibt sie hell. Geprüft wird beim Laden
+     und danach einmal pro Minute. Mit der Kopfzeile wechseln theme-color und das Favicon.
+     window.hespyraUhr stand bis T200 am Seitenende (T154). Sie steht jetzt hier, weil der Kopf sie
+     zuerst braucht, und es gibt weiter nur eine Stelle, die ?uhr=HH:MM kennt. */
+  // ?uhr=HH:MM geht immer vor (Testhilfe). Sonst: berlin=true die deutsche Zeit, sonst die des Besuchers.
+  window.hespyraUhr=function(berlin){
+    var q=/[?&]uhr=(\d{1,2})[:.](\d{2})/.exec(location.search);
+    if(q){var h=+q[1],m=+q[2];if(h>=0&&h<24&&m>=0&&m<60)return [h,m];}
+    var d=new Date();
+    if(berlin){try{
+      var s=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit',hour12:false}).format(d).split(':');
+      return [+s[0],+s[1]];
+    }catch(e){}}
+    return [d.getHours(),d.getMinutes()];
+  };
+  window.hespyraAbend=function(){
+    var abend=(function(h){return h>=18||h<5})(window.hespyraUhr(false)[0]);
+    document.documentElement.classList.toggle('abend',abend);
+    var tc=document.querySelector('meta[name="theme-color"]');
+    if(tc)tc.setAttribute('content',abend?'#141F33':'#fbfbf9');
+    var fav=document.getElementById('fav');
+    if(fav){var ziel=abend?'img/favicon-dark.svg':'img/favicon.svg';
+      if(fav.getAttribute('href')!==ziel)fav.setAttribute('href',ziel);}
+  };
+  window.hespyraAbend();
+  setInterval(window.hespyraAbend,60000);
   (function(){
     document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-lang]');if(a){try{localStorage.setItem('hespyra-lang',a.getAttribute('data-lang'))}catch(err){}
       // T39: Abschnitt mitnehmen — die letzte Section mit id, deren Oberkante über scrollY + 1/3 Viewporthöhe liegt. Ohne Treffer bleibt der Link.
@@ -897,6 +925,33 @@
     .bar.kompakt.open nav li:first-child a{border-top:0}
     .bar.kompakt.open nav li .lang{margin-left:0;font-size:14px}
   }
+  /* ---------- T200 Punkt 1: Kopfzeile am Abend ---------- */
+  /* Von 18:00 bis 04:59 Uhr nach der Uhr des Besuchers steht die Kopfzeile in Navy. Die Klasse
+     abend setzt das Skript im Kopf der Seite, vor dem ersten Zeichnen; ohne JavaScript bleibt die
+     helle Fassung. Die Leiste trägt --dark, die Schrift #eef1f6, der gedämpfte Ton ist #93a0ba und
+     die Linie #33405c — dieselben vier Töne wie im Journal-Band. Die Links erben ihre Farbe von der
+     Leiste, darum stehen Hover und Fokus weiter auf Safran (Block weiter oben). Der Safranpunkt der
+     Ortszeit bleibt, die Fotovorschau auch. Der Block steht am Ende des Stylesheets, damit er die
+     früheren Werte gleicher Gewichtung überschreibt; die Unterstreichung der Navigation ist
+     absichtlich eine Stufe schwächer gewichtet als die Hover-Regel. */
+  .abend .bar{background:var(--dark);color:#eef1f6}
+  .abend a.ortszeit,.abend a.ortszeit:visited,.abend a.ortszeit:hover,.abend a.ortszeit:focus{color:#eef1f6}
+  .abend .ortszeit .satz{color:#93a0ba}
+  .abend a.ortszeit:hover .satz,.abend a.ortszeit:focus-visible .satz{color:#eef1f6}
+  .abend .bar .lang{color:#93a0ba}
+  .abend .bar .menu .dot{color:#93a0ba}
+  .abend .bar .menu button[aria-expanded="true"]{color:#93a0ba}
+  .abend nav li a::after{background:#eef1f6}
+  .abend .bar :focus-visible{outline-color:#eef1f6}
+  @media(max-width:859px){
+    .abend .bar.scrolled{border-bottom-color:#33405c}
+    .abend .bar.open nav ul{background:var(--dark);box-shadow:0 1px 0 #33405c}
+    .abend .bar.open nav li a{border-top-color:#33405c}
+  }
+  @media(min-width:860px){
+    .abend .bar.kompakt.open nav ul{background:var(--dark);box-shadow:0 1px 0 #33405c}
+    .abend .bar.kompakt.open nav li a{border-top-color:#33405c}
+  }
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="1ecf682b-8921-492c-9b42-71f46a9cae65"></script>
 </head>
@@ -966,7 +1021,9 @@
          so führt er auch ohne JavaScript irgendwohin. Das Skript am Seitenende setzt ein zufälliges
          Ziel aus der festen Liste. -->
     <p class="zufall"><a class="link" href="artikel-letzte-runde-en.html">Read something. <span class="arw">→</span></a></p>
-    <p class="stamp gross">Latest · 27 September, 18:00</p>
+    <!-- T200 Punkt 3: Datum und Sonnenuntergang, täglich neu. Das Skript am Seitenende setzt
+         den Text; ohne JavaScript bleibt die Zeile ausgeblendet. -->
+    <p class="stamp gross" id="tageszeile" hidden></p>
   </div>
   <ul class="rubriken">
     <li><a href="journal-beobachtungen-en.html"><span class="rub">Observations</span><span class="satz">Essays about the evening. With a claim you can argue with.</span></a></li>
@@ -1097,7 +1154,8 @@
 <!-- T154: Der Safranpunkt #C24F16 bedeutet auf der ganzen Website „jetzt". Hier hängt er an der
      Abendsprechstunde. Die Zeit kommt aus Europe/Berlin, nicht von der Uhr des Besuchers — die
      Sprechstunde richtet sich nach uns, nicht nach seiner Zeitzone. Hier stehen außerdem die
-     Hilfsfunktionen für jede Uhrzeit der Seite, damit es nur eine Stelle gibt, die ?uhr=HH:MM kennt. -->
+     übrigen Hilfsfunktionen für jede Uhrzeit der Seite; window.hespyraUhr selbst steht seit T200 im
+     Kopf der Seite, weil die Kopfzeile am Abend sie vor dem ersten Zeichnen braucht. -->
 <script>
   (function(){
     var TAGE=[0,1,2,3,4,5,6];   // Wochentage der Sprechstunde, 0 = Sonntag. Voreinstellung: täglich.
@@ -1105,17 +1163,8 @@
     var NOTIERT='Noted.';
 
     function zahl(n){return n<10?'0'+n:''+n}
-    // ?uhr=HH:MM geht immer vor (Testhilfe). Sonst: berlin=true die deutsche Zeit, sonst die des Besuchers.
-    window.hespyraUhr=function(berlin){
-      var q=/[?&]uhr=(\d{1,2})[:.](\d{2})/.exec(location.search);
-      if(q){var h=+q[1],m=+q[2];if(h>=0&&h<24&&m>=0&&m<60)return [h,m];}
-      var d=new Date();
-      if(berlin){try{
-        var s=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit',hour12:false}).format(d).split(':');
-        return [+s[0],+s[1]];
-      }catch(e){}}
-      return [d.getHours(),d.getMinutes()];
-    };
+    // T200: window.hespyraUhr steht seit T200 im Kopf der Seite — die Kopfzeile am Abend braucht sie
+    // vor dem ersten Zeichnen. ?uhr=HH:MM kennt weiter nur diese eine Stelle.
     window.hespyraHHMM=function(berlin){var u=window.hespyraUhr(berlin);return zahl(u[0])+':'+zahl(u[1])};
     // Wochentag in Deutschland. Über das Datum in Berlin, nicht über die Zeitzone des Besuchers.
     function tag(){try{
@@ -1410,6 +1459,7 @@
     function pad(n){return String(n).padStart(2,'0')}
     // T163: Wochentag des Besuchers, 0 = Sonntag. Testhilfe ?tag=0..6 setzt ihn.
     function wtag(){var q=/[?&]tag=([0-6])(?!\d)/.exec(location.search);return q?+q[1]:new Date().getDay()}
+    window.hespyraWtag=wtag;   // T200: Die Dienstagszeile der Startseite nutzt denselben Wochentag und dasselbe ?tag=.
     // T163: Der Zeitteil wird neu gesetzt, der Knoten #sc-zeit bleibt derselbe — seine Mono-Ziffern
     // und der Doppelpunkt in .dp hängen an ihm.
     function zeitteil(vor,nach){
@@ -1437,8 +1487,10 @@
       var i=0; while(i<GRENZEN.length && h>=GRENZEN[i])i++;
       if(st)st.textContent=T.saetze[i];
     }
-    // Journal-Stempel aus den Artikeldaten
-    (function(){var s=document.querySelector('.journal .stamp');if(!s)return;var ds=Array.prototype.map.call(document.querySelectorAll('.journal [data-published]'),function(a){return a.getAttribute('data-published')}).sort().pop();if(!ds)return;var d=new Date(ds);s.textContent=T.zuletzt+d.getDate()+T.tagpunkt+T.monate[d.getMonth()]+', '+pad(d.getHours())+':'+pad(d.getMinutes());})();
+    // T200 Punkt 3: Der Stempel nennt nicht mehr den jüngsten Artikel, sondern den heutigen Tag
+    // und den Sonnenuntergang in Forchheim. Das Skript dafür steht hinter diesem Block.
+    // T.zuletzt, T.tagpunkt und T.monate bleiben in der Tabelle oben stehen: den Block gibt es
+    // Zeichen für Zeichen auf allen 55 Seiten.
     document.documentElement.classList.add('js-uhr');
     window.hespyraTick=tick;
     tick();
@@ -1450,5 +1502,63 @@
 Section | DE | EN vorher | EN nachher
 head/description | Ein Magazin über den Abend. Beobachtungen und die Serie 100 Menschen. 100 Abende. | A magazine about the evening. | A magazine about the evening. Observations and the series 100 people. 100 evenings.
 head/title | Ein Magazin über den Abend. – HESPYRA Journal | Journal — HESPYRA | A magazine about the evening. – HESPYRA Journal
---></body>
+-->
+<!-- T200 Punkt 3: Tageszeile des Journals. Wochentag und Datum sind das heutige Datum in
+     Europe/Berlin, nicht in der Zeitzone des Besuchers. Den Sonnenuntergang rechnet der Browser
+     selbst — die übliche Näherung aus der Sonnenstandsgleichung für Forchheim (49,72° N,
+     11,06° O), genau auf etwa eine Minute. Kein fremder Dienst, keine Bibliothek. Gerechnet wird
+     in Julianischen Tagen; das Ergebnis ist ein Zeitpunkt, den Intl in Berliner Zeit ausgibt —
+     Sommer- und Winterzeit kommen damit von selbst richtig heraus. Ohne JavaScript bleibt die
+     Zeile ausgeblendet (hidden steht im Markup). -->
+<script>
+  (function(){
+    var zeile=document.getElementById('tageszeile'); if(!zeile)return;
+    var en=(document.documentElement.lang||'de').slice(0,2)==='en';
+    var TAGE=en?['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']
+              :['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+    var MONATE=en?['January','February','March','April','May','June','July','August','September','October','November','December']
+                :['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+    var BREITE=49.72, LAENGE=11.06;   // Forchheim, Ostlänge positiv
+    // Heutiges Datum und Wochentag in Europe/Berlin.
+    function heute(){
+      var d=new Date();
+      try{
+        var s=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(d).split('-');
+        return {j:+s[0],m:+s[1],t:+s[2],w:new Date(s[0]+'-'+s[1]+'-'+s[2]+'T00:00:00Z').getUTCDay()};
+      }catch(e){return {j:d.getFullYear(),m:d.getMonth()+1,t:d.getDate(),w:d.getDay()}}
+    }
+    // Sonnenuntergang: n = Tage seit J2000, js = mittlere Sonnenzeit am Ort, M = mittlere Anomalie,
+    // C = Mittelpunktsgleichung, L = ekliptikale Länge, jt = Sonnenhöchststand, dann der Stundenwinkel
+    // bei −0,833° Höhe (Refraktion und Sonnenradius).
+    function untergang(j,m,t){
+      var R=Math.PI/180;
+      var jd=Date.UTC(j,m-1,t)/86400000+2440587.5;
+      var n=Math.ceil(jd-2451545+0.0008);
+      var js=n-LAENGE/360;
+      var M=(357.5291+0.98560028*js)%360;
+      var C=1.9148*Math.sin(M*R)+0.02*Math.sin(2*M*R)+0.0003*Math.sin(3*M*R);
+      var L=(M+C+180+102.9372)%360;
+      var jt=2451545+js+0.0053*Math.sin(M*R)-0.0069*Math.sin(2*L*R);
+      var sinD=Math.sin(L*R)*Math.sin(23.4397*R);
+      var cosD=Math.cos(Math.asin(sinD));
+      var w=(Math.sin(-0.833*R)-Math.sin(BREITE*R)*sinD)/(Math.cos(BREITE*R)*cosD);
+      if(w<-1||w>1)return null;   // Polartag oder Polarnacht; in Forchheim kommt das nicht vor
+      return new Date((jt+Math.acos(w)/R/360-2440587.5)*86400000);
+    }
+    function hhmm(d){
+      try{return new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit',hour12:false}).format(d);}
+      catch(e){return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+    }
+    function setzen(){
+      var h=heute();
+      var datum=TAGE[h.w]+', '+h.t+(en?' ':'. ')+MONATE[h.m-1];
+      var s=untergang(h.j,h.m,h.t);
+      zeile.textContent=s?datum+' · '+(en?'Sunset in Forchheim ':'Sonnenuntergang in Forchheim ')+hhmm(s):datum;
+      zeile.hidden=false;
+    }
+    setzen();
+    setInterval(setzen,60000);   // über Mitternacht hinweg steht das Datum von selbst richtig
+  })();
+</script>
+</body>
 </html>

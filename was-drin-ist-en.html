@@ -810,6 +810,21 @@
     .schluss{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr);gap:var(--gap);align-items:start}
     .schluss .bild{margin:0}
   }
+  /* T203 Punkt 4: Unter 860px steht das Löffelbild zwischen Überschrift und Schlusszeile statt unter
+     dem ganzen Textblock. Die Reihenfolge im Quelltext bleibt: .st wird zu display:contents, damit
+     Überschrift, Zeile und Link neben der figure zu Flexkindern des Abschnitts werden, und order
+     setzt die vier in die gewünschte Folge. Das Bild steht linksbündig (align-self), höchstens 240px
+     breit, 16px unter der Überschrift und 24px über der Zeile — deren eigener Abstand von 26px
+     (.fs .lead) entfällt hier, sonst stünden 50px dazwischen. Ab 860px gilt weiter das zweispaltige
+     Raster darüber, Bild rechts neben dem Text. */
+  @media(max-width:859px){
+    .schluss{display:flex;flex-direction:column}
+    .schluss .st{display:contents}
+    .schluss h2{order:1}
+    .schluss .bild{order:2;align-self:flex-start;max-width:240px;margin:16px 0 24px}
+    .schluss .lead{order:3;margin-top:0}
+    .schluss .mehr{order:4}
+  }
   /* Ein Punkt in Safran links vor dem Eintrag zeigt, welcher Abschnitt gerade oben im Bild steht.
      Gesetzt wird .aktiv vom Script am Fuß der Seite; ohne JavaScript bleibt die Leiste wie sie war. */
   @media(min-width:860px){

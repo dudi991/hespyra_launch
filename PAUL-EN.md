@@ -485,3 +485,13 @@ Neue EN-Sätze T202 (Arbeitsfassung, bitte prüfen):
 – kakao-en.html, Block „Goes with": „The tin comes with a plastic one. This one is stainless steel."
   (DE „In der Dose liegt einer aus Kunststoff. Dieser ist aus Edelstahl.") Der Satz steht unter
   „Six grams. Exactly one evening." und über „See the scoop".
+
+T203 (keine neuen EN-Sätze, zwei fallen weg):
+– index-en.html, Zubereitung: „No added sugar, no sweeteners." steht dort nicht mehr. Der Abschnitt
+  endet jetzt mit „With water, light and earthy. / With milk or oat drink, round and soft. /
+  Opinion in the house is divided." Auf kakao-en.html bleibt der ganze Satz stehen.
+– kakao-en.html, Block „Goes with": „The tin comes with a plastic one. This one is stainless steel."
+  aus T202 ist wieder weg. Es bleiben „Six grams. Exactly one evening." und „See the scoop".
+– kakao-en.html, Kaufbox: „No added sugar, no sweeteners. On purpose. If you like it sweeter,
+  sweeten it yourself." steht jetzt in derselben Schrift wie „For the start of the evening…" —
+  derselbe Wortlaut, nur größer und in Tinte statt klein und grau.

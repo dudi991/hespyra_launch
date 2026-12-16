@@ -89,11 +89,13 @@
    Abstand zum Abo-Satz, dann eng untereinander. */
 .pdp .kauf .mischung .z{display:block}
 @media(max-width:767px){.pdp .kauf .mischung .z + .z{margin-top:.5em}}
-/* T202: Der Satz zum Zuckerverzicht steht jetzt oben in der Kaufbox, zwischen den Geschmackszeilen
-   und „Für den Anfang des Abends." — klein und gedämpft wie zuvor (.small .soft), mit demselben
-   Abstand von 10px wie die Zeile darunter. Unter dem Knopf steht er nicht mehr; dort trug er .nb
-   und damit 28px. Die Silbentrennung bleibt über .pdp .kauf .small (T194) aus. */
-.pdp .kauf .zucker{margin:10px 0 0}
+/* T202/T203: Der Satz zum Zuckerverzicht steht oben in der Kaufbox, zwischen den Geschmackszeilen
+   und „Für den Anfang des Abends.". Seit T203 steht er in derselben Schrift wie dieser Satz: Größe,
+   Farbe, Zeilenhöhe und Abstand kommen aus .lead und .pdp .kauf .nachkauf, auf jeder Breite. Unter
+   der h1 gibt es damit nur noch zwei Schriftgrößen — die beiden Geschmackszeilen und diese beiden
+   Sätze. Hier bleibt allein die Silbentrennung: .lead trägt sonst hyphens:auto, und getrennt werden
+   soll in diesem Satz nichts (T194). */
+.pdp .kauf .zucker{hyphens:manual}
 /* T187/T189/T195/T202: „Für den Anfang des Abends." steht über den beiden Mono-Zeilen zu Dose und
    Messlöffel — auf jeder Breite dieselbe Stelle, dieselbe Schrift (16px, Tinte geerbt) und derselbe
    Abstand (10px). Die Sonderreihenfolge aus T187 ist weg: unter 768px war die Kaufspalte dafür eine

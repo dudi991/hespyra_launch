@@ -1223,19 +1223,17 @@
     section.geschmack .photo{aspect-ratio:3/2;height:auto;width:100%;max-width:100%}
     section.geschmack .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
   }
-  /* T137: Zubereitung sind jetzt drei Absätze — Minute, Mischung, Zusatz. Alle in Tinte, alle in derselben
-     Größe und Stärke; die gedämpfte zweite Zeile der alten Variantenpaare gibt es nicht mehr. Die beiden
-     hinteren bestehen aus zwei Zeilen mit festem Umbruch (.z). Zwischen den Absätzen 1.8em — gut eine
+  /* T137/T203: Zubereitung sind zwei Absätze — Minute und Mischung. Beide in Tinte, in derselben
+     Größe und Stärke; die gedämpfte zweite Zeile der alten Variantenpaare gibt es nicht mehr. Der
+     hintere besteht aus drei Zeilen mit festem Umbruch (.z). Der dritte Absatz, der Satz zum Zucker,
+     ist seit T203 weg. Zwischen den Absätzen 1.8em — gut eine
      Leerzeile mehr als der Zeilenabstand (1.4); innerhalb eines Absatzes bleibt er normal.
-     Alle drei Absätze stehen in derselben, breiteren Spalte: --zeile-breit = 23.4 × Fließtextgröße
+     Beide Absätze stehen in derselben, breiteren Spalte: --zeile-breit = 23.4 × Fließtextgröße
      (die längste misst 21.95 em (DE 24.95 em), der Rest ist Reserve für Ersatzschriften). Kein nowrap: passt eine Zeile nicht, bricht sie
      lieber selbst um, statt über den Rand zu laufen. Der Abstand zur Bildnaht bleibt mindestens --gap;
      ab 768px ersetzt diese Regel das padding-right aus T37. Unter 768px volle Spaltenbreite. */
   .ritual .text .lead .z{display:block}
-  .ritual .text .mischung,.ritual .text .zusatz{margin-top:1.8em}
-  /* T194/T196: In diesem Absatz wird nichts getrennt — .lead trägt sonst hyphens:auto. Seit T196
-     steht hier nur noch ein Satz. */
-  .ritual .text .zusatz{hyphens:manual}
+  .ritual .text .mischung{margin-top:1.8em}
   @media(min-width:768px){
     section.ritual .text{--zeile-breit:calc(23.4 * clamp(20px, 1.6vw, 24px));
       padding-right:max(var(--gap), calc(50vw - var(--achse) - var(--zeile-breit)))}
@@ -1576,8 +1574,6 @@
       <!-- Zeit mit Muster nachmessen -->
       <p class="lead minute"><span class="s">One minute.</span> <span class="s">We haven’t tried faster.</span></p>
       <p class="lead mischung"><span class="z">With water, light and earthy.</span><span class="z">With milk or oat drink, round and soft.</span><span class="z">Opinion in the house is divided.</span></p>
-      <!-- Wortlaut rechtlich offen (Glycin) -->
-      <p class="lead zusatz">No added sugar, no sweeteners.</p>
     </div>
     <figure class="ritual-kachel reveal">
       <div class="photo" style="--focus:50% 55%"><img src="img/zubereitungHESPYRA.webp" width="1448" height="1086" alt="Full glass of cocoa with the stainless steel scoop engraved 6 g" decoding="async" loading="lazy"></div>

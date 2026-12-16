@@ -771,11 +771,25 @@
   /* Reihenfolge seit T149: Einstieg, Rezepturtabelle, Christian Baker, Zutaten, Was nicht drin ist,
      Herstellung, Schluss. Der große Abstand, der bisher zwischen Tabelle und erster Zutat stand,
      steht jetzt zwischen Tabelle und Christian Baker. */
-  .fs-head + .fs{margin-top:clamp(110px,15vw,230px)}
-  /* Einstieg: Lesebreite, jeder Satz ein eigener Absatz, Schriftgrad der übrigen Fließtexte. */
-  .fs-head .einstieg{max-width:34em;margin-top:26px}
-  .fs-head .einstieg p{margin:0;font-size:clamp(16.5px,1.3vw,18.5px);line-height:1.6;text-wrap:pretty}
-  .fs-head .einstieg p + p{margin-top:18px}
+  /* T201 Punkt 3: Abstand vom Einstieg zur Überschrift „Formuliert mit Christian Baker" — 96px ab
+     768px, 64px darunter. Bis T201 standen hier 110 bis 230px. */
+  .fs-head + .fs{margin-top:64px}
+  /* T201 Punkt 2: Die Zeile über der Tabelle steht 48px unter dem Kopf, unter 768px 32px. Der
+     negative Abstand nach unten hebt den eigenen Abstand der Tabelle auf, damit die Zeile dicht
+     über ihr steht. Beide Werte standen bis T201 als style-Attribut im Markup. */
+  .fs-head .vorlaunch{margin-top:32px;margin-bottom:-26px}
+  /* T201 Punkt 3: Einstieg — drei Absätze in Lesebreite, 34em der eigenen Schriftgröße. 18px, ab
+     768px 20px, Zeilenhöhe 1.5, Tinte, 0.9em zwischen den Absätzen. Der Abstand nach oben ist der
+     zur Summenzeile unter der Tabelle: 56px, ab 768px 80px. Bis T201 stand jeder Satz als eigener
+     Absatz da und der Text hatte den Schriftgrad der übrigen Fließtexte. */
+  .fs-head .einstieg{max-width:34em;margin-top:56px;font-size:18px;line-height:1.5;color:var(--ink)}
+  .fs-head .einstieg p{margin:0;font-size:inherit;line-height:inherit;text-wrap:pretty}
+  .fs-head .einstieg p + p{margin-top:.9em}
+  @media(min-width:768px){
+    .fs-head + .fs{margin-top:96px}
+    .fs-head .vorlaunch{margin-top:48px}
+    .fs-head .einstieg{margin-top:80px;font-size:20px}
+  }
   /* Summe der Rohstoffe, direkt unter der Tabelle, in Mono wie die Mengenspalte. */
   .fs-head .summe{font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.4;letter-spacing:.02em;
     font-variant-numeric:tabular-nums;color:var(--ink-soft);margin:16px 0 0}
@@ -1112,7 +1126,7 @@
   <!-- Arbeitsstand 06.09.2026 auf Basis der NovaLabs-Rezeptur 25188-2 (ETD 6 g). Nichts getestet, alles kann sich ändern. -->
   <!-- .vorlaunch: fliegt, sobald die Mengen nach dem NovaLabs-Angebot final gesetzt sind. Dann
      Gesamttabelle und alle elf Datenblätter einmal gegen die finale Rezeptur prüfen. -->
-  <p class="small soft vorlaunch reveal" style="margin-top:40px;margin-bottom:-26px">Mengen pro Portion (6&#8239;g).</p>
+  <p class="small soft vorlaunch reveal">Mengen pro Portion (6&#8239;g).</p>
   <!-- T183: Drei Spalten. Zwei Zahlen stehen nur dort, wo sich der eingesetzte Rohstoff und die
        enthaltene Menge unterscheiden — Magnesium, L-Theanin, Phosphatidylserin und Glycin. Bei den übrigen
        Zutaten gilt eine Zahl für beide Spalten (colspan); die Beschreibung des Rohstoffs steht dort
@@ -1140,11 +1154,8 @@
        die h1 und steht nicht mehr zusätzlich über der Tabelle. -->
   <div class="einstieg reveal">
     <p>Wir hatten eine ziemlich konkrete Vorstellung, als wir Christian Baker um die Entwicklung unserer Rezeptur baten.</p>
-    <p>Der Arbeitstag war vorbei. Der Abend lag noch vor uns.</p>
-    <p>Vielleicht kamen Freunde. Vielleicht wollten wir ein Buch zu Ende lesen. Auf ein Konzert gehen. Oder einfach überhaupt nichts machen.</p>
-    <p>Für den Anfang dieses Abends wollten wir ein Getränk.</p>
-    <p>Und schmecken sollte es auch.</p>
-    <p>Letzteres hat uns eine ganze Weile beschäftigt.</p>
+    <p>Der Arbeitstag war vorbei. Der Abend lag noch vor uns. Vielleicht kamen Freunde. Vielleicht wollten wir ein Buch zu Ende lesen. Auf ein Konzert gehen. Oder einfach überhaupt nichts machen.</p>
+    <p>Für den Anfang dieses Abends wollten wir ein Getränk. Und schmecken sollte es auch. Letzteres hat uns eine ganze Weile beschäftigt.</p>
   </div>
 </section>
 

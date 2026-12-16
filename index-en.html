@@ -663,6 +663,14 @@
             calc(var(--gap)/2 + var(--spalte) + var(--gap))}
   .geschmack .text h2,.geschmack .text .t1,.geschmack .text .t3{max-width:var(--zeile);hyphens:manual}
   .geschmack .text h2{margin:0}
+  /* T201 Punkt 1: Die Überschrift steht auf jeder Breite in genau zwei Zeilen. Der Umbruch liegt im
+     Markup — zwei Blöcke statt eines <br> (T198) —, und die zweite Zeile bricht nicht um. Damit die
+     feste Zeile nie an der Spaltenbreite scheitert, hat die h2 hier keine Breitenbegrenzung mehr
+     (vorher --zeile, ab 768px --block an section.geschmack .text > *). Die Schrift bleibt, wie sie
+     ist; die beiden Zeilen unter der Überschrift behalten ihre Breite. */
+  .geschmack .text h2{max-width:none;width:auto}
+  .geschmack .text h2 .zeile{display:block}
+  .geschmack .text h2 .zeile.fest{white-space:nowrap}
   .geschmack .cap{max-width:var(--col);margin:12px auto 0;padding:0 var(--gap)}
   @media(max-width:767px){
     .geschmack .kacheln{grid-template-columns:1fr;height:auto;min-height:0}
@@ -1609,7 +1617,7 @@
       <!-- T130: Kakao, Vanille und Löffel. Das Bild ist 3:2; die Kachel nimmt dieses Maß an (CSS .geschmack). -->
       <div class="photo reveal" style="--focus:50% 50%"><img src="img/ZubereitungNeu.webp" width="1536" height="1024" alt="Cocoa powder, vanilla pod and stainless steel scoop engraved 6 g" decoding="async" loading="lazy"></div>
       <div class="text">
-        <h2>Cocoa and real vanilla.</h2>
+        <h2><span class="zeile">Cocoa and</span> <span class="zeile fest">real vanilla.</span></h2>
         <p class="lead t1"><span class="s">The formula mattered.</span> <span class="s">It still had to taste good.</span></p>
       </div>
     </div>

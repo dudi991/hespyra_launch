@@ -237,11 +237,12 @@
     .menu #menubtn{font-size:0;width:17px;height:11px;position:relative;flex:none;align-self:center}
     .menu #menubtn::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;
       background:currentColor;box-shadow:0 5px 0 currentColor,0 10px 0 currentColor}
-    /* Der Burger steht am Zeilenende (im Markup, nicht per order): "Bestellen · EN ≡". Nur dort ist rechts von ihm
-       freier Raum (die 16 px Seitenrand), in den die Trefferfläche wachsen darf, ohne dem
-       Bestellen-Link Taps zu stehlen. Overlay statt Box — die 17 px Breite und damit der Platz
-       für die Ortszeit bleiben unverändert. Ergibt ~37×45 px. */
-    .menu #menubtn::after{content:"";position:absolute;left:-4px;right:-16px;top:-17px;bottom:-17px}
+    /* Der Burger steht am Zeilenende (im Markup, nicht per order). Rechts von ihm liegt der
+       16px-Seitenrand, links ist seit der 640er-Regel nichts mehr — dort treten „Bestellen" und
+       „EN" ab, der Schalter steht allein. Overlay statt Box: die 17px Breite und damit der Platz
+       für die Ortszeit bleiben unverändert. T197 Punkt 5: links 11px statt 4px, damit die
+       Trefferfläche 17+11+16 = 44px breit ist, bei 11+17+17 = 45px Höhe. */
+    .menu #menubtn::after{content:"";position:absolute;left:-11px;right:-16px;top:-17px;bottom:-17px}
     .menu .dot-menu{display:none}
   }
 
@@ -540,7 +541,9 @@
   .nl .lead{margin-top:18px}
   .nl form{display:flex;gap:0;margin-top:28px;border-bottom:1px solid var(--hair);max-width:460px;transition:border-color .3s var(--ease)}
   .nl form:focus-within{border-color:var(--ink)}
-  .nl input{flex:1;border:0;background:transparent;padding:12px 0;font:inherit;font-size:16px;letter-spacing:-.005em}
+  /* T197 Punkt 2: min-width:0 — ohne das schrumpft ein Flex-Element nicht unter seine
+     Eigenbreite, und bei 320px schob das Feld den Knopf über den Rand. */
+  .nl input{flex:1;min-width:0;border:0;background:transparent;padding:12px 0;font:inherit;font-size:16px;letter-spacing:-.005em}
   .nl input:focus{outline:0}
   /* T193 Punkt 5: Platzhalter in --ink-soft (#5c5c55) statt #a8a69d, volle Deckkraft. */
   .nl input::placeholder{color:var(--ink-soft);opacity:1}
@@ -697,7 +700,7 @@
     .menu #menubtn{font-size:0;width:17px;height:11px;position:relative;flex:none;align-self:center}
     .menu #menubtn::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;
       background:currentColor;box-shadow:0 5px 0 currentColor,0 10px 0 currentColor}
-    .menu #menubtn::after{content:"";position:absolute;left:-4px;right:-16px;top:-17px;bottom:-17px}
+    .menu #menubtn::after{content:"";position:absolute;left:-11px;right:-16px;top:-17px;bottom:-17px}
     .bar.open nav li .lang{margin-left:0;font-family:inherit;font-size:0;letter-spacing:0;color:inherit}
     .bar.open nav li .lang::before{content:attr(title);font-size:20px;letter-spacing:-.01em}
   }
@@ -1032,6 +1035,14 @@
     function close(){bar.classList.remove('open');btn.setAttribute('aria-expanded','false');}
     bar.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',close)});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bar.classList.contains('open')){close();btn.focus();}});
+    // T197 Punkt 5: Wandert der Tastaturfokus aus Menü und Schalter heraus, schließt das Menü.
+    // relatedTarget ist das neue Ziel; null heißt, der Fokus hat die Seite verlassen.
+    bar.addEventListener('focusout',function(e){
+      if(!bar.classList.contains('open'))return;
+      var ziel=e.relatedTarget, liste=document.getElementById('mainnav');
+      if(ziel&&(btn.contains(ziel)||(liste&&liste.contains(ziel))))return;
+      close();
+    });
   })();
 
   // T181: Die Marke .scrolled, an der die Trennlinie hängt, gibt es nur unter 860px — dort steht die
@@ -1098,7 +1109,7 @@
     f.addEventListener('submit',function(){
       i.value=(i.value||'').trim();
       // T184: Die Sprache der Seite in den Speicher, damit danke.html weiß, welche Dankesseite gilt.
-      try{localStorage.setItem('hespyra-anmeldung',JSON.stringify({sprache:'de',zeit:Date.now()}));}catch(y){}
+      try{sessionStorage.setItem('hespyra-anmeldung',JSON.stringify({sprache:'de',zeit:Date.now()}));}catch(y){}
       try{if(window.umami&&typeof umami.track==='function')umami.track('newsletter_submit',{source:'artikel-november'});}catch(x){}
     });
   })();

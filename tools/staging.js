@@ -18,7 +18,7 @@ const fs = require("fs"), path = require("path"), crypto = require("crypto");
 
 const ROOT = path.resolve(__dirname, "..");
 const ZIEL = path.join(ROOT, "dist-staging");
-const MIT = ["img", "uploads", "fonts"];          // Ordner, die mitgehen
+const MIT = ["img", "uploads", "fonts", "css"];   // Ordner, die mitgehen
 const OHNE = new Set(["dist-staging", "tools", "_abnahme", ".git", "node_modules"]);
 const PLATZHALTER = "[ABSOLUTER_SERVERPFAD]";
 

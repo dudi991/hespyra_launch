@@ -447,6 +447,10 @@
   .hero .heromail{max-width:var(--col);margin:calc(var(--mail-luft) - clamp(48px,6vw,80px)) auto 0;padding:0 var(--gap);
     position:relative}
   .hero .heromail p{margin:0}
+  /* T199 Punkt 2: Die Mail-Zeile steht in Tintenfarbe und auf jeder Breite in 16px — vorher
+     14,5px und gedämpft (.small .soft). Die Klasse .soft ist dafür aus dem Markup heraus;
+     Text, Link und Aufklappen bleiben, wie sie waren. */
+  .hero .heromail p.small{font-size:16px;color:var(--ink)}
   /* T148, Punkt 4: Der Hero passt mitsamt der Zeile auf einen 800px hohen Bildschirm. Dafür wird das
      Fotofeld um genau den Betrag kürzer, den Zeile und Abstand unter ihm einnehmen: der untere
      Innenabstand des Heros hebt sich gegen den negativen Außenabstand der Zeile auf, es bleiben
@@ -458,7 +462,7 @@
      des Glases abschneiden. Der Hero ist in diesem Band bei niedrigen Fenstern höher als der
      Bildschirm; das Glas bleibt ganz. */
   @media(min-width:860px){
-    .hero{--mail-raum:calc(var(--mail-luft) + 1.55 * 14.5px)}
+    .hero{--mail-raum:calc(var(--mail-luft) + 1.55 * 16px)}
     .hero .photo{height:calc(100svh - var(--bar-h) - var(--linie) - var(--mail-raum));
       min-height:min(640px, calc(100svh - var(--bar-h) - var(--mail-raum)))}
   }
@@ -523,7 +527,7 @@
      liegt an einem Inline-Element und vergrößert darum nur die Fläche, nicht die Zeilenhöhe:
      Aussehen, Unterstreichung und Textposition bleiben, wo sie waren. Zeilenhöhe der Zeile ist
      1.55 × 14.5px (.small), der Rest geht je zur Hälfte nach oben und unten. */
-  @media(max-width:767px){.hero .heromail .aufklapp{padding-block:calc((44px - 1.55 * 14.5px) / 2)}}
+  @media(max-width:767px){.hero .heromail .aufklapp{padding-block:calc((44px - 1.55 * 16px) / 2)}}
   /* Feld, Linie und Zeilen wie auf kakao.html (T123/T124), nur höchstens so breit wie die Textspalte
      des Heros. */
   .startmail{margin-top:20px;max-width:min(460px,100%)}
@@ -1316,6 +1320,40 @@
     .bar.kompakt.open nav li:first-child a{border-top:0}
     .bar.kompakt.open nav li .lang{margin-left:0;font-size:14px}
   }
+  /* ---------- T199: Hero auf flachen Fenstern ---------- */
+  /* Ab 860px Breite und unter 860px Höhe steht die Überschrift links in vier gesetzten Zeilen und
+     das Glas rechts daneben, nicht mehr darüber. Die Höhenkopplung aus T173/T192 gilt hier nicht
+     mehr: --glas-h ist eine eigene Stufe, und das Fotofeld entfällt wie unter 768px — der Textblock
+     steht im Fluss, der Hero wächst mit seinem Inhalt.
+       --glas-h     Bildhöhe des Glases. Sichtbares Glas = 78,75 % davon, seine Oberkante liegt 1,5 %
+                    unter der Bildoberkante, die rechte Glaskante bei 58,45 % der Bildbreite
+                    (Bildbreite = 1,2275 × Bildhöhe). Die Zahlen des engen Beschnitts aus T192.
+       --h1-zeile   Schriftgrad der h1. Vier Zeilen bei Zeilenhöhe 1 sind 4 × dieser Wert.
+       --glas-luft  Abstand der sichtbaren Glas-Oberkante zur Oberkante des Textblocks, also zur
+                    Kopfzeile. Damit bleibt das Glas vollständig unter ihr.
+     Der obere Innenabstand des Textblocks ist daraus gerechnet: halbe sichtbare Glashöhe minus
+     halbe h1-Höhe. So liegt die Mitte des Glases auf der Mitte der Überschrift, und das Glas steht
+     neben dem Text statt darüber. Die rechte Glaskante schließt mit der rechten Inhaltskante ab;
+     rechts davon trägt das Bild noch den auslaufenden Schatten (41,55 % der Bildbreite), der über
+     den Fensterrand hinausreicht. Darum schneidet .full waagerecht ab (overflow-x:clip) — sonst
+     entstünde waagerechtes Rollen. Senkrecht schneidet es nicht mehr ab (overflow-y:visible),
+     damit Schatten und Spiegelung unter dem Glas ganz bleiben. */
+  @media(min-width:860px) and (max-height:859px){
+    .hero{--glas-h:clamp(440px,62vh,540px);
+      --h1-zeile:clamp(58px,7.6vh,64px);
+      --glas-luft:20px}
+    .hero .photo{display:none}
+    .hero .full{overflow-x:clip;overflow-y:visible}
+    .hero .text{position:relative;left:auto;right:auto;bottom:auto;min-height:0;
+      padding-top:calc(var(--glas-luft) + .39375 * var(--glas-h) - 2 * var(--h1-zeile))}
+    .hero h1{position:static;font-size:var(--h1-zeile);line-height:1;max-width:9.2em}
+    .hero h1 .satz{white-space:normal}
+    .hero h1 .satz .zeile{display:block}
+    .hero .glas{left:auto;right:0;top:0}
+    .hero .glas img{left:auto;bottom:auto;
+      right:calc(var(--gap) - .4155 * 1.2275 * var(--glas-h));
+      top:calc(var(--glas-luft) - .015 * var(--glas-h))}
+  }
 </style>
 <!-- JSON-LD: Preis/Verfügbarkeit (offers) ergänzen, wenn der Shop steht -->
 <!-- D5: prüfen (JSON-LD description) -->
@@ -1410,7 +1448,7 @@
     <div class="photo"></div>
     <div class="text">
       <div class="g12">
-        <h1 class="c1-12"><span class="glas"><img src="img/HeroHESPYRA-eng.webp" width="982" height="800" alt="Ein Glas mit Kakao auf weißem Grund" decoding="async" fetchpriority="high"></span><span class="satz">Jeder Abend fängt irgendwann an.</span><span class="satz">Unserer mit Kakao und echter Vanille.</span></h1>
+        <h1 class="c1-12"><span class="glas"><img src="img/HeroHESPYRA-eng.webp" width="982" height="800" alt="Ein Glas mit Kakao auf weißem Grund" decoding="async" fetchpriority="high"></span><span class="satz"><span class="zeile">Jeder Abend fängt</span> <span class="zeile">irgendwann an.</span></span><span class="satz"><span class="zeile">Unserer mit Kakao</span> <span class="zeile">und echter Vanille.</span></span></h1>
         <!-- Hero-Glas: RENDER, PLATZHALTER. Wird durch das echte Glasfoto ersetzt.
              Bis dahin keine Bildunterschrift: Ein Render hat keinen Ort und keine Uhrzeit. data-zeit="19:50" am Hero ist
              ohne Foto-Beleg — okay für den Testbau, nicht für den Launch. Mit dem Foto kommen seine Uhrzeit in data-ort/data-zeit
@@ -1430,7 +1468,7 @@
        weil er nichts öffnet, sondern aufklappt (aria-expanded, aria-controls). Warum der Block hinter dem
        Fotofeld steht und nicht im Textraster darin, steht im CSS bei .hero .heromail. -->
   <div class="heromail">
-    <p class="small soft">Noch nicht zu haben. <button type="button" class="aufklapp" id="heromailbtn" aria-expanded="false" aria-controls="startmail">Eine Mail, wenn doch <span class="arw">&#8594;</span></button></p>
+    <p class="small">Noch nicht zu haben. <button type="button" class="aufklapp" id="heromailbtn" aria-expanded="false" aria-controls="startmail">Eine Mail, wenn doch <span class="arw">&#8594;</span></button></p>
     <div class="startmail" id="startmail">
       <form action="https://tf125fca5.emailsys1a.net/238/9119/938578f21b/subscribe/form.html" method="post">
         <input type="email" name="email" autocomplete="email" required placeholder="E-Mail" aria-label="E-Mail">

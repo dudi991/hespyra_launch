@@ -1236,6 +1236,10 @@
      ab 768px ersetzt diese Regel das padding-right aus T37. Unter 768px volle Spaltenbreite. */
   .ritual .text .lead .z{display:block}
   .ritual .text .mischung{margin-top:1.8em}
+  /* T206: Vor „Opinion in the house is divided." steht eine Leerzeile — die dritte Satzzeile
+     der Mischung bekommt nach oben denselben Abstand wie die Gruppen untereinander. Die beiden
+     Zeilen davor bleiben ein Paar, und „Eine Minute." bleibt bei „Kürzer haben wir nicht versucht.". */
+  .ritual .text .mischung .z:last-child{margin-top:1.8em}
   @media(min-width:768px){
     section.ritual .text{--zeile-breit:calc(23.4 * clamp(20px, 1.6vw, 24px));
       padding-right:max(var(--gap), calc(50vw - var(--achse) - var(--zeile-breit)))}
@@ -1256,6 +1260,7 @@
        stehen hinter denen ab 768px und haben dieselbe Stärke, also gewinnen sie hier. */
     .ritual .text .minute{margin-top:24px}
     .ritual .text .mischung{margin-top:1.4em}
+    .ritual .text .mischung .z:last-child{margin-top:1.4em}
     /* T205: Die Satzzeilen brechen ausgewogen statt mit zwei Wörtern Rest — „With milk or oat drink," / „round and soft."
        Die Minuten-Zeile behält text-wrap:pretty (T107); .z ist display:block und damit ein eigener
        Block, auf den die Regel greift. */

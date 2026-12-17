@@ -1247,9 +1247,19 @@
   @media(max-width:767px){
     section.ritual .text .lead{max-width:none}
     .ritual .minute .s{display:block}
-    /* T143: Umbrochene Sätze kleben sonst aneinander — eine halbe Zeile zwischen den beiden
-       Zeilen eines Absatzes. Der große Abstand zwischen den Absätzen (1.8em) bleibt. */
-    .ritual .minute .s + .s,.ritual .text .lead .z + .z{margin-top:.5em}
+    /* T143/T205: Die halbe Zeile zwischen den beiden Zeilen eines Absatzes ist seit T205 weg. Alle
+       Zeilen des Blocks stehen gleich weit auseinander — 25px, der Zeilenabstand der Schrift
+       (18px × 1.4) —, gleich ob dort ein neuer Satz beginnt oder eine Zeile umbricht. */
+    .ritual .minute .s + .s,.ritual .text .lead .z + .z{margin-top:0}
+    /* T205: Zwischen den beiden Absätzen steht damit genau eine Leerzeile: 1.4em statt der 1.8em,
+       die ab 768px gelten. Zur h2 sind es 24px statt der 18px von .ritual .text .lead. Beide Regeln
+       stehen hinter denen ab 768px und haben dieselbe Stärke, also gewinnen sie hier. */
+    .ritual .text .minute{margin-top:24px}
+    .ritual .text .mischung{margin-top:1.4em}
+    /* T205: Die Satzzeilen brechen ausgewogen statt mit zwei Wörtern Rest — „With milk or oat drink," / „round and soft."
+       Die Minuten-Zeile behält text-wrap:pretty (T107); .z ist display:block und damit ein eigener
+       Block, auf den die Regel greift. */
+    .ritual .text .lead .z{text-wrap:balance}
   }
   /* T110: Im Vanille-Feld steht nur noch ein Absatz. Er trägt .t1 und damit Größe und Tinte des entfernten
      Geschmacksabsatzes; der Abstand zur h2 bleibt dadurch derselbe. Fester Umbruch nach dem ersten Satz,

@@ -515,3 +515,14 @@ Jeder Satz steht in der Kachel, wo sonst das Foto stünde, und stammt aus dem Ar
 Die Bildunterschriften der drei Artikel mit Foto (N° 003, 005, 008) sind unverändert aus ORTSZEIT
 übernommen: „Snow, three people, last light.", „The court is empty, the sun almost gone.",
 „At the jetty, nobody in the water." Neu geschrieben wurde dort nichts.
+
+Neue EN-Sätze T208 (Arbeitsfassung, bitte prüfen):
+– index-en.html, FAQ „Who is this for?": „For people who still have their evening ahead of them. So
+  probably for you." (DE „… Also vermutlich für dich.") Der zweite Satz ist neu.
+– index-en.html, FAQ „Why not just tea?": „Nothing against tea. We like tea. We just wanted something
+  you start looking forward to at four. Thanks for asking, Luisa." Der mittlere Satz ersetzt „We
+  wanted to make something else." (DE „Wir wollten nur etwas, auf das man sich schon um vier freut.")
+  „at four" meint vier Uhr nachmittags; falls das im Englischen zu knapp ist, wäre „at four in the
+  afternoon" die Ausweichfassung.
+– index-en.html, Zubereitung, letzte Zeile: „Opinion in the house is divided. Hence two glasses."
+  (DE „Im Haus gibt es dazu zwei Meinungen. Und zwei Gläser.") „Hence" steht für das trockene „Und".

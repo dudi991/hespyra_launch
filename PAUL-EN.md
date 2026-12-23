@@ -495,3 +495,23 @@ T203 (keine neuen EN-Sätze, zwei fallen weg):
 – kakao-en.html, Kaufbox: „No added sugar, no sweeteners. On purpose. If you like it sweeter,
   sweeten it yourself." steht jetzt in derselben Schrift wie „For the start of the evening…" —
   derselbe Wortlaut, nur größer und in Tinte statt klein und grau.
+
+Neue EN-Sätze T207 (Satzflächen im Journal, Arbeitsfassung, bitte prüfen):
+Jeder Satz steht in der Kachel, wo sonst das Foto stünde, und stammt aus dem Artikel selbst.
+– N° 001 A short defence of Tuesday: „Nobody asks how it went." (DE „Niemand fragt, wie der
+  Dienstag war.")
+– N° 002 The Dinner That Goes On Too Long: „I really ought to." (DE „Eigentlich müsste ich.")
+– N° 004 Three Square Metres: „There are balconies with room for one chair." (DE „Es gibt Balkone,
+  auf die passt ein Stuhl.")
+– N° 006 Why Do We Clink Glasses, Anyway?: „We raise one so that something can begin." (DE „Man stößt an,
+  damit etwas anfängt.")
+– N° 007 Half Past Six in Italy: „Some have changed clothes for it." (DE „Manche haben sich dafür
+  umgezogen.")
+– N° 009 The Table Goes Outside: „One is walking backwards." (DE „Einer geht rückwärts.")
+– N° 012 Last Orders: „Then it’s over, and it’s over for everyone at once." Hier weicht EN bewusst
+  ab: DE steht „Last orders, please." — der englische Ruf selbst, der im deutschen Text zitiert wird
+  und dort fremd klingt. Auf Englisch wäre er die Überschrift noch einmal, darum der Satz danach.
+– N° 011 The 21:14 email behält „You need H." aus T183.
+Die Bildunterschriften der drei Artikel mit Foto (N° 003, 005, 008) sind unverändert aus ORTSZEIT
+übernommen: „Snow, three people, last light.", „The court is empty, the sun almost gone.",
+„At the jetty, nobody in the water." Neu geschrieben wurde dort nichts.

@@ -50,6 +50,13 @@ keinen zweiten am Textende.
 
 Das Journal-Band der Startseite zeigt einen empfohlenen Artikel, nicht automatisch den neuesten.
 
+Bild zum Abend (T207): Text und Bild spielen am selben Abend. Gibt es kein passendes Foto, bekommt
+der Artikel eine Satzfläche. Die Satzfläche steht in derselben Kachel wie sonst das Foto, trägt
+einen Satz aus dem Artikel in Newsreader und ersetzt es überall, wo der Artikel als Karte
+erscheint. Im Artikel selbst steht dann kein Bild — auch kein zweites, ausgeliehenes.
+
+Navy nie mit einem menschenleeren Nachtbild kombinieren (T207).
+
 Die Kopfzeile ist ab 860 px nicht fest und hat keine Trennlinie. Unter 860 px bleibt sie fest, weil
 das Menü dort der einzige Weg durch die Seite ist.
 

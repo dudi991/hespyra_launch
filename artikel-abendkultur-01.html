@@ -874,7 +874,7 @@
          Kopfzeile. -->
     <div class="nav-l">
       <a class="mark" href="index.html" aria-label="HESPYRA"><svg class="wm" role="img" aria-label="HESPYRA" style="width:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5900 716"><title>HESPYRA</title><path fill="currentColor" d="M602 708L502 708L502 396L100 396L100 708L0 708L0 8L100 8L100 309L502 309L502 8L602 8L602 708ZM1500 708L992 708L992 8L1486 8L1486 95L1092 95L1092 310L1443 310L1443 395L1092 395L1092 621L1500 621L1500 708ZM2046 716Q1966 716 1893 691.5Q1820 667 1778 628L1815 550Q1854 585 1916.5 608Q1979 631 2046 631Q2136 631 2177.5 600Q2219 569 2219 523Q2219 487 2196 465Q2173 443 2135 429.5Q2097 416 2052 406Q2007 396 1961.5 383Q1916 370 1878.5 348.5Q1841 327 1818 291.5Q1795 256 1795 200Q1795 146 1823.5 100.5Q1852 55 1911.5 27.5Q1971 0 2063 0Q2125 0 2184.5 16Q2244 32 2288 62L2255 142Q2210 113 2159.5 99Q2109 85 2063 85Q1974 85 1933.5 117.5Q1893 150 1893 196Q1893 233 1916 255Q1939 277 1977 290Q2015 303 2060 313.5Q2105 324 2150.5 337Q2196 350 2233.5 371Q2271 392 2294 427Q2317 462 2317 517Q2317 570 2288 615.5Q2259 661 2198.5 688.5Q2138 716 2046 716ZM2743 708L2643 708L2643 8L2916 8Q3052 8 3130 73Q3208 138 3208 252Q3208 366 3130 431Q3052 496 2916 496L2743 496L2743 708ZM2743 95L2743 409L2913 409Q3009 409 3058.5 368Q3108 327 3108 252Q3108 177 3058.5 136Q3009 95 2913 95L2743 95ZM3480 8L3584.4 8L3742 276.3L3778 276.3L3935.6 8L4040 8L3805 408L3805 708L3715 708L3715 408ZM4465 708L4365 708L4365 8L4638 8Q4774 8 4852 73Q4930 138 4930 252Q4930 334 4890 390.5Q4850 447 4776 473L4942 708L4833 708L4682 493Q4661 495 4638 495L4465 495L4465 708ZM4465 95L4465 410L4635 410Q4731 410 4780.5 368.5Q4830 327 4830 252Q4830 177 4780.5 136Q4731 95 4635 95L4465 95ZM5269 708L5166 708L5483 8L5582 8L5900 708L5795 708L5718 533L5346 533L5269 708ZM5532 110L5381 453L5683 453L5532 110Z"></path></svg></a>
-      <a class="ortszeit" href="journal-ortszeit.html" data-start="bild"><span id="tb-ort">München</span> <span class="dot">·</span> <span id="tb-zeit">20:11</span><span class="satz"> – <span id="tb-satz">Alles unterwegs, niemand eilig.</span></span><span class="vorschau" aria-hidden="true"><img alt="" decoding="async"></span></a>
+      <a class="ortszeit" href="journal-ortszeit.html"><span id="tb-ort">Erlangen</span> <span class="dot">·</span> <span id="tb-zeit">17:33</span><span class="satz"> – <span id="tb-satz">Alle kennen den Text.</span></span><span class="vorschau" aria-hidden="true"><img alt="" decoding="async"></span></a>
     </div>
     <div class="menu"><a href="kakao.html">Bestellen</a> <span class="dot">·</span> <a class="lang" href="artikel-abendkultur-01-en.html" hreflang="en" lang="en" data-lang="en" title="English">EN</a> <span class="dot dot-menu">·</span> <button type="button" id="menubtn" aria-expanded="false" aria-controls="mainnav">Menü</button></div>
     <ul id="mainnav">
@@ -932,10 +932,10 @@
   </div>
 </div>
 
-<figure class="aufmacher full" data-ort="München" data-zeit="20:11" data-satz="Alles unterwegs, niemand eilig.">
-  <div class="photo" style="--focus:60% 50%"><img src="uploads/muenchen.webp" width="2000" height="1126" alt="München, 20:11. Alles unterwegs, niemand eilig." decoding="async" fetchpriority="high"></div>
-  <p class="cap"><span class="t">München <span class="dot">·</span> 20:11</span><span>Alles unterwegs, niemand eilig.</span></p>
-</figure>
+<!-- T207: Dieser Artikel hat kein Foto. Text und Bild spielen am selben Abend; gibt es kein Bild von
+     diesem Abend, steht in der Übersicht eine Satzfläche und hier gar nichts. Darum trägt die
+     Kopfzeile auch kein data-start="bild" mehr: sie zeigt den Sitzungsmoment wie auf jeder Seite
+     ohne Foto, und der Wechsel beim Scrollen entfällt. -->
 
 <article class="artikel col g12">
   <div class="text">
@@ -944,12 +944,6 @@
     <p>Die Antworten, die man bekommt, wenn man doch fragt, sind allesamt hübsch und allesamt unbelegt.</p>
     <p>Die beliebteste: Man habe im Mittelalter die Gläser so heftig zusammengestoßen, dass Wein von einem ins andere schwappte — als Beweis, dass niemand vergiftet war. Es gibt dafür keine Quelle, und wer es je versucht hat, weiß, dass dabei vor allem eines entsteht: ein nasses Tischtuch. Die zweite: Der Klang vertreibe böse Geister. Auch dafür gibt es keinen Beleg, aber es erklärt wenigstens die Lautstärke mancher Runden. Die dritte ist die eleganteste — Wein erfreue Auge, Nase, Zunge und Hand, nur das Ohr gehe leer aus, und das Anstoßen liefere den fehlenden Sinn nach. Erfunden hat das vermutlich jemand, der sehr gut über Wein reden konnte.</p>
     <p>Die Sprache hilft auch nicht weiter. „Prost" kommt aus dem Lateinischen, <em>prosit</em>, „es möge nützen" — ein Wunsch, kein Befehl, was den Ton erstaunlich gut trifft. Das englische <em>toast</em> geht auf ein Stück geröstetes Brot zurück, das man im 17. Jahrhundert in den Wein legte, um ihn zu verbessern. Warum daraus eine Rede auf den Gastgeber wurde, weiß niemand so genau. Vermutlich hatte jemand zu viel davon getrunken.</p>
-  </div>
-  <figure class="spalte reveal">
-    <div class="framed"><div class="photo" style="--focus:45% 55%"><img src="uploads/bruecke.webp" width="2000" height="1500" alt="Forchheim, 21:13. Über die Brücke, kein Auto." decoding="async" loading="lazy"></div></div>
-    <p class="cap"><span class="t">Forchheim <span class="dot">·</span> 21:13</span><span>Über die Brücke, kein Auto.</span></p>
-  </figure>
-  <div class="text">
     <p>Was das Anstoßen tatsächlich tut, sieht man erst, wenn man es einmal ohne Theorie beobachtet.</p>
     <p>Acht Menschen, die eben noch acht Gespräche geführt haben, tun für eine Sekunde dasselbe. Sie halten inne, heben den Arm, sehen sich an, und es macht ein Geräusch. Dann geht alles weiter — aber es geht anders weiter als vorher. Das Anstoßen ist die kleinste Zeremonie, die wir besitzen. Sie braucht keinen Anlass, keinen Verein, keinen Pfarrer und keine Vorbereitung. Sie funktioniert am Dienstag, funktioniert mit zwei Personen und funktioniert, was gerne vergessen wird, mit Wasser oder Tee genauso gut wie mit Wein. Das Glas ist austauschbar. Die Sekunde nicht.</p>
     <p>Wahrscheinlich ist das die Antwort, die niemand gibt, weil sie zu einfach ist: Man stößt nicht an, weil etwas passiert ist.</p>

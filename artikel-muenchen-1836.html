@@ -774,8 +774,10 @@
     .bar .menu > a:first-child:hover{background:var(--ink);color:var(--paper)}
   }
   */
-  /* T112, T198 Punkt 16: Newsletter-Überschrift ein Satz je Zeile, fester Umbruch nach jedem
-     Satz — seit T198 auf jeder Breite, also auch unter 768px. */
+  /* T112, T198 Punkt 16, T217: Newsletter-Überschrift ein Satz je Zeile, fester Umbruch nach
+     jedem Satz — seit T198 auf jeder Breite, also auch unter 768px. Unter den Journalartikeln
+     steht seit T217 ein anderer, zweizeiliger Text. Die Regel zählt die Sätze nicht, sie bricht
+     nach jedem; eine eigene Regel für drei Zeilen gibt es nicht und braucht es hier nicht. */
   .nl .kopf h2 .s{display:block}
   /* T168: Untergrenze für kleine Schrift auf den Journal-Seiten. Ein Wert, eine Regel: --klein ist ab
      768px 12,5px und darunter 13px. Der Block steht am Ende des Stylesheets, damit er die einzelnen
@@ -988,10 +990,10 @@
 <!-- 9 NEWSLETTER -->
 <section class="nl narrow" id="newsletter">
   <div class="kopf">
-  <h2><span class="s">Aus Forchheim.</span> <span class="s">Ungefähr einmal im Monat.</span> <span class="s">Seltener, wenn nichts passiert ist.</span></h2>
+  <h2><span class="s">Der nächste Text kommt,</span> <span class="s">wenn er fertig ist.</span></h2>
   </div>
   <div class="daten">
-  <p class="lead">Der Betreff ist eine Uhrzeit.</p>
+  <p class="lead">Per Mail, wenn du magst.</p>
   <!-- T182: Das Formular wird normal abgeschickt — kein verstecktes iframe mehr. rapidmail nimmt die
        Adresse an und schickt den Besucher auf danke.html; erst diese Seite bestätigt die Anmeldung.
        Die Bestätigungsmail (Double Opt-in) kommt wie bisher, der zweite Schritt steht auf danke.html. -->

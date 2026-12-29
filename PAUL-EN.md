@@ -584,3 +584,12 @@ Neue EN-Sätze T216:
   Entsprechung zur deutschen Satzfläche „Für einen Abend fährt man keine vierzig Minuten." Sie ist
   deutlich länger als die deutsche; falls sie in der Kachel zu lang wirkt, wäre „Forty minutes seems
   a long way to go for dinner." die Kurzfassung, dann aber nicht mehr wörtlich.
+
+Neue EN-Sätze T217 (nur die Artikelseiten artikel-*-en.html, Abschnitt #newsletter):
+– Überschrift, zwei Zeilen mit festem Umbruch nach „comes": „The next piece comes" / „when it’s
+  ready." Ersetzt die dreizeilige „From Forchheim." / „About once a month." / „Less often if nothing
+  has happened." (DE „Der nächste Text kommt," / „wenn er fertig ist.")
+– Zeile über dem Mailfeld: „By email, if you like." Ersetzt „The subject line is a time of day."
+  (DE „Per Mail, wenn du magst.")
+– Knopf („Eintragen"), die Zeile zum Abmelden und der Newsletter-Block aller übrigen Seiten bleiben
+  unverändert; die dreizeilige Fassung steht dort weiter.

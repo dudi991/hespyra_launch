@@ -1232,33 +1232,32 @@
     section.geschmack .photo{aspect-ratio:3/2;height:auto;width:100%;max-width:100%}
     section.geschmack .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
   }
-  /* T137/T203/T210: Zubereitung ist seit T210 ein einziger Absatz — „Eine Minute. Kürzer haben wir
-     nicht versucht." Die drei Geschmackszeilen stehen jetzt allein in der Kaufbox der Kakaoseite.
-     Mit ihnen sind die Regeln für .mischung und .z hier weg: der Absatzabstand von 1.8em, die
-     Leerzeile vor der dritten Zeile (T206), der Blocksatz der Zeilen und ihr ausgewogener Umbruch
-     (T205). Der Absatz steht weiter in der breiteren Spalte: --zeile-breit = 23.4 × Fließtextgröße.
+  /* T137/T203/T210/T212: Zubereitung ist die h2 mit festem Umbruch — „One scoop. That’s it." /
+     „One minute." — und darunter die Pointe als einziger Absatz. Beide Zeilen der h2 stehen in
+     der Überschriftgröße, ihr Zeilenabstand ist 1.08 statt der 1.04, die .ritual und .geschmack
+     sich teilen; zur Pointe sind es 22px, auf jeder Breite. Die drei Geschmackszeilen stehen seit
+     T210 allein in der Kaufbox der Kakaoseite; mit ihnen sind die Regeln für .mischung und .z hier
+     weg. Der Absatz steht weiter in der breiteren Spalte: --zeile-breit = 23.4 × Fließtextgröße.
      Das Maß kam von der längsten Geschmackszeile (21.95 em) und ist jetzt reichlich; es bleibt,
-     weil an ihm auch der rechte Innenabstand des Textblocks hängt. Kein nowrap: passt eine Zeile
-     nicht, bricht sie lieber selbst um, statt über den Rand zu laufen. Der Abstand zur Bildnaht
-     bleibt mindestens --gap; ab 768px ersetzt diese Regel das padding-right aus T37. Unter 768px
-     volle Spaltenbreite. */
+     weil an ihm auch der rechte Innenabstand des Textblocks hängt. Kein nowrap am Absatz: passt
+     eine Zeile nicht, bricht sie lieber selbst um, statt über den Rand zu laufen. Der Abstand zur
+     Bildnaht bleibt mindestens --gap; ab 768px ersetzt diese Regel das padding-right aus T37.
+     Unter 768px volle Spaltenbreite. */
+  .ritual .text h2{line-height:1.08}
+  .ritual .text h2 .zeile{display:block}
+  .ritual .text .pointe{margin-top:22px}
   @media(min-width:768px){
     section.ritual .text{--zeile-breit:calc(23.4 * clamp(20px, 1.6vw, 24px));
       padding-right:max(var(--gap), calc(50vw - var(--achse) - var(--zeile-breit)))}
     section.ritual .text .lead{width:min(100%, var(--zeile-breit));max-width:none}
   }
-  /* T107: Unter 768px nutzen die Zeilen die volle Spaltenbreite, und Minuten-Zeile wie Schlusssatz brechen fest
-     nach dem ersten Satz. Kein nowrap: passt ein Satz auf sehr schmalen Geräten nicht, bricht er lieber selbst um,
-     statt über den Rand zu laufen. Ab 768px steht jede Zeile für sich (--zeile-breit aus T137). */
+  /* T107/T212: Unter 768px nutzt der Absatz die volle Spaltenbreite. Den festen Umbruch nach dem
+     ersten Satz braucht er nicht mehr: dieser Satz ist seit T212 die zweite Zeile der h2, darunter
+     steht nur noch die Pointe — ein Satz, eine Zeile. Mit ihm sind die Regeln für .minute und ihre
+     .s-Spans weg (T143, T205, T210). Die 22px zur h2 gelten auf jeder Breite und stehen deshalb
+     oben, außerhalb dieses Blocks. */
   @media(max-width:767px){
     section.ritual .text .lead{max-width:none}
-    .ritual .minute .s{display:block}
-    /* T143/T205: Die halbe Zeile zwischen den beiden Zeilen des Absatzes ist seit T205 weg. Beide
-       Zeilen stehen im Zeilenabstand der Schrift — 25px (18px × 1.4). */
-    .ritual .minute .s + .s{margin-top:0}
-    /* T205: Zur h2 sind es 24px statt der 18px von .ritual .text .lead. Die Regel steht hinter
-       denen ab 768px und hat dieselbe Stärke, also gewinnt sie hier. */
-    .ritual .text .minute{margin-top:24px}
   }
   /* T110: Im Vanille-Feld steht nur noch ein Absatz. Er trägt .t1 und damit Größe und Tinte des entfernten
      Geschmacksabsatzes; der Abstand zur h2 bleibt dadurch derselbe. Fester Umbruch nach dem ersten Satz,
@@ -1581,9 +1580,12 @@
   <div class="kacheln">
     <div class="text">
       <p class="label">Preparation</p>
-      <h2>One scoop. That’s it.</h2>
+      <!-- T212: Die Überschrift steht in zwei Zeilen, beide in der Überschriftgröße; der Umbruch
+           steckt im Markup (.zeile), nicht in einem <br>. Die zweite Zeile war bis T212 der erste
+           Satz des Absatzes darunter; dort steht jetzt nur noch die Pointe. -->
+      <h2><span class="zeile">One scoop. That’s it.</span><span class="zeile">One minute.</span></h2>
       <!-- Zeit mit Muster nachmessen -->
-      <p class="lead minute"><span class="s">One minute.</span> <span class="s">We haven’t tried faster.</span></p>
+      <p class="lead pointe">We haven’t tried faster.</p>
     </div>
     <figure class="ritual-kachel reveal">
       <div class="photo" style="--focus:50% 55%"><img src="img/zubereitungHESPYRA.webp" width="1448" height="1086" alt="Full glass of cocoa with the stainless steel scoop engraved 6 g" decoding="async" loading="lazy"></div>

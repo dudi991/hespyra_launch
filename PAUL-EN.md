@@ -543,3 +543,11 @@ T211 (zwei Sätze der Kaufbox, nur kakao-en.html):
 – „With magnesium, L-theanine and saffron. For the start of the evening." Dieselben beiden Sätze wie
   bisher, nur in umgekehrter Reihenfolge: erst was drin ist, dann wofür.
   (DE „Mit Magnesium, L-Theanin und Safran. Für den Anfang des Abends.")
+
+T212 (index-en.html, Abschnitt Preparation):
+Die Überschrift steht jetzt in zwei Zeilen, beide in Überschriftgröße:
+  „One scoop. That’s it."
+  „One minute."
+Darunter, in Fließtextgröße, nur noch die Pointe: „We haven’t tried faster."
+Der Wortlaut ist unverändert — „One minute." ist von der Zeile darunter in die Überschrift gerückt
+und steht nicht doppelt. Das Label „Preparation" bleibt.

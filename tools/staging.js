@@ -67,7 +67,8 @@ function kopiereOrdner(rel) {
 for (const o of MIT) kopiereOrdner(o);
 
 // T208: Mitgenommen werden nur HTML-Seiten und die Ordner aus MIT. Arbeitspapiere im Wurzelordner
-// — LAUNCH-REGELN.md, PAUL-EN.md, FOTOBRIEFING.md — gehen damit nicht mit und stehen auf keinem
+// — LAUNCH-REGELN.md, PAUL-EN.md, FOTOBRIEFING.md, TRACKING.md — gehen damit nicht mit und stehen
+// auf keinem
 // Server. Wer die Liste je erweitert, nimmt sie ausdrücklich aus.
 const seiten = fs.readdirSync(ROOT).filter(f => f.endsWith(".html") && !OHNE.has(f));
 const absolute = [];   // {datei, zeile, treffer}

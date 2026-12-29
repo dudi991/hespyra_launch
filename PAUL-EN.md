@@ -645,3 +645,15 @@ T219 (Englisch):
   die alte deutsche Fassung („wird nicht ausgerufen, sondern durchgesickert") grammatisch schief war.
   Die englische Fassung bildet diesen Fehler nicht nach — sie steht schon als zwei saubere Sätze da,
   und der Gegensatz „nicht ausgerufen" steckt noch darin, im Deutschen seit T219 nicht mehr.
+
+T220 (neue Seite bestaetigt-en.html):
+– Überschrift und ganzer Inhalt: „Confirmed. We’ll be in touch when it’s ready." Das ist das Ziel
+  des Links aus der Bestätigungsmail (Double Opt-in). Aufbau wie danke-en.html, nur ohne Uhrzeit:
+  Der Link wird oft erst Stunden später geklickt. (DE „Bestätigt. Wir melden uns, wenn es so weit
+  ist.")
+– <title> „Confirmed – HESPYRA", Beschreibung „Your sign-up is confirmed." (danke-en.html hat
+  „Noted – HESPYRA" und „Your sign-up is noted.")
+– Die Zeile zum Abmelden und der Rückweg „Back to the start →" stehen wie auf danke-en.html.
+– Erreichbar wird die Seite erst, wenn rapidmail eine zweite Liste oder ein zweites Formular für
+  Englisch bekommt: Beide Sprachfassungen tragen heute in dieselbe Liste ein, und rapidmail kennt
+  nur eine Bestätigungsseite je Formular. Näheres in TRACKING.md.

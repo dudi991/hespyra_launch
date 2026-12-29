@@ -1,99 +1,88 @@
 #!/usr/bin/env node
-// HESPYRA — og-image erzeugen.
+// T221: Schreibt den Block für die Linkvorschauen (Open Graph, Twitter Card) in jede Seite.
+// Aufruf: node tools/og.js [--pruefen]
 //
-//   node tools/og.js                 schreibt img/og-image.png (1200×630)
-//
-// Inhalt: Fläche --paper (#fbfbf9), Hero-Glas rechts, Wortmarke HESPYRA links oben in ink (#14140f). Sonst nichts.
-// Glasbild und Wortmarke kommen aus index.html (src des Hero-Glases, <svg class="wm"> der Kopfzeile) — ändert sich der Hero,
-// genügt ein neuer Lauf.
-//
-// Weder sharp noch canvas sind installiert; gerendert wird deshalb wie in tools/abnahme.js mit headless Chrome über CDP.
-// Voraussetzungen: Node 22+ (fetch und WebSocket eingebaut), Google Chrome oder Chromium (sonst Pfad in CHROME).
+// Hier steht die eine Konstante für den Projektpfad. Jede absolute Adresse in den Metadaten wird
+// daraus gebaut — Bild und Seite. Zieht die Seite um, ändert sich diese Zeile und das Skript läuft
+// einmal durch; sonst müsste man 57 Seiten einzeln anfassen.
+const BASIS = "https://hespyra.com/";
 
-"use strict";
-const fs = require("fs"), path = require("path"), os = require("os");
-const { spawn, execSync } = require("child_process");
-
+const fs = require("fs");
+const path = require("path");
 const ROOT = path.resolve(__dirname, "..");
-const ZIEL = path.join(ROOT, "img", "og-image.png");
-const B = 1200, H = 630;
-const sleep = ms => new Promise(r => setTimeout(r, ms));
+const pruefen = process.argv.includes("--pruefen");
 
-// ---------- Maße ----------
-// Render 1122×1402; das Glas liegt im Bild bei y 22,3–80,2 % und x 22,3–77,6 % (Mitte 49,3 %), wie im Hero gespiegelt.
-const GLAS_OBEN = .223, GLAS_UNTEN = .802, GLAS_MITTE_X = 1 - .493, BILD_VERH = 1122 / 1402;
-const glasHoehe = .80 * H;                               // Glas ≈ 80 % der Fläche
-const bildH = glasHoehe / (GLAS_UNTEN - GLAS_OBEN);
-const bildB = bildH * BILD_VERH;
-const grundlinie = .90 * H;                              // Glas-Unterkante im unteren Drittel
-const bildTop = grundlinie - GLAS_UNTEN * bildH;
-const bildLeft = .72 * B - GLAS_MITTE_X * bildB;         // Glasmitte bei 72 % der Breite (wie im Hero)
-const RAND = 64, WM_H = 28;                              // Wortmarke: Kopfzeile 21 px bei 1280, hier auf 630 px Höhe skaliert
+// Die Vorschaubilder liegen in img/og/, alle 1200 × 630. Fotos als JPG, Navy-Karten als PNG.
+// Erzeugt mit dem Canvas im Browser (T192, T221); die Quellen stehen in img/ und uploads/.
+const FOTO = {           // Artikel mit Foto: dieses Foto, auf 1200 × 630 beschnitten
+  "artikel-muenchen-1836": "artikel-muenchen-1836.jpg",
+  "artikel-november": "artikel-november.jpg",
+  "artikel-oldenburg-2052": "artikel-oldenburg-2052.jpg",
+  "artikel-see": "artikel-see.jpg",
+  "artikel-zweiter-abend": "artikel-zweiter-abend.jpg",
+};
+const SATZ = ["artikel-2114-mail", "artikel-abendkultur-01", "artikel-balkon", "artikel-dienstag",
+  "artikel-italien", "artikel-letzte-runde", "artikel-stadt-nebenan", "artikel-tisch",
+  "artikel-unterschaetzte-abende-01"];   // Artikel mit Satzfläche: Navy-Karte je Sprache
 
-// ---------- Quellen aus der Startseite ----------
-const start = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-const src = (start.match(/<div class="glas"><img src="([^"]+)"/) || [])[1];
-const wm = (start.match(/<svg class="wm"[\s\S]*?<\/svg>/) || [])[0];
-if (!src || !wm) { console.error("Hero-Glas oder Wortmarke in index.html nicht gefunden."); process.exit(2); }
-const bildDatei = path.join(ROOT, src);
-const bildUrl = "data:image/" + path.extname(bildDatei).slice(1) + ";base64," + fs.readFileSync(bildDatei).toString("base64");
-
-const html = `<!doctype html><html><head><meta charset="utf-8"><style>
-  html,body{margin:0;width:${B}px;height:${H}px;overflow:hidden;background:#fbfbf9;color:#14140f}
-  .wm{position:absolute;left:${RAND}px;top:${RAND}px;height:${WM_H}px;width:auto;display:block}
-  .glas{position:absolute;left:${bildLeft.toFixed(1)}px;top:${bildTop.toFixed(1)}px;width:${bildB.toFixed(1)}px;height:${bildH.toFixed(1)}px;
-    transform:scaleX(-1);mix-blend-mode:multiply;filter:brightness(1.01);
-    -webkit-mask-image:linear-gradient(to right,transparent,#000 20%);mask-image:linear-gradient(to right,transparent,#000 20%)}
-</style></head><body>
-${wm.replace(/style="[^"]*"/, "")}
-<img class="glas" src="${bildUrl}" alt="">
-</body></html>`;
-
-function findeChrome() {
-  if (process.env.CHROME) return process.env.CHROME;
-  const kandidaten = [
-    "C:/Program Files/Google/Chrome/Application/chrome.exe",
-    "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
-    path.join(os.homedir(), "AppData/Local/Google/Chrome/Application/chrome.exe"),
-    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-    "/Applications/Chromium.app/Contents/MacOS/Chromium",
-  ];
-  for (const k of kandidaten) if (fs.existsSync(k)) return k;
-  for (const n of ["google-chrome", "google-chrome-stable", "chromium", "chromium-browser"]) {
-    try { return execSync(`command -v ${n}`, { stdio: ["ignore", "pipe", "ignore"] }).toString().trim(); } catch {}
-  }
-  return null;
+function bild(datei) {
+  const en = /-en\.html$/.test(datei);
+  const stamm = datei.replace(/(-en)?\.html$/, "");
+  if (stamm === "kakao") return "kakao.jpg";
+  if (stamm === "loeffel") return "loeffel.jpg";
+  if (/^journal/.test(stamm)) return en ? "journal-en.png" : "journal.png";
+  if (FOTO[stamm]) return FOTO[stamm];                       // beide Sprachen, gleiches Foto
+  if (SATZ.includes(stamm)) return stamm + (en ? "-en" : "") + ".png";
+  return "start.jpg";                                         // Startseite und alle übrigen Seiten
 }
 
-(async () => {
-  const chrome = findeChrome();
-  if (!chrome) { console.error("Chrome/Chromium nicht gefunden. Pfad bitte in CHROME setzen."); process.exit(2); }
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "hespyra-og-"));
-  const seite = path.join(tmp, "og.html");
-  fs.writeFileSync(seite, html);
-  const port = 9800 + Math.floor(Math.random() * 150);
-  const ch = spawn(chrome, ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run", "--no-default-browser-check",
-    `--remote-debugging-port=${port}`, `--user-data-dir=${path.join(tmp, "profil")}`, "about:blank"], { stdio: "ignore" });
-  let ver;
-  for (let i = 0; i < 75 && !ver; i++) { try { ver = await (await fetch(`http://127.0.0.1:${port}/json/version`)).json(); } catch { await sleep(200); } }
-  if (!ver) { console.error("Chrome antwortet nicht auf dem Debug-Port."); ch.kill(); process.exit(1); }
-  const ws = new WebSocket(ver.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
-  let id = 0; const offen = new Map();
-  ws.onmessage = m => { const d = JSON.parse(m.data); if (d.id && offen.has(d.id)) { offen.get(d.id)(d); offen.delete(d.id); } };
-  const cmd = (method, params = {}, sessionId) => new Promise(r => { const i = ++id; offen.set(i, r); ws.send(JSON.stringify({ id: i, method, params, sessionId })); });
-  try {
-    const tgt = (await cmd("Target.createTarget", { url: "about:blank" })).result.targetId;
-    const sid = (await cmd("Target.attachToTarget", { targetId: tgt, flatten: true })).result.sessionId;
-    const c = (m, p) => cmd(m, p, sid);
-    await c("Page.enable"); await c("Runtime.enable");
-    await c("Emulation.setDeviceMetricsOverride", { width: B, height: H, deviceScaleFactor: 1, mobile: false });
-    await c("Page.navigate", { url: "file:///" + seite.replace(/\\/g, "/") });
-    await c("Runtime.evaluate", { expression: "(async()=>{await new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r));await document.querySelector('.glas').decode().catch(()=>{});await new Promise(r=>setTimeout(r,300))})()", awaitPromise: true });
-    const shot = await c("Page.captureScreenshot", { format: "png", clip: { x: 0, y: 0, width: B, height: H, scale: 1 } });
-    fs.writeFileSync(ZIEL, Buffer.from(shot.result.data, "base64"));
-    console.log(`${path.relative(ROOT, ZIEL)} geschrieben (${B}×${H}, Glas aus ${src})`);
-  } finally {
-    ws.close(); ch.kill();
-    await sleep(300); try { fs.rmSync(tmp, { recursive: true, force: true }); } catch {}
+function block(datei, titel, beschreibung) {
+  const en = /-en\.html$/.test(datei);
+  const b = BASIS + "img/og/" + bild(datei);
+  const u = BASIS + (datei === "index.html" ? "" : datei);
+  const e = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  return [
+    `<meta property="og:title" content="${e(titel)}">`,
+    `<meta property="og:description" content="${e(beschreibung)}">`,
+    `<meta property="og:type" content="${/^artikel-/.test(datei) ? "article" : "website"}">`,
+    `<meta property="og:url" content="${u}">`,
+    `<meta property="og:locale" content="${en ? "en_GB" : "de_DE"}">`,
+    `<meta property="og:locale:alternate" content="${en ? "de_DE" : "en_GB"}">`,
+    `<meta property="og:image" content="${b}">`,
+    `<meta property="og:image:width" content="1200">`,
+    `<meta property="og:image:height" content="630">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+    `<meta name="twitter:title" content="${e(titel)}">`,
+    `<meta name="twitter:description" content="${e(beschreibung)}">`,
+    `<meta name="twitter:image" content="${b}">`,
+  ];
+}
+
+const fehler = [];
+let gezaehlt = 0;
+for (const datei of fs.readdirSync(ROOT).filter((n) => n.endsWith(".html")).sort()) {
+  const roh = fs.readFileSync(path.join(ROOT, datei), "utf8");
+  const NL = roh.includes("\r\n") ? "\r\n" : "\n";
+  const zeilen = roh.split(/\r?\n/);
+  const titel = (/^<title>([^<]*)<\/title>/m.exec(roh) || [])[1];
+  const besch = (/<meta name="description" content="([^"]*)">/.exec(roh) || [])[1];
+  if (!titel || !besch) { fehler.push(datei + ": Titel oder Beschreibung fehlt"); continue; }
+  const dort = zeilen.findIndex((z) => /^<meta name="description" content=/.test(z));
+  const alt = zeilen.filter((z) => /^<meta (property="og:|name="twitter:)/.test(z));
+  const neu = block(datei, titel, besch);
+  if (pruefen) {
+    if (alt.join("|") !== neu.join("|")) fehler.push(datei + ": Block weicht ab");
+    const bd = path.join(ROOT, "img", "og", bild(datei));
+    if (!fs.existsSync(bd)) fehler.push(datei + ": Vorschaubild fehlt — " + bild(datei));
+    gezaehlt++;
+    continue;
   }
-})();
+  const ohne = zeilen.filter((z) => !/^<meta (property="og:|name="twitter:)/.test(z));
+  const stelle = ohne.findIndex((z) => /^<meta name="description" content=/.test(z));
+  if (stelle < 0 || dort < 0) { fehler.push(datei + ": Beschreibungszeile nicht gefunden"); continue; }
+  ohne.splice(stelle + 1, 0, ...neu);
+  fs.writeFileSync(path.join(ROOT, datei), ohne.join(NL));
+  gezaehlt++;
+}
+if (fehler.length) { console.error(fehler.join("\n")); process.exitCode = 1; }
+console.log((pruefen ? "geprüft: " : "geschrieben: ") + gezaehlt + " Seiten, Basis " + BASIS);

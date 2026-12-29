@@ -81,9 +81,6 @@ Seitenaufruf und Quelle. Die Zähler selbst stehen bei den Formularen.
 
 ## Offen
 
-- Der Satz in LAUNCH-REGELN.md zu `bestellen_click` (Abschnitt zum Bestellen-Knopf) nennt ein
-  Ereignis, das es seit T220 nicht mehr gibt. Die Datei wird nur auf ausdrückliche Anweisung
-  geändert; der Satz steht also bis dahin falsch da.
 - Auf den sieben Seiten ohne Newsletter-Formular (404, danke, danke-en, datenschutz,
   datenschutz-en, impressum, impressum-en) steht noch ein Handler aus der Zeit vor T182
   („Newsletter: nach Absenden eine Zeile", sucht `#nlform` und findet nichts). Er zählt nichts und

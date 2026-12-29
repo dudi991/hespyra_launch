@@ -29,12 +29,14 @@
 <link rel="alternate" hreflang="de" href="bestaetigt.html">
 <link rel="alternate" hreflang="en" href="bestaetigt-en.html">
 <link rel="alternate" hreflang="x-default" href="bestaetigt.html">
-<!-- T220: Hier gibt es keinen Merker und keine Sprachweiche. Der Besucher kommt über den Link aus
-     der Bestätigungsmail, oft erst Stunden später und in einem anderen Tab; der Merker der
-     Anmeldung liegt dann nicht mehr vor. rapidmail kennt ohnehin nur eine Zielseite je Formular —
-     beide Sprachfassungen tragen in dieselbe Liste ein. Diese Seite steht bereit und ist über
-     Kopfzeile und hreflang verlinkt; erreichbar wird sie erst, wenn es in rapidmail eine zweite
-     Liste oder ein zweites Formular gibt. -->
+<!-- T220/T222: Hier gibt es keinen Merker und keine eigene Sprachweiche. Der Besucher kommt über
+     den Link aus der Bestätigungsmail, oft erst Stunden später und in einem anderen Tab; der
+     Merker der Anmeldung liegt dann nicht mehr vor. rapidmail kennt ohnehin nur eine Zielseite je
+     Formular — beide Sprachfassungen tragen in dieselbe Liste ein, und dort steht bestaetigt.html.
+     Auf diese Seite kommt seit T222, wessen Browsersprache nicht mit „de" beginnt: bestaetigt.html
+     leitet dann hierher weiter. Von hier wird nicht zurückgeleitet, sonst liefen die beiden Seiten
+     im Kreis; der Sprachschalter führt wie überall nach Wunsch zurück. Gezählt wird unten,
+     einmal. -->
 <script>
   document.documentElement.className+=' js';
   /* T200 Punkt 1: Von 18:00 bis 04:59 Uhr nach der Uhr des Besuchers steht die Kopfzeile in Navy.

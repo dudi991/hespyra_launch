@@ -20,8 +20,8 @@ gleichen Stil mit „Noch nicht zu haben. Eine Mail, wenn doch." (EN seit T122 �
 ready."). Seit T123 springt er nicht mehr zum Newsletter, sondern klappt darunter ein E-Mail-Feld auf.
 Es trägt seit T124 in dieselbe rapidmail-Liste ein wie der Newsletter — eine Liste, eine Abmeldung.
 Seit T144 steht das auf der Startseite nicht mehr: dort führen „Zum Kakao" und „Zum Löffel" auf die
-Verkaufsseiten, die Anmeldung gibt es nur dort. Die Kennung cartbtn bleibt am Knopf der Startseite,
-daran hängt das Umami-Ereignis bestellen_click.
+Verkaufsseiten, die Anmeldung gibt es nur dort. Die Kennung cartbtn bleibt am Knopf der Startseite.
+Ereignisse und ihre Bedeutung stehen in TRACKING.md.
 Zum Launch zurück auf „In den Warenkorb"; der Rückweg steht als Kommentar im HTML.
 
 Geschmacksgarantie: Bedingungen vor Launch festlegen und rechtlich prüfen.
@@ -90,3 +90,7 @@ Erfolgsseite der Anmeldung (T184): Beim Umzug auf die Domain: Erfolgsseite im ra
 https://hespyra.com/danke.html ändern. rapidmail kennt nur eine; die englische erreicht, wer sich auf
 einer englischen Seite angemeldet hat — das Formular merkt sich die Sprache, danke.html leitet dann
 auf danke-en.html weiter.
+
+Bestätigungsseite (T220/T222): Beim Umzug auf die Domain: Zielseite nach Bestätigung im
+rapidmail-Formular auf https://hespyra.com/bestaetigt.html ändern. Auch hier kennt rapidmail nur
+eine; bestaetigt.html leitet nach der Browsersprache auf bestaetigt-en.html weiter.

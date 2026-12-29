@@ -29,13 +29,27 @@
 <link rel="alternate" hreflang="de" href="bestaetigt.html">
 <link rel="alternate" hreflang="en" href="bestaetigt-en.html">
 <link rel="alternate" hreflang="x-default" href="bestaetigt.html">
-<!-- T220: Hier gibt es keine Sprachweiche wie auf der Danke-Seite. Der Besucher kommt über den
-     Link aus der Bestätigungsmail, oft erst Stunden später und in einem anderen Tab; der Merker
-     der Anmeldung liegt dann nicht mehr vor, und mit ihm fehlt die Sprache. rapidmail kennt
-     ohnehin nur eine Zielseite je Formular — beide Sprachfassungen tragen in dieselbe Liste ein.
-     Die englische Fassung dieser Seite steht als bestaetigt-en.html bereit, verlinkt über die
-     Kopfzeile und hreflang; erreichbar wird sie erst, wenn es in rapidmail eine zweite Liste
-     oder ein zweites Formular gibt. -->
+<!-- T220/T222: Der Besucher kommt über den Link aus der Bestätigungsmail, oft erst Stunden später
+     und in einem anderen Tab; der Merker der Anmeldung liegt dann nicht mehr vor, und mit ihm
+     fehlt die Sprache. rapidmail kennt ohnehin nur eine Zielseite je Formular — beide
+     Sprachfassungen tragen in dieselbe Liste ein, und diese Adresse steht dort. Darum entscheidet
+     seit T222 die Browsersprache: beginnt sie nicht mit „de", geht es hier sofort weiter auf
+     bestaetigt-en.html. Kein Speicher, kein Merker, kein Eintrag in der Verlaufsliste
+     (location.replace) — der Zurück-Knopf führt also dorthin, wo der Besucher herkam.
+     Wer über den Sprachschalter von der englischen Fassung kommt, wird nicht zurückgeschickt:
+     dann steht die eigene Seite im Referrer. Gezählt wird auf der Seite, die stehen bleibt; die
+     Weiche setzt dafür unten das Flag hespyraWeiter. -->
+<script>
+  (function(){
+    var her=(document.referrer||'').split('#')[0].split('?')[0];
+    if(/\/bestaetigt(-en)?\.html$/.test(her))return;           // Sprachschalter: hier bleiben
+    var s=(navigator.language||navigator.userLanguage||'').toLowerCase();
+    if(s.indexOf('de')===0)return;
+    window.hespyraWeiter=true;
+    location.replace('bestaetigt-en.html');
+  })();
+</script>
+
 <script>
   document.documentElement.className+=' js';
   /* T200 Punkt 1: Von 18:00 bis 04:59 Uhr nach der Uhr des Besuchers steht die Kopfzeile in Navy.
@@ -1295,7 +1309,10 @@
   // Link kommt aus der Mail, oft erst Stunden später, in einem anderen Tab oder auf einem anderen
   // Gerät — der Merker der Anmeldung liegt dort nicht mehr. Darum steht als quelle „unbekannt".
   // Die Anläufe für das mit defer geladene Umami stecken in window.hespyraSpur.
-  (function(){if(window.hespyraSpur)window.hespyraSpur('anmeldung_bestaetigt','unbekannt');})();
+  // T222: Nicht zählen, wenn die Sprachweiche gerade auf bestaetigt-en.html weiterleitet — dort
+  // zählt dieselbe Zeile. So bleibt es bei genau einem Ereignis je Bestätigung.
+  (function(){if(window.hespyraWeiter)return;
+    if(window.hespyraSpur)window.hespyraSpur('anmeldung_bestaetigt','unbekannt');})();
 </script>
 
 </body>

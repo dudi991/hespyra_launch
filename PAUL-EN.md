@@ -627,3 +627,21 @@ T218 — die englischen Seiten, sieben Punkte. Britisches Englisch.
 7. Footer: „Evening office hours. 18:00–21:00, Berlin time. Whoever picks up works here." statt
    „Call us in the evening, 18:00–21:00, Berlin time. Whoever answers works here." Zwei Sätze in
    einer Zeile, wie im deutschen Footer („Abendsprechstunde 18–21 Uhr. Wer abhebt, arbeitet hier.").
+
+T219 (Englisch):
+– Footer aller EN-Seiten: „Evening office hours. Tuesdays and Thursdays, 18:00–21:00, Berlin time."
+  / „Whoever picks up works here." Die Wochentage sind neu; die Zeile davor hieß nur „Evening office
+  hours. 18:00–21:00, Berlin time." (DE „Abendsprechstunde. Dienstags und donnerstags, 18–21 Uhr." /
+  „Wer abhebt, arbeitet hier.")
+– impressum-en.html, Kontakt: „(evening line, Tuesdays and Thursdays, 18:00–21:00)" statt
+  „(evening line, 18–21)". Die Zeile im Impressum ist kürzer als die im Footer und nennt die
+  Zeitzone nicht; sie steht neben einer deutschen Telefonnummer. (DE „(Abendsprechstunde
+  dienstags und donnerstags, 18–21 Uhr)")
+– Der Safranpunkt zwischen E-Mail und Telefonnummer leuchtet entsprechend nur noch dienstags und
+  donnerstags zwischen 18:00 und 20:59 Uhr Berliner Zeit. Das gilt auf beiden Sprachfassungen; der
+  Text der Vorlesehilfe („jetzt erreichbar") bleibt.
+– artikel-letzte-runde-en.html bleibt unverändert: „The end of the evening isn’t called out. It
+  seeps in." Der deutsche Satz wurde zu „Dass der Abend zu Ende ist, sickert langsam durch.", weil
+  die alte deutsche Fassung („wird nicht ausgerufen, sondern durchgesickert") grammatisch schief war.
+  Die englische Fassung bildet diesen Fehler nicht nach — sie steht schon als zwei saubere Sätze da,
+  und der Gegensatz „nicht ausgerufen" steckt noch darin, im Deutschen seit T219 nicht mehr.

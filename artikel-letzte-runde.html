@@ -945,7 +945,7 @@
     <p>Kurz vor elf greift der Wirt hinter die Theke, zieht an einer kleinen Messingglocke und ruft einen Satz, den seit hundert Jahren jeder kennt: Last orders, please. Danach hat man zwanzig Minuten, um zu trinken, was man bestellt hat. Dann ist Schluss, und zwar für alle gleichzeitig.</p>
     <p>Das Erstaunliche daran ist nicht die Glocke. Es ist, dass ein ganzer Raum gemeinsam erfährt, dass der Abend endet, und sich gemeinsam dazu verhält. Manche bestellen noch etwas. Manche stehen auf. Alle wissen, woran sie sind.</p>
     <p>Diese Glocke ist ein Kriegsprodukt. 1915 beschloss die britische Regierung, dass Munitionsarbeiter zu viel tranken und dadurch zu langsam produzierten, und führte Sperrstunden ein. Der Krieg endete, die Sperrstunde blieb — neunzig Jahre lang, bis 2005. Ein ganzes Land hat gelernt, seinen Abend nach einer Verordnung zu beenden, die für Granatenfabriken gedacht war.</p>
-    <p>In Spanien passiert das Gegenteil, und es passiert gar nicht. Es gibt Bars, in denen zwar irgendwann abgerechnet wird, aber niemand kündigt etwas an. Das Licht bleibt, wie es ist. Man merkt, dass es Zeit ist, weil die Kellner sich setzen. Das Ende des Abends wird nicht ausgerufen, sondern durchgesickert.</p>
+    <p>In Spanien passiert das Gegenteil, und es passiert gar nicht. Es gibt Bars, in denen zwar irgendwann abgerechnet wird, aber niemand kündigt etwas an. Das Licht bleibt, wie es ist. Man merkt, dass es Zeit ist, weil die Kellner sich setzen. Dass der Abend zu Ende ist, sickert langsam durch.</p>
     <p>In Japan gibt es Lokale, die den Gast höflich hinauskomplimentieren, indem sie ihm etwas sehr Kleines bringen — einen letzten Tee, eine Süßigkeit — und dabei nichts sagen müssen. In Deutschland sagt jemand „wir würden dann gern kassieren“, was ungefähr dasselbe bedeutet und deutlich weniger elegant klingt.</p>
     <p>Man kann darüber streiten, welche Variante die angenehmere ist. Interessanter ist, dass sie alle dasselbe Problem lösen, und zwar ein Problem, das man zu Hause nicht hat: Jemand muss den Abend für beendet erklären, und niemand möchte derjenige sein.</p>
     <p>Deshalb haben Kulturen dafür Zeichen erfunden. Die Glocke. Das Licht. Der Tee. Der Kellner, der sich setzt. Alles Umwege, damit niemand sagen muss: Es ist vorbei.</p>
@@ -1001,7 +1001,7 @@
 <a href="kakao.html">Bestellen</a>
     </div>
     <div>
-      <span class="soft">Abendsprechstunde 18–21 Uhr. Wer abhebt, arbeitet hier.</span><br>
+      <span class="soft">Abendsprechstunde. Dienstags und donnerstags, 18–21 Uhr. Wer abhebt, arbeitet hier.</span><br>
       <a href="mailto:hallo@hespyra.com">hallo@hespyra.com</a> <span class="jetzt" aria-hidden="true">·</span> <a href="tel:+491727599218">0172 7599218</a><br>
       <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a><br>
       <a href="https://www.instagram.com/hespyra/" target="_blank" rel="noopener" aria-label="HESPYRA auf Instagram">Instagram</a>
@@ -1016,7 +1016,8 @@
      Kopf der Seite, weil die Kopfzeile am Abend sie vor dem ersten Zeichnen braucht. -->
 <script>
   (function(){
-    var TAGE=[0,1,2,3,4,5,6];   // Wochentage der Sprechstunde, 0 = Sonntag. Voreinstellung: täglich.
+    // T219: Die Sprechstunde ist dienstags und donnerstags. 0 = Sonntag, also 2 und 4.
+    var TAGE=[2,4];
     var VON=18, BIS=21;         // ab 18:00, letzte Minute 20:59
     var NOTIERT='Notiert.';
 
@@ -1025,7 +1026,12 @@
     // vor dem ersten Zeichnen. ?uhr=HH:MM kennt weiter nur diese eine Stelle.
     window.hespyraHHMM=function(berlin){var u=window.hespyraUhr(berlin);return zahl(u[0])+':'+zahl(u[1])};
     // Wochentag in Deutschland. Über das Datum in Berlin, nicht über die Zeitzone des Besuchers.
-    function tag(){try{
+    // T219: Seit die Sprechstunde nur an zwei Tagen liegt, wirkt ?tag=0..6 auch hier — sonst ließe
+    // sich der Punkt nur an einem echten Dienstag oder Donnerstag ansehen. Dieselbe Testhilfe wie
+    // in window.hespyraWtag, nur hat nicht jede Seite diese Funktion; darum steht sie auch hier.
+    function tag(){
+      var q=/[?&]tag=([0-6])(?!\d)/.exec(location.search); if(q)return +q[1];
+      try{
       var s=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
       return new Date(s+'T00:00:00Z').getUTCDay();
     }catch(e){return new Date().getDay()}}

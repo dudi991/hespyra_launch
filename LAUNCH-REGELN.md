@@ -71,9 +71,12 @@ bleibt, Hover und Fokus bleiben Safran. Ohne JavaScript bleibt die helle Fassung
 
 Safranpunkt (T154, T155): Der Punkt in Safran #C24F16 bedeutet auf der ganzen Website „jetzt". Er
 steht zwischen Ort und Uhrzeit in der Kopfzeile und in den Bildunterschriften der Momente. In der
-Sprechzeit (18:00–20:59 Uhr, Europe/Berlin, nicht die Uhr des Besuchers) färbt sich der Trennpunkt
-zwischen E-Mail und Telefonnummer im Footer safran. Außerhalb der Sprechzeit bleibt er grau. Es gibt
-keinen zusätzlichen Punkt.
+Sprechzeit (dienstags und donnerstags, 18:00–20:59 Uhr, Europe/Berlin, nicht die Uhr des Besuchers;
+Wochentag und Uhrzeit beide dort, Sommerzeit über Intl) färbt sich der Trennpunkt zwischen E-Mail
+und Telefonnummer im Footer safran. Außerhalb der Sprechzeit bleibt er grau. Es gibt keinen
+zusätzlichen Punkt. Der Footer nennt dieselbe Zeit: „Abendsprechstunde. Dienstags und donnerstags,
+18–21 Uhr." (T219). Ändert sich die Sprechzeit, ändern sich beide Stellen zusammen — die
+Wochentage stehen als TAGE am Anfang des Footer-Skripts jeder Seite.
 
 Safran (T198): Safran steht im Punkt und färbt Links beim Überfahren und bei Tastaturfokus. Sonst
 wird Safran nicht benutzt: kein Hinweis, kein Knopf, keine Fläche.

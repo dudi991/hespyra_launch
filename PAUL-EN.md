@@ -526,3 +526,12 @@ Neue EN-Sätze T208 (Arbeitsfassung, bitte prüfen):
   afternoon" die Ausweichfassung.
 – index-en.html, Zubereitung, letzte Zeile: „Opinion in the house is divided. Hence two glasses."
   (DE „Im Haus gibt es dazu zwei Meinungen. Und zwei Gläser.") „Hence" steht für das trockene „Und".
+
+T210 (Geschmackszeilen umgezogen, ein Satz fällt weg):
+– index-en.html, Abschnitt Zubereitung: Die drei Geschmackszeilen stehen dort nicht mehr. Der
+  Abschnitt endet jetzt mit „One minute. We haven’t tried faster."
+– kakao-en.html, Kaufbox: Unter „Cocoa with real vanilla." stehen jetzt drei Zeilen statt zwei, die
+  dritte ist „Opinion in the house is divided." (DE „Im Haus gibt es dazu zwei Meinungen.") Sie kommt
+  unverändert von der Startseite.
+– „Hence two glasses." aus T208 kommt nirgends mehr vor; der deutsche Zusatz „Und zwei Gläser."
+  ebenfalls nicht.

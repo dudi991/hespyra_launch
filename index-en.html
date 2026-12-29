@@ -1232,21 +1232,16 @@
     section.geschmack .photo{aspect-ratio:3/2;height:auto;width:100%;max-width:100%}
     section.geschmack .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
   }
-  /* T137/T203: Zubereitung sind zwei Absätze — Minute und Mischung. Beide in Tinte, in derselben
-     Größe und Stärke; die gedämpfte zweite Zeile der alten Variantenpaare gibt es nicht mehr. Der
-     hintere besteht aus drei Zeilen mit festem Umbruch (.z). Der dritte Absatz, der Satz zum Zucker,
-     ist seit T203 weg. Zwischen den Absätzen 1.8em — gut eine
-     Leerzeile mehr als der Zeilenabstand (1.4); innerhalb eines Absatzes bleibt er normal.
-     Beide Absätze stehen in derselben, breiteren Spalte: --zeile-breit = 23.4 × Fließtextgröße
-     (die längste misst 21.95 em (DE 24.95 em), der Rest ist Reserve für Ersatzschriften). Kein nowrap: passt eine Zeile nicht, bricht sie
-     lieber selbst um, statt über den Rand zu laufen. Der Abstand zur Bildnaht bleibt mindestens --gap;
-     ab 768px ersetzt diese Regel das padding-right aus T37. Unter 768px volle Spaltenbreite. */
-  .ritual .text .lead .z{display:block}
-  .ritual .text .mischung{margin-top:1.8em}
-  /* T206: Vor „Opinion in the house is divided." steht eine Leerzeile — die dritte Satzzeile
-     der Mischung bekommt nach oben denselben Abstand wie die Gruppen untereinander. Die beiden
-     Zeilen davor bleiben ein Paar, und „Eine Minute." bleibt bei „Kürzer haben wir nicht versucht.". */
-  .ritual .text .mischung .z:last-child{margin-top:1.8em}
+  /* T137/T203/T210: Zubereitung ist seit T210 ein einziger Absatz — „Eine Minute. Kürzer haben wir
+     nicht versucht." Die drei Geschmackszeilen stehen jetzt allein in der Kaufbox der Kakaoseite.
+     Mit ihnen sind die Regeln für .mischung und .z hier weg: der Absatzabstand von 1.8em, die
+     Leerzeile vor der dritten Zeile (T206), der Blocksatz der Zeilen und ihr ausgewogener Umbruch
+     (T205). Der Absatz steht weiter in der breiteren Spalte: --zeile-breit = 23.4 × Fließtextgröße.
+     Das Maß kam von der längsten Geschmackszeile (21.95 em) und ist jetzt reichlich; es bleibt,
+     weil an ihm auch der rechte Innenabstand des Textblocks hängt. Kein nowrap: passt eine Zeile
+     nicht, bricht sie lieber selbst um, statt über den Rand zu laufen. Der Abstand zur Bildnaht
+     bleibt mindestens --gap; ab 768px ersetzt diese Regel das padding-right aus T37. Unter 768px
+     volle Spaltenbreite. */
   @media(min-width:768px){
     section.ritual .text{--zeile-breit:calc(23.4 * clamp(20px, 1.6vw, 24px));
       padding-right:max(var(--gap), calc(50vw - var(--achse) - var(--zeile-breit)))}
@@ -1258,20 +1253,12 @@
   @media(max-width:767px){
     section.ritual .text .lead{max-width:none}
     .ritual .minute .s{display:block}
-    /* T143/T205: Die halbe Zeile zwischen den beiden Zeilen eines Absatzes ist seit T205 weg. Alle
-       Zeilen des Blocks stehen gleich weit auseinander — 25px, der Zeilenabstand der Schrift
-       (18px × 1.4) —, gleich ob dort ein neuer Satz beginnt oder eine Zeile umbricht. */
-    .ritual .minute .s + .s,.ritual .text .lead .z + .z{margin-top:0}
-    /* T205: Zwischen den beiden Absätzen steht damit genau eine Leerzeile: 1.4em statt der 1.8em,
-       die ab 768px gelten. Zur h2 sind es 24px statt der 18px von .ritual .text .lead. Beide Regeln
-       stehen hinter denen ab 768px und haben dieselbe Stärke, also gewinnen sie hier. */
+    /* T143/T205: Die halbe Zeile zwischen den beiden Zeilen des Absatzes ist seit T205 weg. Beide
+       Zeilen stehen im Zeilenabstand der Schrift — 25px (18px × 1.4). */
+    .ritual .minute .s + .s{margin-top:0}
+    /* T205: Zur h2 sind es 24px statt der 18px von .ritual .text .lead. Die Regel steht hinter
+       denen ab 768px und hat dieselbe Stärke, also gewinnt sie hier. */
     .ritual .text .minute{margin-top:24px}
-    .ritual .text .mischung{margin-top:1.4em}
-    .ritual .text .mischung .z:last-child{margin-top:1.4em}
-    /* T205: Die Satzzeilen brechen ausgewogen statt mit zwei Wörtern Rest — „With milk or oat drink," / „round and soft."
-       Die Minuten-Zeile behält text-wrap:pretty (T107); .z ist display:block und damit ein eigener
-       Block, auf den die Regel greift. */
-    .ritual .text .lead .z{text-wrap:balance}
   }
   /* T110: Im Vanille-Feld steht nur noch ein Absatz. Er trägt .t1 und damit Größe und Tinte des entfernten
      Geschmacksabsatzes; der Abstand zur h2 bleibt dadurch derselbe. Fester Umbruch nach dem ersten Satz,
@@ -1597,7 +1584,6 @@
       <h2>One scoop. That’s it.</h2>
       <!-- Zeit mit Muster nachmessen -->
       <p class="lead minute"><span class="s">One minute.</span> <span class="s">We haven’t tried faster.</span></p>
-      <p class="lead mischung"><span class="z">With water, light and earthy.</span><span class="z">With milk or oat drink, round and soft.</span><span class="z">Opinion in the house is divided. Hence two glasses.</span></p>
     </div>
     <figure class="ritual-kachel reveal">
       <div class="photo" style="--focus:50% 55%"><img src="img/zubereitungHESPYRA.webp" width="1448" height="1086" alt="Full glass of cocoa with the stainless steel scoop engraved 6 g" decoding="async" loading="lazy"></div>

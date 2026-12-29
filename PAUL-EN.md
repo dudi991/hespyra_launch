@@ -563,3 +563,9 @@ T213 (was-drin-ist-en.html, drei Stellen):
   Die Zeile „30 evenings per tin." entfällt dafür. Der Link bleibt „See the tin →"; auf Deutsch heißt
   er jetzt „Zum Kakao →" statt „Zur Dose →", weil die Dose schon in der Überschrift steht. Beide
   führen unverändert auf die Kakaoseite.
+
+T214 (was-drin-ist-en.html, Formulation notes):
+– Neuer vierter und letzter Eintrag nach „Cocoa": Stichwort „Coconut milk powder", Satz „We hadn’t
+  expected how long one can talk about coconut milk powder." (DE „Kokosmilchpulver" / „Wir hatten
+  nicht damit gerechnet, wie lange man sich über Kokosmilchpulver unterhalten kann.")
+  Das Stichwort wiederholt sich absichtlich im Satz, wie im Deutschen.

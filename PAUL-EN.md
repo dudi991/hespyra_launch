@@ -569,3 +569,18 @@ T214 (was-drin-ist-en.html, Formulation notes):
   expected how long one can talk about coconut milk powder." (DE „Kokosmilchpulver" / „Wir hatten
   nicht damit gerechnet, wie lange man sich über Kokosmilchpulver unterhalten kann.")
   Das Stichwort wiederholt sich absichtlich im Satz, wie im Deutschen.
+
+Neue EN-Sätze T216:
+– journal-en.html, Unterzeile unter der h1: „More happens in the evening than anyone mentions the
+  next day." (DE „Abends passiert mehr, als man am nächsten Tag erzählt.")
+– Rubrik Evening Culture, Beschreibung auf journal-en.html und journal-abendkultur-en.html: „Other
+  countries have evenings too. Some of them longer." Ersetzt „How other countries and other times
+  keep the evening." (DE „Andere Länder haben den Abend auch. Teilweise länger.")
+– journal-unternehmungen-en.html, leere Rubrik: „Nothing here yet. We’d already taken our shoes
+  off." Ersetzt „Not yet." (DE „Hier steht noch nichts. Wir hatten die Schuhe schon aus.")
+  Der Satz spielt auf die Rubrikbeschreibung an („Things worth putting your shoes back on for.").
+– N° 010 The town next door, Satzfläche: „Forty minutes on a train seems rather a long way to go for
+  dinner." Das ist die zweite Zeile des herausgehobenen Gedankens, wörtlich aus dem Artikel — die
+  Entsprechung zur deutschen Satzfläche „Für einen Abend fährt man keine vierzig Minuten." Sie ist
+  deutlich länger als die deutsche; falls sie in der Kachel zu lang wirkt, wäre „Forty minutes seems
+  a long way to go for dinner." die Kurzfassung, dann aber nicht mehr wörtlich.

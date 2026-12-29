@@ -1232,8 +1232,9 @@
     section.geschmack .photo{aspect-ratio:3/2;height:auto;width:100%;max-width:100%}
     section.geschmack .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
   }
-  /* T137/T203/T210/T212: Zubereitung ist die h2 mit festem Umbruch — „One scoop. That’s it." /
-     „One minute." — und darunter die Pointe als einziger Absatz. Beide Zeilen der h2 stehen in
+  /* T137/T203/T210/T212/T218: Zubereitung ist die h2 mit festem Umbruch — „One scoop." /
+     „One minute." — und darunter die Pointe als einziger Absatz. Seit T218 steht in der ersten
+     Zeile nur das Wort, der Zusatz dazu ist in die Pointe gewandert. Beide Zeilen der h2 stehen in
      der Überschriftgröße, ihr Zeilenabstand ist 1.08 statt der 1.04, die .ritual und .geschmack
      sich teilen; zur Pointe sind es 22px, auf jeder Breite. Die drei Geschmackszeilen stehen seit
      T210 allein in der Kaufbox der Kakaoseite; mit ihnen sind die Regeln für .mischung und .z hier
@@ -1582,10 +1583,11 @@
       <p class="label">Preparation</p>
       <!-- T212: Die Überschrift steht in zwei Zeilen, beide in der Überschriftgröße; der Umbruch
            steckt im Markup (.zeile), nicht in einem <br>. Die zweite Zeile war bis T212 der erste
-           Satz des Absatzes darunter; dort steht jetzt nur noch die Pointe. -->
-      <h2><span class="zeile">One scoop. That’s it.</span><span class="zeile">One minute.</span></h2>
+           Satz des Absatzes darunter; dort steht jetzt nur noch die Pointe. Seit T218 steht in der
+           ersten Zeile nur noch „One scoop." — der Zusatz dazu ist in die Pointe gewandert. -->
+      <h2><span class="zeile">One scoop.</span><span class="zeile">One minute.</span></h2>
       <!-- Zeit mit Muster nachmessen -->
-      <p class="lead pointe">We haven’t tried faster.</p>
+      <p class="lead pointe">We could probably beat that. We haven’t tried.</p>
     </div>
     <figure class="ritual-kachel reveal">
       <div class="photo" style="--focus:50% 55%"><img src="img/zubereitungHESPYRA.webp" width="1448" height="1086" alt="Full glass of cocoa with the stainless steel scoop engraved 6 g" decoding="async" loading="lazy"></div>
@@ -1678,7 +1680,7 @@
            T144: Bis dahin führt der Knopf auf die Verkaufsseite statt in einen Warenkorb; die
            Anmeldung steht nur noch dort. Die Kennung bleibt cartbtn, daran hängt das
            Umami-Ereignis bestellen_click. -->
-      <a class="btn rand zum-kakao" id="cartbtn" href="kakao-en.html">See the tin <span class="arw">→</span></a>
+      <a class="btn rand zum-kakao" id="cartbtn" href="kakao-en.html">See the cocoa <span class="arw">→</span></a>
       <p class="small soft nb">No subscription. Reorder whenever you like.</p>
       <!-- T141: Kicker über dem Löffelbild, im Stil der Verkaufsseiten. Der Abstand, der bisher über
            der figure stand, steht jetzt über ihm; zum Bild bleiben die 20px, die jeder Kicker der
@@ -1763,7 +1765,7 @@
   </div>
   <div class="links"><a class="link" href="journal-en.html">Read the journal</a></div>
   <div class="schluss">
-    <p class="schluss-zeit"><span class="sc-zeitteil">It’s <span id="sc-zeit">--<span class="dp">:</span>--</span>.</span> <span id="sc-satz">You’ve still got an evening.</span></p>
+    <p class="schluss-zeit"><span class="sc-zeitteil">It’s <span id="sc-zeit">--<span class="dp">:</span>--</span>.</span> <span id="sc-satz">The evening is still yours.</span></p>
   </div>
 </section>
 </div>
@@ -1797,7 +1799,7 @@
 <a href="kakao-en.html">Order</a>
     </div>
     <div>
-      <span class="soft">Call us in the evening, 18:00–21:00, Berlin time. Whoever answers works here.</span><br>
+      <span class="soft">Evening office hours. 18:00–21:00, Berlin time. Whoever picks up works here.</span><br>
       <a href="mailto:hallo@hespyra.com">hallo@hespyra.com</a> <span class="jetzt" aria-hidden="true">·</span> <a href="tel:+491727599218">+49 172 7599218</a><br>
       <a href="impressum-en.html">Legal notice</a> · <a href="datenschutz-en.html">Privacy</a><br>
       <a href="https://www.instagram.com/hespyra/" target="_blank" rel="noopener" aria-label="HESPYRA on Instagram">Instagram</a>

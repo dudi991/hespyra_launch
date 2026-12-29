@@ -593,3 +593,37 @@ Neue EN-Sätze T217 (nur die Artikelseiten artikel-*-en.html, Abschnitt #newslet
   (DE „Per Mail, wenn du magst.")
 – Knopf („Eintragen"), die Zeile zum Abmelden und der Newsletter-Block aller übrigen Seiten bleiben
   unverändert; die dreizeilige Fassung steht dort weiter.
+
+T218 — die englischen Seiten, sieben Punkte. Britisches Englisch.
+
+1. index-en.html, Preparation: h2 „One scoop." / „One minute." (der Zusatz „That’s it." entfällt),
+   Pointe „We could probably beat that. We haven’t tried." statt „We haven’t tried faster."
+   Die deutsche Fassung bleibt „Ein Löffel reicht." / „Eine Minute." / „Kürzer haben wir nicht
+   versucht." — die englische Pointe sagt dasselbe in zwei Sätzen.
+2. kakao-en.html, Geschmackszeilen: „Light and earthy with water." / „Smooth and mellow with milk or
+   oat drink." / „Our household is divided." Die Zeilen beginnen jetzt mit dem Geschmack statt mit
+   dem Getränk, und „Our household" steht für „Im Haus".
+3. Produktlinks: „See the cocoa" statt „See the tin" (index-en.html, loeffel-en.html,
+   was-drin-ist-en.html). Pfeile und Ziele unverändert. Deutsch heißt der Link seit T213/T215
+   ebenfalls „Zum Kakao".
+4. Die Rubrik heißt „Outings" statt „Ventures" — Inhaltsverzeichnis, Rubrikseite, Meta-Zeilen und
+   Titel-Tag. Dateiname (journal-unternehmungen-en.html) und URL bleiben.
+5. Journal-Überschriften durchgehend sentence case:
+   – „Last orders" (war „Last Orders")
+   – „Half past six in Italy" (war „Half Past Six in Italy")
+   – „Why do we clink glasses, anyway?" (war „Why Do We Clink Glasses, Anyway?")
+   – „The second evening" (war „The Second Evening")
+   – „Three square metres" (war „Three Square Metres")
+   – „The table goes outside" (war „The Table Goes Outside")
+   – „People who still go into the water at eight" (war „People Who Still Go Into the Water at Eight")
+   – „The dinner that goes on too long" (war „The Dinner That Goes On Too Long")
+   – Rubriken: „Evening culture", „100 people. 100 evenings."
+   Unverändert: „ORTSZEIT", die Personennamen Katharina Wiesner und Hendrik Sasse, „November" und
+   alle Titel, die schon sentence case waren. Geändert wurde jeweils überall, wo der Titel steht:
+   Überschrift, Kachel, Weiterlink, <title> und og:title.
+6. Schlusszeile auf Navy: Der Grundsatz im Markup, also ohne JavaScript und als Rückfall, lautet
+   „The evening is still yours." statt „You’ve still got an evening." Die sechs Tageszeit-Sätze aus
+   T153 („A matter of definition." bis „Still evening.") und „It’s HH:MM." bleiben unverändert.
+7. Footer: „Evening office hours. 18:00–21:00, Berlin time. Whoever picks up works here." statt
+   „Call us in the evening, 18:00–21:00, Berlin time. Whoever answers works here." Zwei Sätze in
+   einer Zeile, wie im deutschen Footer („Abendsprechstunde 18–21 Uhr. Wer abhebt, arbeitet hier.").

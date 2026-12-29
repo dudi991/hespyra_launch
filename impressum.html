@@ -896,6 +896,35 @@
     footer .sprech .s{display:block;text-wrap:balance}
     footer .sprech + br{display:none}
   }
+  /* T225: Bis 640px steht jeder Satz in einer eigenen Zeile; was dann noch umbricht, bricht
+     ausgeglichen. Ab 641px ändert sich nichts — die Sätze stehen im Markup je in einem
+     <span class="s">, der am Desktop inline bleibt und wieder einen Fließtext ergibt. */
+  @media(max-width:640px){
+    /* Regel 1: ein Satz je Zeile. Jede Stelle einzeln benannt, damit kein fremdes .s mitgeht —
+       die Klasse trägt auch die Newsletter-Überschrift, die Sprechzeit im Footer und die
+       Bildzeile im ORTSZEIT-Archiv. */
+    .nachkauf .s,
+    .btn.vorlaunch .s,
+    .pdp .kauf h1 + .lead .s,
+    .formel .kopf h2 .s,
+    .formel .kopf .lead .s,
+    .ritual .text .pointe .s,
+    .rubrikkopf .rubriksatz .s,
+    #tageszeile .s{display:block;text-wrap:balance}
+    /* Der Trennpunkt der Tageszeile steht nur, solange Datum und Sonnenuntergang eine Zeile sind. */
+    #tageszeile .dot{display:none}
+    /* Der Knopf trägt zwei Zeilen: Text links, Pfeil rechts, beide mittig zueinander
+       (sonst hinge der Pfeil an der Grundlinie der ersten Zeile). */
+    .btn.solid.vorlaunch{align-items:center;text-align:left}
+    /* Regel 2: Schauzeilen aus einem Satz brechen ausgeglichen statt mit einem Wort allein. */
+    .mischung .z,
+    .cap .t + span,
+    .ortszeit-eintrag .cap .s,
+    .schritte li span:last-child,
+    .satzflaeche p,
+    .vorspann,
+    .unterzeile{text-wrap:balance}
+  }
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="1ecf682b-8921-492c-9b42-71f46a9cae65"></script>
 </head>

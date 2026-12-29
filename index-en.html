@@ -1478,6 +1478,35 @@
     footer .sprech .s{display:block;text-wrap:balance}
     footer .sprech + br{display:none}
   }
+  /* T225: Bis 640px steht jeder Satz in einer eigenen Zeile; was dann noch umbricht, bricht
+     ausgeglichen. Ab 641px ändert sich nichts — die Sätze stehen im Markup je in einem
+     <span class="s">, der am Desktop inline bleibt und wieder einen Fließtext ergibt. */
+  @media(max-width:640px){
+    /* Regel 1: ein Satz je Zeile. Jede Stelle einzeln benannt, damit kein fremdes .s mitgeht —
+       die Klasse trägt auch die Newsletter-Überschrift, die Sprechzeit im Footer und die
+       Bildzeile im ORTSZEIT-Archiv. */
+    .nachkauf .s,
+    .btn.vorlaunch .s,
+    .pdp .kauf h1 + .lead .s,
+    .formel .kopf h2 .s,
+    .formel .kopf .lead .s,
+    .ritual .text .pointe .s,
+    .rubrikkopf .rubriksatz .s,
+    #tageszeile .s{display:block;text-wrap:balance}
+    /* Der Trennpunkt der Tageszeile steht nur, solange Datum und Sonnenuntergang eine Zeile sind. */
+    #tageszeile .dot{display:none}
+    /* Der Knopf trägt zwei Zeilen: Text links, Pfeil rechts, beide mittig zueinander
+       (sonst hinge der Pfeil an der Grundlinie der ersten Zeile). */
+    .btn.solid.vorlaunch{align-items:center;text-align:left}
+    /* Regel 2: Schauzeilen aus einem Satz brechen ausgeglichen statt mit einem Wort allein. */
+    .mischung .z,
+    .cap .t + span,
+    .ortszeit-eintrag .cap .s,
+    .schritte li span:last-child,
+    .satzflaeche p,
+    .vorspann,
+    .unterzeile{text-wrap:balance}
+  }
 </style>
 <!-- JSON-LD: Preis/Verfügbarkeit (offers) ergänzen, wenn der Shop steht -->
 <!-- D5: prüfen (JSON-LD description) -->
@@ -1627,7 +1656,7 @@
            ersten Zeile nur noch „One scoop." — der Zusatz dazu ist in die Pointe gewandert. -->
       <h2><span class="zeile">One scoop.</span><span class="zeile">One minute.</span></h2>
       <!-- Zeit mit Muster nachmessen -->
-      <p class="lead pointe">We could probably beat that. We haven’t tried.</p>
+      <p class="lead pointe"><span class="s">We could probably beat that.</span> <span class="s">We haven’t tried.</span></p>
     </div>
     <figure class="ritual-kachel reveal">
       <div class="photo" style="--focus:50% 55%"><img src="img/zubereitungHESPYRA.webp" width="1448" height="1086" alt="Full glass of cocoa with the stainless steel scoop engraved 6 g" decoding="async" loading="lazy"></div>
@@ -1657,7 +1686,7 @@
 <!-- 3b SCHLUSSSATZ: eigene Section auf Bildschirmmaß (T8), Satz aus der Abendwelt hierher verschoben -->
 <section class="schluss col">
   <!-- D9: Paul -->
-  <p class="meinung"><span>We have no opinion</span><span>on which is the right one.</span><span>On the moment before,</span><span>we do.</span></p>
+  <p class="meinung"><span>We have no opinion</span><span>on which is right.</span><span>On the moment before,</span><span>we do.</span></p>
 </section>
 
 <!-- 4 GESCHMACK -->
@@ -1678,8 +1707,8 @@
 <section class="formel proof narrow" id="proof">
   <div class="kopf">
   <p class="label">Formula</p>
-  <h2>Six grams. Rather a lot of work.</h2>
-  <p class="lead">We talked about two different forms of magnesium. About where the <span class="wort">L-theanine</span> comes from. And for quite a while about the taste of reishi.</p>
+  <h2><span class="s">Six grams.</span> <span class="s">Rather a lot of work.</span></h2>
+  <p class="lead"><span class="s">We talked about two different forms of magnesium.</span> <span class="s">About where the <span class="wort">L-theanine</span> comes from.</span> <span class="s">And for quite a while about the taste of reishi.</span></p>
   <p class="credit">Formulated with <a class="link" href="was-drin-ist-en.html#formuliert">Christian Baker</a>, Profound Formulas, Barcelona.</p>
   </div>
   <div class="daten">

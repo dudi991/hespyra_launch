@@ -62,7 +62,7 @@ Schlusszeile T124, zwei Zeilen in derselben Größe:
 – Zeile 2, kursiv: „You’ve still got an evening." bzw. tagsüber „The evening is still coming."
 
 Neue EN-Sätze T127 (Arbeitsfassung, bitte prüfen):
-– Zeile unter den vier Abendfotos: „We have no opinion on which is the right one." / „About the moment
+– Zeile unter den vier Abendfotos: „We have no opinion on which is right." / „About the moment
   before, we do." (löst „We have no opinion on which one is right. We do have one about the moment
   before." ab).
 – Bildunterschrift im Bestellbereich: „Scoop · Stainless steel, brushed [finish to be confirmed]".

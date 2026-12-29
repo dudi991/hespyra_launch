@@ -887,6 +887,22 @@
     .abend .bar.kompakt.open nav ul{background:var(--dark);box-shadow:0 1px 0 #33405c}
     .abend .bar.kompakt.open nav li a{border-top-color:#33405c}
   }
+  /* T223: Ab 768px steht jeder der drei Sätze der Newsletter-Überschrift in genau einer Zeile.
+     Der Umbruch mitten im Satz hatte zwei Ursachen: die Spalte war schmaler als der längste Satz,
+     und das von h1,h2,h3 geerbte text-wrap:balance wirkt auch in den einzelnen .s-Blöcken. Also
+     nowrap je Satz, balance aus und die Breite angehoben — die Schriftgröße bleibt unverändert.
+     Unter 768px gilt weiter nur ein Satz je Zeile; dort darf innerhalb eines Satzes umbrochen
+     werden. Die Artikelseiten tragen seit T217 eine eigene, zweizeilige Überschrift und sind von
+     diesen Regeln nicht betroffen — sie stehen in keiner dieser Dateien. */
+  @media(min-width:768px){
+    .nl .kopf h2{max-width:none;text-wrap:wrap}
+    .nl .kopf h2 .s{white-space:nowrap}
+  }
+  @media(min-width:1100px){
+    /* Eine Spalte mehr für den Kopf, eine weniger für das Formular — die Spalte dazwischen bleibt leer. */
+    .nl .kopf{grid-column:1/7}
+    .nl .daten{grid-column:8/13}
+  }
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="1ecf682b-8921-492c-9b42-71f46a9cae65"></script>
 </head>

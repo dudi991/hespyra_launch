@@ -802,8 +802,10 @@
      die Zahlen gehören auf die Verkaufsseite, hierher gehört der Satz. Die Regeln für .preis und
      .grundpreis sind mit ihnen weg; der Abstand zum Link bleibt der, der zwischen Preiszeile und
      Link stand. */
+  /* T213: Die h2 steht in drei Zeilen mit festem Umbruch (.s). Unter ihr stand bis T213 eine
+     Fließtextzeile; ihre dritte Zeile ist jetzt die dritte Zeile der Überschrift, und der Absatz
+     samt seinen Regeln ist weg. Im Block steht damit nur noch Überschrift, Bild und Link. */
   .schluss h2 .s{display:block}
-  .schluss .lead{max-width:34em}
   .schluss .mehr{margin:24px 0 0}
   .schluss .mehr .arw{display:inline-block;transition:transform .35s var(--ease)}
   .schluss .mehr a:hover .arw{transform:translateX(4px)}
@@ -815,17 +817,17 @@
   /* T203 Punkt 4: Unter 860px steht das Löffelbild zwischen Überschrift und Schlusszeile statt unter
      dem ganzen Textblock. Die Reihenfolge im Quelltext bleibt: .st wird zu display:contents, damit
      Überschrift, Zeile und Link neben der figure zu Flexkindern des Abschnitts werden, und order
-     setzt die vier in die gewünschte Folge. Das Bild steht linksbündig (align-self), höchstens 240px
-     breit, 16px unter der Überschrift und 24px über der Zeile — deren eigener Abstand von 26px
-     (.fs .lead) entfällt hier, sonst stünden 50px dazwischen. Ab 860px gilt weiter das zweispaltige
-     Raster darüber, Bild rechts neben dem Text. */
+     setzt die drei in die gewünschte Folge. Das Bild steht linksbündig (align-self), höchstens 240px
+     breit, 16px unter der Überschrift und 24px über dem Link — dessen eigener Abstand von 24px
+     entfällt hier, sonst stünden 48px dazwischen. Seit T213 steht zwischen Bild und Link keine
+     Fließtextzeile mehr. Ab 860px gilt weiter das zweispaltige Raster darüber, Bild rechts neben
+     dem Text. */
   @media(max-width:859px){
     .schluss{display:flex;flex-direction:column}
     .schluss .st{display:contents}
     .schluss h2{order:1}
     .schluss .bild{order:2;align-self:flex-start;max-width:240px;margin:16px 0 24px}
-    .schluss .lead{order:3;margin-top:0}
-    .schluss .mehr{order:4}
+    .schluss .mehr{order:3;margin-top:0}
   }
   /* Ein Punkt in Safran links vor dem Eintrag zeigt, welcher Abschnitt gerade oben im Bild steht.
      Gesetzt wird .aktiv vom Script am Fuß der Seite; ohne JavaScript bleibt die Leiste wie sie war. */
@@ -1252,7 +1254,7 @@
 <section class="zutat narrow" id="safran">
   <h2 class="reveal">Saffron</h2>
   <p class="lead reveal">Our saffron comes from Spain, where it is grown, picked by hand and processed.</p>
-  <p class="lead reveal">We chose a standardised extract called Affron®. It means we can specify exactly what we expect from our saffron, batch after batch.</p>
+  <p class="lead reveal">We use Affron®, a standardised saffron extract. That way we know how much of its characteristic compounds goes into every serving.</p>
   <p class="lead reveal">The most expensive item in the formula, by a wide margin. It is in there anyway.</p>
   <p class="kurz">Affron®, extract <span class="dot">·</span> 28&#8239;mg</p>
   <button type="button" class="blattknopf" aria-expanded="false" aria-controls="blatt-safran">Data sheet <span class="plus">+</span></button>
@@ -1284,7 +1286,7 @@
 
 <section class="zutat narrow" id="kakao">
   <h2 class="reveal">Cocoa</h2>
-  <p class="lead reveal">One gram of alkalised cocoa powder per serving.</p>
+  <p class="lead reveal">We spent rather a lot of time getting the cocoa, of all things, right.</p>
   <p class="kurz">alkalised, 10–12&#8239;% fat <span class="dot">·</span> 1,000&#8239;mg</p>
   <button type="button" class="blattknopf" aria-expanded="false" aria-controls="blatt-kakao">Data sheet <span class="plus">+</span></button>
   <dl class="spec reveal" id="blatt-kakao">
@@ -1382,8 +1384,7 @@
      Preis und Preiszeile — ein Satz, der Weg zur Dose, das Bild. Keine Verkaufsargumente. -->
 <section class="fs schluss" id="schluss">
   <div class="st">
-    <h2 class="reveal"><span class="s">All that.</span><span class="s">One scoop.</span></h2>
-    <p class="lead reveal">30 evenings per tin.</p>
+    <h2 class="reveal"><span class="s">All that.</span><span class="s">One scoop.</span><span class="s">30 evenings.</span></h2>
     <p class="mehr reveal"><a class="link" href="kakao-en.html">See the tin <span class="arw">→</span></a></p>
   </div>
   <!-- T158: später: Foto mit gestrichenem Löffel Pulver -->

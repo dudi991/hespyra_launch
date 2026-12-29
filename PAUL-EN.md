@@ -551,3 +551,15 @@ Die Überschrift steht jetzt in zwei Zeilen, beide in Überschriftgröße:
 Darunter, in Fließtextgröße, nur noch die Pointe: „We haven’t tried faster."
 Der Wortlaut ist unverändert — „One minute." ist von der Zeile darunter in die Überschrift gerückt
 und steht nicht doppelt. Das Label „Preparation" bleibt.
+
+T213 (was-drin-ist-en.html, drei Stellen):
+– Saffron, mittlerer Absatz: „We use Affron®, a standardised saffron extract. That way we know how
+  much of its characteristic compounds goes into every serving." Ersetzt „We chose a standardised
+  extract called Affron® …". Erster und letzter Absatz unverändert.
+– Cocoa: „We spent rather a lot of time getting the cocoa, of all things, right." Ersetzt „One gram
+  of alkalised cocoa powder per serving." Die Menge steht weiter in der Mono-Zeile und im Datenblatt.
+  (DE „Wir haben ziemlich viel Zeit damit verbracht, ausgerechnet den Kakao richtig hinzubekommen.")
+– Schlussblock: Die Überschrift hat jetzt drei Zeilen — „All that." / „One scoop." / „30 evenings."
+  Die Zeile „30 evenings per tin." entfällt dafür. Der Link bleibt „See the tin →"; auf Deutsch heißt
+  er jetzt „Zum Kakao →" statt „Zur Dose →", weil die Dose schon in der Überschrift steht. Beide
+  führen unverändert auf die Kakaoseite.

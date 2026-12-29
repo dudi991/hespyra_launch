@@ -1021,7 +1021,13 @@
   @media(max-width:767px){
     /* 1 Wahrheit und Abendwelt-Schluss: natürlicher Umbruch, keine Bildschirmhöhe, Standard-Section-Abstand */
     .wahrheit,section.schluss{min-height:auto;display:block;padding-block:0;margin-top:var(--raum-mit)}
-    .wahrheit h2,section.schluss .meinung{font-size:clamp(30px,8.5vw,36px);line-height:1.06;white-space:normal;text-wrap:balance}
+    /* T224 Punkt 2: Der Navy-Satz steht auf Telefonen in zwei Zeilen, eine je Satz. Die Größe
+       folgt darum der verfügbaren Breite statt dem Fenster: (100vw − 48px) sind die zwei Ränder
+       abgezogen, geteilt durch 11 bleibt die längere der beiden Zeilen in einer Zeile. Die Meinung
+       im Abendwelt-Schluss behält ihre bisherige Größe. */
+    .wahrheit h2,section.schluss .meinung{line-height:1.06;white-space:normal;text-wrap:balance}
+    .wahrheit h2{font-size:clamp(24px,calc((100vw - 48px) / 11),36px)}
+    section.schluss .meinung{font-size:clamp(30px,8.5vw,36px)}
     section.schluss .meinung span{white-space:normal;text-wrap:balance}
     /* 2 Felder Zubereitung und Vanille: keine Mindesthöhe, nicht vertikal zentriert */
     .ritual .kacheln,.geschmack .kacheln{min-height:auto}
@@ -1450,6 +1456,21 @@
     .nl .kopf{grid-column:1/7}
     .nl .daten{grid-column:8/13}
   }
+  /* T224 Punkt 1: Bis 374px Breite bekommt die Ortszeit etwas weniger Abstand und eine Spur
+     kleinere Schrift. „Heroldsbach · 18:01" fehlten bei 360px drei Pixel, und das Script hat Ort
+     und Zeit darum ganz ausgeblendet. Die Regel von T40 bleibt: ganz oder gar nicht — ausgeblendet
+     wird nur noch, was auch mit diesen Werten nicht in die Zeile passt. */
+  @media(max-width:374px){
+    .bar .ortszeit{margin-left:16px;font-size:13px}
+  }
+  /* T224 Punkt 3: Die Abendsprechstunde steht auf Telefonen untereinander, ein Satz je Zeile. Der
+     <br> hinter dem Block entfällt dort, sonst käme eine Leerzeile darunter. Am Desktop bleibt
+     alles, wie es war: die drei Sätze in einer Zeile, der <br> dahinter. */
+  @media(max-width:640px){
+    footer .sprech{display:block;line-height:1.45;margin:6px 0 10px}
+    footer .sprech .s{display:block;text-wrap:balance}
+    footer .sprech + br{display:none}
+  }
 </style>
 <!-- JSON-LD: Preis/Verfügbarkeit (offers) ergänzen, wenn der Shop steht -->
 <!-- D5: prüfen (JSON-LD description) -->
@@ -1811,7 +1832,7 @@
 <a href="kakao.html">Bestellen</a>
     </div>
     <div>
-      <span class="soft">Abendsprechstunde. Dienstags und donnerstags, 18–21 Uhr. Wer abhebt, arbeitet hier.</span><br>
+      <span class="soft sprech"><span class="s">Abendsprechstunde.</span> <span class="s">Dienstags und donnerstags, 18–21 Uhr.</span> <span class="s">Wer abhebt, arbeitet hier.</span></span><br>
       <a href="mailto:hallo@hespyra.com">hallo@hespyra.com</a> <span class="jetzt" aria-hidden="true">·</span> <a href="tel:+491727599218">0172 7599218</a><br>
       <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a><br>
       <a href="https://www.instagram.com/hespyra/" target="_blank" rel="noopener" aria-label="HESPYRA auf Instagram">Instagram</a>

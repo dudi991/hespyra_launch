@@ -868,6 +868,21 @@
     .abend .bar.kompakt.open nav ul{background:var(--dark);box-shadow:0 1px 0 #33405c}
     .abend .bar.kompakt.open nav li a{border-top-color:#33405c}
   }
+  /* T224 Punkt 1: Bis 374px Breite bekommt die Ortszeit etwas weniger Abstand und eine Spur
+     kleinere Schrift. „Heroldsbach · 18:01" fehlten bei 360px drei Pixel, und das Script hat Ort
+     und Zeit darum ganz ausgeblendet. Die Regel von T40 bleibt: ganz oder gar nicht — ausgeblendet
+     wird nur noch, was auch mit diesen Werten nicht in die Zeile passt. */
+  @media(max-width:374px){
+    .bar .ortszeit{margin-left:16px;font-size:13px}
+  }
+  /* T224 Punkt 3: Die Abendsprechstunde steht auf Telefonen untereinander, ein Satz je Zeile. Der
+     <br> hinter dem Block entfällt dort, sonst käme eine Leerzeile darunter. Am Desktop bleibt
+     alles, wie es war: die drei Sätze in einer Zeile, der <br> dahinter. */
+  @media(max-width:640px){
+    footer .sprech{display:block;line-height:1.45;margin:6px 0 10px}
+    footer .sprech .s{display:block;text-wrap:balance}
+    footer .sprech + br{display:none}
+  }
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="1ecf682b-8921-492c-9b42-71f46a9cae65"></script>
 </head>
@@ -1005,7 +1020,7 @@
 <a href="kakao-en.html">Order</a>
     </div>
     <div>
-      <span class="soft">Evening office hours. Tuesdays and Thursdays, 18:00–21:00, Berlin time. Whoever picks up works here.</span><br>
+      <span class="soft sprech"><span class="s">Evening office hours.</span> <span class="s">Tuesdays and Thursdays, 18:00–21:00, Berlin time.</span> <span class="s">Whoever picks up works here.</span></span><br>
       <a href="mailto:hallo@hespyra.com">hallo@hespyra.com</a> <span class="jetzt" aria-hidden="true">·</span> <a href="tel:+491727599218">+49 172 7599218</a><br>
       <a href="impressum-en.html">Legal notice</a> · <a href="datenschutz-en.html">Privacy</a><br>
       <a href="https://www.instagram.com/hespyra/" target="_blank" rel="noopener" aria-label="HESPYRA on Instagram">Instagram</a>

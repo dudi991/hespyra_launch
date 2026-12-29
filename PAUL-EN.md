@@ -535,3 +535,11 @@ T210 (Geschmackszeilen umgezogen, ein Satz fällt weg):
   unverändert von der Startseite.
 – „Hence two glasses." aus T208 kommt nirgends mehr vor; der deutsche Zusatz „Und zwei Gläser."
   ebenfalls nicht.
+
+T211 (zwei Sätze der Kaufbox, nur kakao-en.html):
+– „No added sugar, no sweeteners. On purpose." Der dritte Satz „If you like it sweeter, sweeten it
+  yourself." steht hier nicht mehr. Auf der Startseite stand er schon seit T203 nicht mehr; damit ist
+  er ganz weg.
+– „With magnesium, L-theanine and saffron. For the start of the evening." Dieselben beiden Sätze wie
+  bisher, nur in umgekehrter Reihenfolge: erst was drin ist, dann wofür.
+  (DE „Mit Magnesium, L-Theanin und Safran. Für den Anfang des Abends.")
